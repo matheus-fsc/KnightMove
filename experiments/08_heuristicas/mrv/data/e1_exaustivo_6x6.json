@@ -1,0 +1,965 @@
+{
+ "ambiente": {
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "nucleos_logicos": 16,
+  "afinidade": [
+   4
+  ],
+  "python": "3.14.8",
+  "numpy": "2.4.6",
+  "kernel": "7.3.0-4-cachyos",
+  "commit": "563a368",
+  "numba": "0.67.0",
+  "z3": "5.1.0"
+ },
+ "N": 6,
+ "sementes": [
+  0,
+  1,
+  2,
+  42
+ ],
+ "reps": 3,
+ "linhas": [
+  {
+   "motor": "core",
+   "variante": "atual",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51586,
+   "t_mediana_s": 3.3470592849998866,
+   "t_todos_s": [
+    3.5107030680001117,
+    3.3470592849998866,
+    3.3397247470002185
+   ],
+   "assinatura": 3905265252562062624,
+   "decisoes": 25793,
+   "frac_grau1_folga1": 0.5285154886984841,
+   "decisoes_ate_tour": 26.209490975461367,
+   "fixadas_por_chamada_ok": 5.455683933002481,
+   "escolhas_top": {
+    "1,1": 13632,
+    "1,2": 7240,
+    "1,3": 3069,
+    "1,4": 1354,
+    "1,5": 433,
+    "1,6": 65
+   }
+  },
+  {
+   "motor": "core",
+   "variante": "atual",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51880,
+   "t_mediana_s": 3.458435903999998,
+   "t_todos_s": [
+    3.3063683749996926,
+    3.458435903999998,
+    3.5207387010004823
+   ],
+   "assinatura": 4696612709978440376,
+   "decisoes": 25940,
+   "frac_grau1_folga1": 0.5281033153430995,
+   "decisoes_ate_tour": 26.262827012776313,
+   "fixadas_por_chamada_ok": 5.41986969428274,
+   "escolhas_top": {
+    "1,1": 13699,
+    "1,2": 7193,
+    "1,3": 3134,
+    "1,4": 1451,
+    "1,5": 418,
+    "1,6": 45
+   }
+  },
+  {
+   "motor": "core",
+   "variante": "atual",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 52550,
+   "t_mediana_s": 3.278327304999948,
+   "t_todos_s": [
+    3.278327304999948,
+    3.319818220000343,
+    3.2699232659997506
+   ],
+   "assinatura": 962812875958154953,
+   "decisoes": 26275,
+   "frac_grau1_folga1": 0.5243767840152236,
+   "decisoes_ate_tour": 26.288582437639423,
+   "fixadas_por_chamada_ok": 5.366598157874705,
+   "escolhas_top": {
+    "1,1": 13778,
+    "1,2": 7333,
+    "1,3": 3131,
+    "1,4": 1479,
+    "1,5": 484,
+    "1,6": 70
+   }
+  },
+  {
+   "motor": "core",
+   "variante": "atual",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51976,
+   "t_mediana_s": 3.2406948930001818,
+   "t_todos_s": [
+    3.2406948930001818,
+    3.236633408000671,
+    3.2924090019996584
+   ],
+   "assinatura": -7634815238253926159,
+   "decisoes": 25988,
+   "frac_grau1_folga1": 0.5292057872864399,
+   "decisoes_ate_tour": 26.303488136280674,
+   "fixadas_por_chamada_ok": 5.4454919767576095,
+   "escolhas_top": {
+    "1,1": 13753,
+    "1,2": 7292,
+    "1,3": 3049,
+    "1,4": 1398,
+    "1,5": 437,
+    "1,6": 59
+   }
+  },
+  {
+   "motor": "core",
+   "variante": "mrv",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38600,
+   "t_mediana_s": 2.603427785000349,
+   "t_todos_s": [
+    2.3762124269997003,
+    2.603427785000349,
+    2.985987232000298
+   ],
+   "assinatura": -128855327572625565,
+   "decisoes": 19300,
+   "frac_grau1_folga1": 0.934041450777202,
+   "decisoes_ate_tour": 23.11377002636382,
+   "fixadas_por_chamada_ok": 5.138867298823773,
+   "escolhas_top": {
+    "1,1": 18027,
+    "1,2": 1233,
+    "1,3": 38,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "core",
+   "variante": "mrv",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38902,
+   "t_mediana_s": 3.0318750009992073,
+   "t_todos_s": [
+    3.040205905000221,
+    3.0318750009992073,
+    3.0244216169994615
+   ],
+   "assinatura": 6702767246809426479,
+   "decisoes": 19451,
+   "frac_grau1_folga1": 0.935684540640584,
+   "decisoes_ate_tour": 23.699046846481444,
+   "fixadas_por_chamada_ok": 5.259280205655527,
+   "escolhas_top": {
+    "1,1": 18200,
+    "1,2": 1204,
+    "1,3": 45,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "core",
+   "variante": "mrv",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39114,
+   "t_mediana_s": 3.053591898999912,
+   "t_todos_s": [
+    3.0555021030004355,
+    3.053591898999912,
+    3.0521358410005632
+   ],
+   "assinatura": 4522348231097439475,
+   "decisoes": 19557,
+   "frac_grau1_folga1": 0.9325049854272127,
+   "decisoes_ate_tour": 23.60160210910566,
+   "fixadas_por_chamada_ok": 5.169717733687871,
+   "escolhas_top": {
+    "1,1": 18237,
+    "1,2": 1276,
+    "1,3": 42,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "core",
+   "variante": "mrv",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39172,
+   "t_mediana_s": 3.2017647590000706,
+   "t_todos_s": [
+    3.10795034199964,
+    3.2017647590000706,
+    3.202366995000375
+   ],
+   "assinatura": 2768446821596066828,
+   "decisoes": 19586,
+   "frac_grau1_folga1": 0.9327580925150618,
+   "decisoes_ate_tour": 23.721354694788076,
+   "fixadas_por_chamada_ok": 5.2258360990554,
+   "escolhas_top": {
+    "1,1": 18269,
+    "1,2": 1272,
+    "1,3": 43,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "atual",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51586,
+   "t_mediana_s": 4.26112580500012,
+   "t_todos_s": [
+    4.243112719000237,
+    4.279745799000011,
+    4.26112580500012
+   ],
+   "assinatura": 3905265252562062624,
+   "decisoes": 25793,
+   "frac_grau1_folga1": 0.5285154886984841,
+   "decisoes_ate_tour": 26.209490975461367,
+   "fixadas_por_chamada_ok": 5.455683933002481,
+   "escolhas_top": {
+    "1,1": 13632,
+    "1,2": 7240,
+    "1,3": 3069,
+    "1,4": 1354,
+    "1,5": 433,
+    "1,6": 65
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "atual",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51880,
+   "t_mediana_s": 4.2430116800005635,
+   "t_todos_s": [
+    4.243000229000245,
+    4.2430116800005635,
+    4.249882639999669
+   ],
+   "assinatura": 4696612709978440376,
+   "decisoes": 25940,
+   "frac_grau1_folga1": 0.5281033153430995,
+   "decisoes_ate_tour": 26.262827012776313,
+   "fixadas_por_chamada_ok": 5.41986969428274,
+   "escolhas_top": {
+    "1,1": 13699,
+    "1,2": 7193,
+    "1,3": 3134,
+    "1,4": 1451,
+    "1,5": 418,
+    "1,6": 45
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "atual",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 52550,
+   "t_mediana_s": 4.255016682999667,
+   "t_todos_s": [
+    4.287512293999498,
+    4.24333807200037,
+    4.255016682999667
+   ],
+   "assinatura": 962812875958154953,
+   "decisoes": 26275,
+   "frac_grau1_folga1": 0.5243767840152236,
+   "decisoes_ate_tour": 26.288582437639423,
+   "fixadas_por_chamada_ok": 5.366598157874705,
+   "escolhas_top": {
+    "1,1": 13778,
+    "1,2": 7333,
+    "1,3": 3131,
+    "1,4": 1479,
+    "1,5": 484,
+    "1,6": 70
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "atual",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51976,
+   "t_mediana_s": 4.2755995769994115,
+   "t_todos_s": [
+    4.2886339850001605,
+    4.2755995769994115,
+    4.263231187999736
+   ],
+   "assinatura": -7634815238253926159,
+   "decisoes": 25988,
+   "frac_grau1_folga1": 0.5292057872864399,
+   "decisoes_ate_tour": 26.303488136280674,
+   "fixadas_por_chamada_ok": 5.4454919767576095,
+   "escolhas_top": {
+    "1,1": 13753,
+    "1,2": 7292,
+    "1,3": 3049,
+    "1,4": 1398,
+    "1,5": 437,
+    "1,6": 59
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "mrv",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38600,
+   "t_mediana_s": 3.156169824999779,
+   "t_todos_s": [
+    3.156169824999779,
+    3.1364617649996944,
+    3.1649907799992434
+   ],
+   "assinatura": -128855327572625565,
+   "decisoes": 19300,
+   "frac_grau1_folga1": 0.934041450777202,
+   "decisoes_ate_tour": 23.11377002636382,
+   "fixadas_por_chamada_ok": 5.138867298823773,
+   "escolhas_top": {
+    "1,1": 18027,
+    "1,2": 1233,
+    "1,3": 38,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "mrv",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38902,
+   "t_mediana_s": 3.203293102000316,
+   "t_todos_s": [
+    3.1787748090000605,
+    3.203293102000316,
+    3.220753732999583
+   ],
+   "assinatura": 6702767246809426479,
+   "decisoes": 19451,
+   "frac_grau1_folga1": 0.935684540640584,
+   "decisoes_ate_tour": 23.699046846481444,
+   "fixadas_por_chamada_ok": 5.259280205655527,
+   "escolhas_top": {
+    "1,1": 18200,
+    "1,2": 1204,
+    "1,3": 45,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "mrv",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39114,
+   "t_mediana_s": 2.976482242000202,
+   "t_todos_s": [
+    3.1011656069995297,
+    2.976482242000202,
+    2.502056647000245
+   ],
+   "assinatura": 4522348231097439475,
+   "decisoes": 19557,
+   "frac_grau1_folga1": 0.9325049854272127,
+   "decisoes_ate_tour": 23.60160210910566,
+   "fixadas_por_chamada_ok": 5.169717733687871,
+   "escolhas_top": {
+    "1,1": 18237,
+    "1,2": 1276,
+    "1,3": 42,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "hibrida",
+   "variante": "mrv",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39172,
+   "t_mediana_s": 2.412442490999638,
+   "t_todos_s": [
+    2.412442490999638,
+    2.4234697910005707,
+    2.3924088519997895
+   ],
+   "assinatura": 2768446821596066828,
+   "decisoes": 19586,
+   "frac_grau1_folga1": 0.9327580925150618,
+   "decisoes_ate_tour": 23.721354694788076,
+   "fixadas_por_chamada_ok": 5.2258360990554,
+   "escolhas_top": {
+    "1,1": 18269,
+    "1,2": 1272,
+    "1,3": 43,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "atual",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51586,
+   "t_mediana_s": 4.324162570000226,
+   "t_todos_s": [
+    4.329735565000192,
+    4.300533052999526,
+    4.324162570000226
+   ],
+   "assinatura": 3905265252562062624,
+   "decisoes": 25793,
+   "frac_grau1_folga1": 0.5285154886984841,
+   "decisoes_ate_tour": 26.209490975461367,
+   "fixadas_por_chamada_ok": 5.455683933002481,
+   "escolhas_top": {
+    "1,1": 13632,
+    "1,2": 7240,
+    "1,3": 3069,
+    "1,4": 1354,
+    "1,5": 433,
+    "1,6": 65
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "atual",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51880,
+   "t_mediana_s": 4.332983606000198,
+   "t_todos_s": [
+    4.332983606000198,
+    4.343249157000173,
+    4.327655463000156
+   ],
+   "assinatura": 4696612709978440376,
+   "decisoes": 25940,
+   "frac_grau1_folga1": 0.5281033153430995,
+   "decisoes_ate_tour": 26.262827012776313,
+   "fixadas_por_chamada_ok": 5.41986969428274,
+   "escolhas_top": {
+    "1,1": 13699,
+    "1,2": 7193,
+    "1,3": 3134,
+    "1,4": 1451,
+    "1,5": 418,
+    "1,6": 45
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "atual",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 52550,
+   "t_mediana_s": 4.36570724000012,
+   "t_todos_s": [
+    4.36570724000012,
+    4.371535016000053,
+    4.362195753000378
+   ],
+   "assinatura": 962812875958154953,
+   "decisoes": 26275,
+   "frac_grau1_folga1": 0.5243767840152236,
+   "decisoes_ate_tour": 26.288582437639423,
+   "fixadas_por_chamada_ok": 5.366598157874705,
+   "escolhas_top": {
+    "1,1": 13778,
+    "1,2": 7333,
+    "1,3": 3131,
+    "1,4": 1479,
+    "1,5": 484,
+    "1,6": 70
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "atual",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51976,
+   "t_mediana_s": 4.320893916999921,
+   "t_todos_s": [
+    4.318393137000385,
+    4.320893916999921,
+    4.321604159999879
+   ],
+   "assinatura": -7634815238253926159,
+   "decisoes": 25988,
+   "frac_grau1_folga1": 0.5292057872864399,
+   "decisoes_ate_tour": 26.303488136280674,
+   "fixadas_por_chamada_ok": 5.4454919767576095,
+   "escolhas_top": {
+    "1,1": 13753,
+    "1,2": 7292,
+    "1,3": 3049,
+    "1,4": 1398,
+    "1,5": 437,
+    "1,6": 59
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "mrv",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38600,
+   "t_mediana_s": 3.170412598999974,
+   "t_todos_s": [
+    3.170412598999974,
+    3.1698056409995843,
+    3.1731516680001732
+   ],
+   "assinatura": -128855327572625565,
+   "decisoes": 19300,
+   "frac_grau1_folga1": 0.934041450777202,
+   "decisoes_ate_tour": 23.11377002636382,
+   "fixadas_por_chamada_ok": 5.138867298823773,
+   "escolhas_top": {
+    "1,1": 18027,
+    "1,2": 1233,
+    "1,3": 38,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "mrv",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38902,
+   "t_mediana_s": 3.2167217169999276,
+   "t_todos_s": [
+    3.2148863610000262,
+    3.2167217169999276,
+    3.2208656630000405
+   ],
+   "assinatura": 6702767246809426479,
+   "decisoes": 19451,
+   "frac_grau1_folga1": 0.935684540640584,
+   "decisoes_ate_tour": 23.699046846481444,
+   "fixadas_por_chamada_ok": 5.259280205655527,
+   "escolhas_top": {
+    "1,1": 18200,
+    "1,2": 1204,
+    "1,3": 45,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "mrv",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39114,
+   "t_mediana_s": 3.238482441999622,
+   "t_todos_s": [
+    3.2378332849993967,
+    3.238482441999622,
+    3.243697505000455
+   ],
+   "assinatura": 4522348231097439475,
+   "decisoes": 19557,
+   "frac_grau1_folga1": 0.9325049854272127,
+   "decisoes_ate_tour": 23.60160210910566,
+   "fixadas_por_chamada_ok": 5.169717733687871,
+   "escolhas_top": {
+    "1,1": 18237,
+    "1,2": 1276,
+    "1,3": 42,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "optimized",
+   "variante": "mrv",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39172,
+   "t_mediana_s": 3.233524928999941,
+   "t_todos_s": [
+    3.233524928999941,
+    3.2358301079993907,
+    3.0390284270006305
+   ],
+   "assinatura": 2768446821596066828,
+   "decisoes": 19586,
+   "frac_grau1_folga1": 0.9327580925150618,
+   "decisoes_ate_tour": 23.721354694788076,
+   "fixadas_por_chamada_ok": 5.2258360990554,
+   "escolhas_top": {
+    "1,1": 18269,
+    "1,2": 1272,
+    "1,3": 43,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "atual",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51586,
+   "t_mediana_s": 1.6174808329997177,
+   "t_todos_s": [
+    1.6004030829999465,
+    1.6174808329997177,
+    1.6238522669991653
+   ],
+   "assinatura": 3905265252562062624,
+   "decisoes": 25793,
+   "frac_grau1_folga1": 0.5285154886984841,
+   "decisoes_ate_tour": 26.209490975461367,
+   "fixadas_por_chamada_ok": 5.455683933002481,
+   "escolhas_top": {
+    "1,1": 13632,
+    "1,2": 7240,
+    "1,3": 3069,
+    "1,4": 1354,
+    "1,5": 433,
+    "1,6": 65
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "atual",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51880,
+   "t_mediana_s": 2.0343550719999257,
+   "t_todos_s": [
+    2.029811692000294,
+    2.049162023000463,
+    2.0343550719999257
+   ],
+   "assinatura": 4696612709978440376,
+   "decisoes": 25940,
+   "frac_grau1_folga1": 0.5281033153430995,
+   "decisoes_ate_tour": 26.262827012776313,
+   "fixadas_por_chamada_ok": 5.41986969428274,
+   "escolhas_top": {
+    "1,1": 13699,
+    "1,2": 7193,
+    "1,3": 3134,
+    "1,4": 1451,
+    "1,5": 418,
+    "1,6": 45
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "atual",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 52550,
+   "t_mediana_s": 2.049929121999412,
+   "t_todos_s": [
+    2.049929121999412,
+    2.056668515000638,
+    2.047736714999701
+   ],
+   "assinatura": 962812875958154953,
+   "decisoes": 26275,
+   "frac_grau1_folga1": 0.5243767840152236,
+   "decisoes_ate_tour": 26.288582437639423,
+   "fixadas_por_chamada_ok": 5.366598157874705,
+   "escolhas_top": {
+    "1,1": 13778,
+    "1,2": 7333,
+    "1,3": 3131,
+    "1,4": 1479,
+    "1,5": 484,
+    "1,6": 70
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "atual",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 51976,
+   "t_mediana_s": 2.0340114669998,
+   "t_todos_s": [
+    2.0340114669998,
+    2.035129236999637,
+    2.028037351000421
+   ],
+   "assinatura": -7634815238253926159,
+   "decisoes": 25988,
+   "frac_grau1_folga1": 0.5292057872864399,
+   "decisoes_ate_tour": 26.303488136280674,
+   "fixadas_por_chamada_ok": 5.4454919767576095,
+   "escolhas_top": {
+    "1,1": 13753,
+    "1,2": 7292,
+    "1,3": 3049,
+    "1,4": 1398,
+    "1,5": 437,
+    "1,6": 59
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "mrv",
+   "semente": 0,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38600,
+   "t_mediana_s": 1.5779513240004235,
+   "t_todos_s": [
+    1.5779513240004235,
+    1.5810234660002607,
+    1.574912121000125
+   ],
+   "assinatura": -128855327572625565,
+   "decisoes": 19300,
+   "frac_grau1_folga1": 0.934041450777202,
+   "decisoes_ate_tour": 23.11377002636382,
+   "fixadas_por_chamada_ok": 5.138867298823773,
+   "escolhas_top": {
+    "1,1": 18027,
+    "1,2": 1233,
+    "1,3": 38,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "mrv",
+   "semente": 1,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 38902,
+   "t_mediana_s": 1.5864973059997283,
+   "t_todos_s": [
+    1.589105567999468,
+    1.5864973059997283,
+    1.5848839210002552
+   ],
+   "assinatura": 6702767246809426479,
+   "decisoes": 19451,
+   "frac_grau1_folga1": 0.935684540640584,
+   "decisoes_ate_tour": 23.699046846481444,
+   "fixadas_por_chamada_ok": 5.259280205655527,
+   "escolhas_top": {
+    "1,1": 18200,
+    "1,2": 1204,
+    "1,3": 45,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "mrv",
+   "semente": 2,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39114,
+   "t_mediana_s": 1.5918873440004973,
+   "t_todos_s": [
+    1.5923887059998378,
+    1.5892378180005835,
+    1.5918873440004973
+   ],
+   "assinatura": 4522348231097439475,
+   "decisoes": 19557,
+   "frac_grau1_folga1": 0.9325049854272127,
+   "decisoes_ate_tour": 23.60160210910566,
+   "fixadas_por_chamada_ok": 5.169717733687871,
+   "escolhas_top": {
+    "1,1": 18237,
+    "1,2": 1276,
+    "1,3": 42,
+    "1,4": 2
+   }
+  },
+  {
+   "motor": "numba",
+   "variante": "mrv",
+   "semente": 42,
+   "tours": 9862,
+   "distintos": 9862,
+   "validos": true,
+   "fixacoes": 39172,
+   "t_mediana_s": 1.5944257089995517,
+   "t_todos_s": [
+    1.5944257089995517,
+    1.5940184949995455,
+    1.5961748379995697
+   ],
+   "assinatura": 2768446821596066828,
+   "decisoes": 19586,
+   "frac_grau1_folga1": 0.9327580925150618,
+   "decisoes_ate_tour": 23.721354694788076,
+   "fixadas_por_chamada_ok": 5.2258360990554,
+   "escolhas_top": {
+    "1,1": 18269,
+    "1,2": 1272,
+    "1,3": 43,
+    "1,4": 2
+   }
+  }
+ ],
+ "sem_troca_core": [
+  {
+   "semente": 0,
+   "tours": 9862,
+   "t_mediana_s": 3.989819051000268,
+   "assinatura": 3905265252562062624
+  },
+  {
+   "semente": 1,
+   "tours": 9862,
+   "t_mediana_s": 4.0209589010000855,
+   "assinatura": 4696612709978440376
+  },
+  {
+   "semente": 2,
+   "tours": 9862,
+   "t_mediana_s": 4.047070079999685,
+   "assinatura": 962812875958154953
+  },
+  {
+   "semente": 42,
+   "tours": 9862,
+   "t_mediana_s": 4.015117789999749,
+   "assinatura": -7634815238253926159
+  }
+ ],
+ "armadilha_piso_menos1": [
+  {
+   "motor": "core",
+   "semente": 0,
+   "tours": 9862,
+   "fixacoes": 38600
+  },
+  {
+   "motor": "core",
+   "semente": 1,
+   "tours": 9862,
+   "fixacoes": 38902
+  },
+  {
+   "motor": "core",
+   "semente": 2,
+   "tours": 9862,
+   "fixacoes": 39114
+  },
+  {
+   "motor": "core",
+   "semente": 42,
+   "tours": 9862,
+   "fixacoes": 39172
+  },
+  {
+   "motor": "hibrida",
+   "semente": 0,
+   "tours": 9862,
+   "fixacoes": 38600
+  },
+  {
+   "motor": "hibrida",
+   "semente": 1,
+   "tours": 9862,
+   "fixacoes": 38902
+  },
+  {
+   "motor": "hibrida",
+   "semente": 2,
+   "tours": 9862,
+   "fixacoes": 39114
+  },
+  {
+   "motor": "hibrida",
+   "semente": 42,
+   "tours": 9862,
+   "fixacoes": 39172
+  }
+ ]
+}
