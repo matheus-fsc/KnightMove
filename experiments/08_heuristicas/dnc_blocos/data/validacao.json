@@ -1,0 +1,347 @@
+{
+ "retangulos": [
+  {
+   "n": 3,
+   "m": 10,
+   "dfs": 16,
+   "dnc_2_blocos": 16,
+   "bloco_unico": 16,
+   "ok": true,
+   "t_dfs_s": 0.7746297530011361,
+   "t_dnc_s": 0.022464807998403558
+  },
+  {
+   "n": 3,
+   "m": 12,
+   "dfs": null,
+   "dnc_2_blocos": 176,
+   "bloco_unico": 176,
+   "ok": true,
+   "t_dfs_s": 9.350005711894482e-07,
+   "t_dnc_s": 0.11612280900044425
+  },
+  {
+   "n": 5,
+   "m": 6,
+   "dfs": 8,
+   "dnc_2_blocos": 8,
+   "bloco_unico": 8,
+   "ok": true,
+   "t_dfs_s": 26.425431478000974,
+   "t_dnc_s": 0.1473050320000766
+  },
+  {
+   "n": 4,
+   "m": 7,
+   "dfs": 0,
+   "dnc_2_blocos": 0,
+   "bloco_unico": 0,
+   "ok": true,
+   "t_dfs_s": 3.5655748449989915,
+   "t_dnc_s": 0.054020556999603286
+  },
+  {
+   "n": 5,
+   "m": 8,
+   "dfs": null,
+   "dnc_2_blocos": 44202,
+   "bloco_unico": 44202,
+   "ok": true,
+   "t_dfs_s": 5.099991540191695e-07,
+   "t_dnc_s": 18.67999976899955
+  }
+ ],
+ "particoes_6x6": [
+  {
+   "particao": "inteiro",
+   "blocos": [
+    [
+     0,
+     0,
+     6,
+     6
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 15.625050501999795,
+   "assinaturas_por_bloco": [
+    1
+   ],
+   "pico_estados_fase2": 0
+  },
+  {
+   "particao": "2 faixas 3x6",
+   "blocos": [
+    [
+     0,
+     0,
+     3,
+     6
+    ],
+    [
+     3,
+     0,
+     3,
+     6
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 27.37327089700011,
+   "assinaturas_por_bloco": [
+    1658,
+    1658
+   ],
+   "pico_estados_fase2": 1658
+  },
+  {
+   "particao": "2 faixas 6x3",
+   "blocos": [
+    [
+     0,
+     0,
+     6,
+     3
+    ],
+    [
+     0,
+     3,
+     6,
+     3
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 27.72065013700012,
+   "assinaturas_por_bloco": [
+    1658,
+    1658
+   ],
+   "pico_estados_fase2": 1658
+  },
+  {
+   "particao": "3 faixas 2x6",
+   "blocos": [
+    [
+     0,
+     0,
+     2,
+     6
+    ],
+    [
+     2,
+     0,
+     2,
+     6
+    ],
+    [
+     4,
+     0,
+     2,
+     6
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 34.1931760460011,
+   "assinaturas_por_bloco": [
+    64,
+    256,
+    64
+   ],
+   "pico_estados_fase2": 31032
+  },
+  {
+   "particao": "4 blocos 3x3",
+   "blocos": [
+    [
+     0,
+     0,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     0,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3,
+     3
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 9.813492313000097,
+   "assinaturas_por_bloco": [
+    35,
+    35,
+    35,
+    35
+   ],
+   "pico_estados_fase2": 19794
+  },
+  {
+   "particao": "misto 4/2",
+   "blocos": [
+    [
+     0,
+     0,
+     4,
+     4
+    ],
+    [
+     0,
+     4,
+     4,
+     2
+    ],
+    [
+     4,
+     0,
+     2,
+     4
+    ],
+    [
+     4,
+     4,
+     2,
+     2
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 33.380473757999425,
+   "assinaturas_por_bloco": [
+    8052,
+    8,
+    8,
+    1
+   ],
+   "pico_estados_fase2": 46659
+  },
+  {
+   "particao": "misto 4/2 ordem trocada",
+   "blocos": [
+    [
+     4,
+     4,
+     2,
+     2
+    ],
+    [
+     0,
+     0,
+     4,
+     4
+    ],
+    [
+     4,
+     0,
+     2,
+     4
+    ],
+    [
+     0,
+     4,
+     4,
+     2
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 102.13087829100004,
+   "assinaturas_por_bloco": [
+    1,
+    8052,
+    8,
+    8
+   ],
+   "pico_estados_fase2": 445521
+  },
+  {
+   "particao": "9 blocos 2x2",
+   "blocos": [
+    [
+     0,
+     0,
+     2,
+     2
+    ],
+    [
+     0,
+     2,
+     2,
+     2
+    ],
+    [
+     0,
+     4,
+     2,
+     2
+    ],
+    [
+     2,
+     0,
+     2,
+     2
+    ],
+    [
+     2,
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     4,
+     2,
+     2
+    ],
+    [
+     4,
+     0,
+     2,
+     2
+    ],
+    [
+     4,
+     2,
+     2,
+     2
+    ],
+    [
+     4,
+     4,
+     2,
+     2
+    ]
+   ],
+   "N": 9862,
+   "ok": true,
+   "t_s": 47.7017735870013,
+   "assinaturas_por_bloco": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "pico_estados_fase2": 505930
+  }
+ ]
+}
