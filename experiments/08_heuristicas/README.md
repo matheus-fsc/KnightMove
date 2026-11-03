@@ -44,3 +44,12 @@ em `n=10`.
 `investigate_patch.py`: a corretude do lema XOR pré-computado está OK (9862 de
 9862), mas a taxa de resgate de sub-tours é **0%** em 16k casos. O union-find
 incremental funde componentes cedo demais para o patch disparar.
+
+## MRV (fail-first) na pressão de vértice
+
+`mrv/`: trocar o desempate da pressão de "maior folga" para "menor folga"
+(MRV clássico, parente de Warnsdorff) reduz as fixações do 6×6 exaustivo em
+25%, aumenta a vazão no 10×10 em 16–41% e baixa os timeouts do 18×18 de 5/50
+para 1/50. Não elimina a fragilidade (cauda de 8 s no 24×24) e não ajuda no
+motor da Tabela 9 com f uniforme. A LUT da híbrida é **mais frágil** que a
+tabela f∞ a partir do 10×10, com ou sem MRV.

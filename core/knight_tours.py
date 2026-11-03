@@ -263,13 +263,15 @@ def _choose_next_edge(state, ctx, rng):
     adj_edges = ctx['adj_edges']
     edge_endpoints = ctx['edge_endpoints']
 
-    best_score = -1
+    best_score = -10**9
     candidates = []
     for v in range(V):
         free_v = int(total_inc[v]) - int(state.degree[v]) - int(state.n_inactive[v])
         if free_v == 0:
             continue
-        score = int(state.degree[v]) * 100 + \
+        # grau ativo alto primeiro; no desempate, MENOR folga (MRV/fail-first).
+        # O score pode ficar negativo, daí best_score = -10**9.
+        score = int(state.degree[v]) * 100 - \
                 int(total_inc[v] - state.n_inactive[v] - 2)
         if score > best_score:
             best_score = score

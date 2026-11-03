@@ -1,0 +1,171 @@
+{
+ "linhas": [
+  {
+   "tours": 30040,
+   "nos": 131072,
+   "t_s": 374.49279685799956,
+   "nos_por_tour": 4.363249001331558,
+   "metodo": "tab9_theory",
+   "variante": "atual",
+   "nucleo": 4,
+   "tours_por_s": 80.21516101787823
+  },
+  {
+   "tours": 54338,
+   "nos": 196608,
+   "t_s": 429.93890507499964,
+   "nos_por_tour": 3.6182413780411498,
+   "metodo": "tab9_theory",
+   "variante": "mrv",
+   "nucleo": 6,
+   "tours_por_s": 126.3853988522419
+  },
+  {
+   "tours": 52809,
+   "nos": 196608,
+   "t_s": 440.9354391379993,
+   "nos_por_tour": 3.723001761063455,
+   "metodo": "tab9_uniforme",
+   "variante": "atual",
+   "nucleo": 4,
+   "tours_por_s": 119.7658326199369
+  },
+  {
+   "tours": 51340,
+   "nos": 196608,
+   "t_s": 431.0762762960003,
+   "nos_por_tour": 3.8295286326451112,
+   "metodo": "tab9_uniforme",
+   "variante": "mrv",
+   "nucleo": 6,
+   "tours_por_s": 119.097252210528
+  },
+  {
+   "tours": 621635,
+   "nos": 2760446,
+   "t_s": 300.0003980959991,
+   "nos_por_tour": 4.440621908354581,
+   "distintos": 621635,
+   "amostra_valida": true,
+   "metodo": "core",
+   "variante": "atual",
+   "nucleo": 4,
+   "tours_por_s": 2072.113916999133
+  },
+  {
+   "tours": 755576,
+   "nos": 2670115,
+   "t_s": 300.000360557,
+   "nos_por_tour": 3.5338801126557753,
+   "distintos": 755576,
+   "amostra_valida": true,
+   "metodo": "core",
+   "variante": "mrv",
+   "nucleo": 6,
+   "tours_por_s": 2518.5836396901286
+  },
+  {
+   "tours": 909808,
+   "nos": 4100376,
+   "t_s": 300.000296309001,
+   "nos_por_tour": 4.506858589944252,
+   "distintos": 909808,
+   "amostra_valida": true,
+   "metodo": "numba",
+   "variante": "atual",
+   "nucleo": 4,
+   "tours_por_s": 3032.6903379551854
+  },
+  {
+   "tours": 1056055,
+   "nos": 3724268,
+   "t_s": 300.0002752269993,
+   "nos_por_tour": 3.5265852630781542,
+   "distintos": 1056055,
+   "amostra_valida": true,
+   "metodo": "numba",
+   "variante": "mrv",
+   "nucleo": 6,
+   "tours_por_s": 3520.1801038379767
+  },
+  {
+   "tours": 551103,
+   "nos": 2441680,
+   "t_s": 300.0004684359992,
+   "nos_por_tour": 4.43053294937607,
+   "distintos": 551103,
+   "amostra_valida": true,
+   "metodo": "hibrida",
+   "variante": "atual",
+   "nucleo": 4,
+   "tours_por_s": 1837.0071315990958
+  },
+  {
+   "tours": 674587,
+   "nos": 2374817,
+   "t_s": 300.00039832400034,
+   "nos_por_tour": 3.520401371505825,
+   "distintos": 674587,
+   "amostra_valida": true,
+   "metodo": "hibrida",
+   "variante": "mrv",
+   "nucleo": 6,
+   "tours_por_s": 2248.6203477351596
+  },
+  {
+   "tours": 497349,
+   "nos": 2776963,
+   "t_s": 300.00038757699986,
+   "nos_por_tour": 5.583529875399368,
+   "distintos": 497349,
+   "amostra_valida": true,
+   "metodo": "core_uniforme",
+   "variante": "atual",
+   "nucleo": 4,
+   "tours_por_s": 1657.827858213508
+  },
+  {
+   "tours": 702805,
+   "nos": 2588929,
+   "t_s": 300.000357289,
+   "nos_por_tour": 3.683708852384374,
+   "distintos": 702805,
+   "amostra_valida": true,
+   "metodo": "core_uniforme",
+   "variante": "mrv",
+   "nucleo": 6,
+   "tours_por_s": 2342.6805432867045
+  }
+ ],
+ "ambiente": {
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "nucleos_logicos": 16,
+  "afinidade": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "python": "3.14.8",
+  "numpy": "2.4.6",
+  "kernel": "7.3.0-4-cachyos",
+  "commit": "563a368",
+  "numba": "0.67.0",
+  "z3": "5.1.0"
+ },
+ "N": 10,
+ "T_s": 300.0,
+ "seed": 42
+}

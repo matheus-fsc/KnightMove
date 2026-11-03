@@ -109,3 +109,21 @@ Afirmações do paper que dependem de scripts deste repositório:
 | família híbrida | `experiments/06_invariante_Q/tightness_intermediate.py` (exige `K >= 250k`) |
 | deficit toroidal nulo | `experiments/06_invariante_Q/rank_ham_torus.py` (exige muitas sementes) |
 | viés do amostrador | documentado como resultado, não como erro: é a razão de a tightness ter sido construída sem amostrar |
+
+## Pendência: texto da pressão de vértice (Seção 4.1, linha `complete`)
+
+`knight_tour_complete_v3.tex`, Seção 4.1, diz que a pressão de vértice
+"prioriza vértices com mais restrições acumuladas". Até `563a368`, o código
+fazia isso só no primeiro critério (grau ativo). No desempate, preferia a
+**maior** folga, ou seja, o vértice **menos** restrito. A branch
+`mrv-padrao` inverte o desempate (MRV/fail-first) e o texto passa a
+descrever o código. Se essa linha do paper for reaproveitada:
+
+- a frase da Seção 4.1 vale como está, desde que se cite a versão do código;
+- a Tabela 9 e o remark "Heurística f∞: marginal" foram medidos com o
+  desempate antigo. Com o MRV no mesmo motor (`TheoryHeuristicV2`), f∞ passa
+  a uniforme (126 vs. 119 tours/s) em vez de perder (254 vs. 336);
+- o remark da Tabela 12 ("~40% dos seeds" com timeout no 18²) não se
+  reproduz: são 10% (IC 4–21%) com o código antigo e 2% com MRV.
+
+Dados e protocolo: `experiments/08_heuristicas/mrv/`.
