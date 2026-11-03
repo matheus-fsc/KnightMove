@@ -1,0 +1,189 @@
+{
+ "tetos": {
+  "gb": 8.0,
+  "s": 1800.0
+ },
+ "8x8_4x4": {
+  "n": 8,
+  "m": 8,
+  "blocos": [
+   [
+    0,
+    0,
+    4,
+    4
+   ],
+   [
+    0,
+    4,
+    4,
+    4
+   ],
+   [
+    4,
+    0,
+    4,
+    4
+   ],
+   [
+    4,
+    4,
+    4,
+    4
+   ]
+  ],
+  "fase1": [
+   {
+    "pico_estados": 8052,
+    "assinaturas": 8052,
+    "t_s": 0.1266967889987427,
+    "total_florestas": 10194,
+    "n_fronteira": 12,
+    "rss_gb": 0.020420074462890625,
+    "status": "ok",
+    "bloco": [
+     0,
+     0,
+     4,
+     4
+    ]
+   },
+   {
+    "pico_estados": 8052,
+    "assinaturas": 8052,
+    "t_s": 0.08770225300031598,
+    "total_florestas": 10194,
+    "n_fronteira": 12,
+    "rss_gb": 0.020816802978515625,
+    "status": "ok",
+    "bloco": [
+     0,
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "pico_estados": 201583,
+    "assinaturas": 8052,
+    "t_s": 1.6408190479996847,
+    "total_florestas": 10194,
+    "n_fronteira": 12,
+    "rss_gb": 0.190338134765625,
+    "status": "ok",
+    "bloco": [
+     4,
+     0,
+     4,
+     4
+    ]
+   },
+   {
+    "pico_estados": 201583,
+    "assinaturas": 8052,
+    "t_s": 1.7275608449999709,
+    "total_florestas": 10194,
+    "n_fronteira": 12,
+    "rss_gb": 0.18807601928710938,
+    "status": "ok",
+    "bloco": [
+     4,
+     4,
+     4,
+     4
+    ]
+   }
+  ],
+  "completo": {
+   "exitcode": 1,
+   "status": "morreu"
+  }
+ },
+ "10x10_misto": {
+  "n": 10,
+  "m": 10,
+  "blocos": [
+   [
+    6,
+    6,
+    4,
+    4
+   ],
+   [
+    0,
+    6,
+    6,
+    4
+   ],
+   [
+    6,
+    0,
+    4,
+    6
+   ],
+   [
+    0,
+    0,
+    6,
+    6
+   ]
+  ],
+  "fase1": [
+   {
+    "pico_estados": 201583,
+    "assinaturas": 8052,
+    "t_s": 1.587203655999474,
+    "total_florestas": 10194,
+    "n_fronteira": 12,
+    "rss_gb": 0.18825531005859375,
+    "status": "ok",
+    "bloco": [
+     6,
+     6,
+     4,
+     4
+    ]
+   },
+   {
+    "pico_estados": 3455411,
+    "assinaturas": 3455411,
+    "t_s": 66.88891347999925,
+    "total_florestas": 8366000,
+    "n_fronteira": 16,
+    "rss_gb": 5.115913391113281,
+    "status": "ok",
+    "bloco": [
+     0,
+     6,
+     6,
+     4
+    ]
+   },
+   {
+    "pico_estados": 3455411,
+    "assinaturas": 3455411,
+    "t_s": 66.08595977600089,
+    "total_florestas": 8366000,
+    "n_fronteira": 16,
+    "rss_gb": 5.115913391113281,
+    "status": "ok",
+    "bloco": [
+     6,
+     0,
+     4,
+     6
+    ]
+   },
+   {
+    "exitcode": 1,
+    "status": "morreu",
+    "bloco": [
+     0,
+     0,
+     6,
+     6
+    ]
+   }
+  ]
+ }
+}

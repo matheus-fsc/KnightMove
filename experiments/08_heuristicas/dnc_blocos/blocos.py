@@ -253,14 +253,30 @@ def contar(n, m, blocos, verbose=False, catalogos=None):
         t0 = time.perf_counter()
         novos = defaultdict(int)
         trs = para_tras[j]
-        # assinaturas do bloco j indexadas por nada (todas); filtradas abaixo
-        sigs = [(_estado_do_bloco(fr, e, pares), cnt)
-                for (e, pares), cnt in cat.items()]
-        sigs = [(s, c) for s, c in sigs if s is not None]
+        # quais escolhas de arestas cruzadas são viáveis depende só do perfil
+        # de demandas (v, r) do estado e da assinatura, não dos pareamentos:
+        # agrupa as assinaturas por perfil e cacheia as escolhas por par
+        por_perfil = defaultdict(list)
+        for (e, pares), cnt in cat.items():
+            sig = _estado_do_bloco(fr, e, pares)
+            por_perfil[tuple((v, r) for v, r, _ in sig)].append((sig, cnt))
+        cache = {}
         for st, cnt_st in estados.items():
-            for sig, cnt_sig in sigs:
-                for st_novo in _juntar(st, sig, trs, j, ultimo_viz, ult):
-                    novos[st_novo] += cnt_st * cnt_sig
+            perfil_st = tuple((v, r) for v, r, _ in st)
+            for perfil_sig, lista in por_perfil.items():
+                chave = (perfil_st, perfil_sig)
+                ys = cache.get(chave)
+                if ys is None:
+                    ys = cache[chave] = _escolhas(perfil_st, perfil_sig, trs,
+                                                  j, ultimo_viz, ult)
+                if not ys:
+                    continue
+                for sig, cnt_sig in lista:
+                    dem, par = _dem_par(st, sig)
+                    for y in ys:
+                        st_novo = _aplicar(dem, par, y, ult)
+                        if st_novo is not None:
+                            novos[st_novo] += cnt_st * cnt_sig
         estados = dict(novos)
         stats['fase2'].append({'bloco': blocos[j], 'estados': len(estados),
                                't_s': time.perf_counter() - t0})
@@ -288,26 +304,28 @@ def _estado_do_bloco(fronteira, e, pares):
     return tuple(sorted(pontas))
 
 
-def _juntar(st, sig, trs, j, ultimo_viz, ultimo_bloco):
-    """Todas as junções do estado `st` com a assinatura `sig` do bloco j.
-
-    trs: arestas cruzadas (u_anterior, w_bloco_j). Escolhe-se um subconjunto Y
-    que respeita as demandas, une os segmentos e proíbe ciclo prematuro.
-    Gera os novos estados (ou ('FECHADO',) no último bloco).
-    """
-    dem = {}
-    par = {}
+def _dem_par(st, sig):
+    dem, par = {}, {}
     for v, r, p in st:
         dem[v] = r
         par[v] = p
     for v, r, p in sig:
         dem[v] = r
         par[v] = p
-    lado_novo = {v for v, _, _ in sig}
+    return dem, par
+
+
+def _escolhas(perfil_st, perfil_sig, trs, j, ultimo_viz, ultimo_bloco):
+    """Subconjuntos Y das arestas cruzadas (u_anterior, w_bloco_j) que
+    respeitam as demandas: ninguém passa da demanda, e quem não tem mais
+    vizinhos cruzados depois do bloco j (ou todos, no último) zera.
+    Depende só dos perfis (v, r), não dos pareamentos.
+    """
+    dem = dict(perfil_st)
+    dem.update(perfil_sig)
+    lado_novo = {v for v, _ in perfil_sig}
     cand = [(u, w) for u, w in trs if u in dem and w in lado_novo]
 
-    # vértices antigos cujo último vizinho cruzado é o bloco j precisam
-    # zerar a demanda agora; no último bloco, todos
     def precisa_zerar(v):
         return ultimo_bloco or ultimo_viz[v] <= j
 
@@ -318,9 +336,9 @@ def _juntar(st, sig, trs, j, ultimo_viz, ultimo_bloco):
         disp[w] += 1
     for v in obrig:
         if disp[v] < dem[v]:
-            return
-    # arestas restantes por vértice, para poda
-    rest = [defaultdict(int) for _ in range(len(cand) + 1)]
+            return []
+    rest = [None] * (len(cand) + 1)
+    rest[len(cand)] = defaultdict(int)
     for i in range(len(cand) - 1, -1, -1):
         rest[i] = defaultdict(int, rest[i + 1])
         u, w = cand[i]
@@ -329,34 +347,30 @@ def _juntar(st, sig, trs, j, ultimo_viz, ultimo_bloco):
 
     usados = defaultdict(int)
     escolha = []
+    saida = []
 
     def dfs(i):
         if i == len(cand):
             for v in obrig:
                 if usados[v] != dem[v]:
                     return
-            r_ = _aplicar(dem, par, escolha, ultimo_bloco)
-            if r_ is not None:
-                yield r_
+            saida.append(tuple(escolha))
             return
         u, w = cand[i]
-        # sem a aresta: as obrigatórias de u e w ainda cabem no restante?
-        ok = True
-        for v in (u, w):
-            if precisa_zerar(v) and usados[v] + rest[i + 1][v] < dem[v]:
-                ok = False
-        if ok:
-            yield from dfs(i + 1)
+        if all(not precisa_zerar(v) or usados[v] + rest[i + 1][v] >= dem[v]
+               for v in (u, w)):
+            dfs(i + 1)
         if usados[u] < dem[u] and usados[w] < dem[w]:
             usados[u] += 1
             usados[w] += 1
             escolha.append((u, w))
-            yield from dfs(i + 1)
+            dfs(i + 1)
             escolha.pop()
             usados[u] -= 1
             usados[w] -= 1
 
-    yield from dfs(0)
+    dfs(0)
+    return saida
 
 
 def _aplicar(dem, par, escolha, ultimo_bloco):
