@@ -1,0 +1,8 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/math/Dev/KnightMove/venv, got /home/math/Dev/KnightMove/experiments/08_heuristicas/dnc_blocos/../../../venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/math/Dev/KnightMove/venv, got /home/math/Dev/KnightMove/experiments/08_heuristicas/dnc_blocos/../../../venv
+n= 6 blocos=1 tours=20 válidos=True t=0.07s nós=433 reinícios=0 recuos=0
+n= 8 blocos=4 tours=20 válidos=True t=0.11s nós=894 reinícios=0 recuos=0
+n=10 blocos=9 tours=20 válidos=True t=0.06s nós=747 reinícios=1 recuos=1
+n=12 blocos=4 tours=20 válidos=True t=0.09s nós=1096 reinícios=0 recuos=0
+n=18 blocos=9 tours=20 válidos=True t=0.26s nós=2970 reinícios=1 recuos=1
+n=24 blocos=16 tours=20 válidos=True t=0.50s nós=5723 reinícios=0 recuos=0

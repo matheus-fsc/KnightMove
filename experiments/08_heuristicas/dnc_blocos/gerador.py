@@ -207,6 +207,7 @@ def gerar(n, K, seed=None, timeout=None, d4=False, blocos=None, tam=(6, 4)):
     orc = [ORCAMENTO_BASE] * k
     falhas = [0] * k
     explorar = [False] * k
+    salto = [1] * k     # distância do próximo recuo causado pelo bloco
     j = 0
 
     def registrar(t):
@@ -232,6 +233,7 @@ def gerar(n, K, seed=None, timeout=None, d4=False, blocos=None, tam=(6, 4)):
         if ok:
             orc[j] = ORCAMENTO_BASE
             falhas[j] = 0
+            salto[j] = 1
             if kt._is_complete_tour(state, ctx):
                 t = kt._extract_tour(state, ctx)
                 stats['achados_busca'] += 1
@@ -271,9 +273,14 @@ def gerar(n, K, seed=None, timeout=None, d4=False, blocos=None, tam=(6, 4)):
             falhas[j] = 0
             orc[j] = ORCAMENTO_BASE
             if j > 0:
+                # recuo exponencial: sem ele, j esgota, j-1 refaz sem falhar
+                # e j esgota de novo (livelock)
+                volta = salto[j]
+                salto[j] = min(2 * salto[j], k)
                 stats['recuos'] += 1
-                j -= 1
-                explorar[j] = True
+                j = max(0, j - volta)
+                for i in range(j, k):
+                    explorar[i] = True
                 del snaps[j + 1:]
                 state.restore(snaps[j])
 

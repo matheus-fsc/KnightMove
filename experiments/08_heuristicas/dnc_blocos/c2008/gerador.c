@@ -7,7 +7,10 @@
  *                (ex.: "6,4"). Checkpoint por bloco = posição na trilha de
  *                desfazer. Bloco travado: reinicia só ele com orçamento
  *                dobrado e ordem de valores aleatória; depois de 4 falhas
- *                (ou se o bloco esgotar), recua um bloco.
+ *                (ou se o bloco esgotar), recua. A distância do recuo dobra
+ *                a cada recuo causado pelo mesmo bloco (1, 2, 4, ... blocos)
+ *                e volta a 1 quando ele fecha: sem isso a busca entra em
+ *                livelock (j esgota, j-1 refaz sem falhar, j esgota de novo).
  *   poda       liga o teste de 2-conexidade (motor.h)
  *
  * Saída (uma linha): tours, nós, tempo, tempo até o 1º, timeout, reinícios.
@@ -190,6 +193,8 @@ int main(int argc, char **argv) {
         long *orc = malloc(sizeof(long) * nb_blocos);
         int *falhas = calloc(nb_blocos, sizeof(int));
         int *expl = calloc(nb_blocos, sizeof(int));
+        int *salto = malloc(sizeof(int) * nb_blocos);
+        for (int i = 0; i < nb_blocos; i++) salto[i] = 1;
         for (int i = 0; i < nb_blocos; i++) orc[i] = ORC_BASE;
         int j = 0;
         ck_a[0] = ntr; ck_b[0] = ntrb;
@@ -200,7 +205,7 @@ int main(int argc, char **argv) {
             int ok = resolver(j, orc[j], &cont, expl[j]);
             if (estourou_prazo) break;
             if (ok == 1) {
-                orc[j] = ORC_BASE; falhas[j] = 0;
+                orc[j] = ORC_BASE; falhas[j] = 0; salto[j] = 1;
                 if (completo()) {
                     if (registrar()) {
                         tours++;
@@ -224,7 +229,14 @@ int main(int argc, char **argv) {
             falhas[j]++; orc[j] *= 2;
             if (ok == 0 || falhas[j] >= FALHAS_RECUAR) {
                 falhas[j] = 0; orc[j] = ORC_BASE;
-                if (j > 0) { recuos++; j--; expl[j] = 1; desfazer(ck_a[j], ck_b[j]); }
+                if (j > 0) {
+                    int volta = salto[j];
+                    salto[j] = salto[j] * 2 > nb_blocos ? nb_blocos : salto[j] * 2;
+                    recuos++;
+                    j = j - volta < 0 ? 0 : j - volta;
+                    for (int i = j; i < nb_blocos; i++) expl[i] = 1;
+                    desfazer(ck_a[j], ck_b[j]);
+                }
             }
         }
     }

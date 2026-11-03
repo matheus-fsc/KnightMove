@@ -36,7 +36,7 @@ def wilson(k, n, z=1.96):
 
 
 def main():
-    ns = [int(x) for x in sys.argv[1:]] or [18, 24, 30, 40]
+    ns = [int(x) for x in sys.argv[1:]] or [18, 24, 30, 40, 50]
     nucleos = Queue()
     for c in NUCLEOS:
         nucleos.put(c)
