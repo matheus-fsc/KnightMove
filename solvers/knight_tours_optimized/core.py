@@ -210,7 +210,7 @@ def propagate_initial(state, ctx, mode='cycle'):
 
 
 def choose_next_edge(state, ctx, rng):
-    """Pressão de vértice: degree alto + maior 'slack' (avail - target).
+    """Pressão de vértice: degree alto + menor 'slack' (avail - target), MRV.
     Tie-break aleatório entre candidatos com mesmo score."""
     V = ctx['V']
     n = ctx['n']
@@ -225,7 +225,9 @@ def choose_next_edge(state, ctx, rng):
         free_v = int(total_inc[v]) - int(state.degree[v]) - int(state.n_inactive[v])
         if free_v == 0:
             continue
-        score = int(state.degree[v]) * 100 + \
+        # grau ativo alto primeiro; no desempate, MENOR folga (MRV/fail-first).
+        # O score pode ficar negativo, daí best_score = -10**9.
+        score = int(state.degree[v]) * 100 - \
                 int(total_inc[v] - state.n_inactive[v] - target[v])
         if score > best_score:
             best_score = score
