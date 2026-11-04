@@ -47,3 +47,33 @@
   BENCH_SEMENTES_8="652102 642133 666405 233495 675308" harness/bench.sh h4_bitset_trail --ref baseline`
   → CORRECAO: OK, CRITERIOS: ATENDIDOS. Nós idênticos ao core semente a semente (156724 = 156724),
   tempo 12,516 [12,468, 12,774] s → 3,040 [2,989, 3,117] s (−75,7%). JSON: resultados/20261104_052117_h4_bitset_trail.json
+
+## Iteração 3 — 2026-11-04 — H1: quebra de simetria D₄ (lex-leader) durante a busca
+- Mecanismo: depois da propagação inicial, S = as 3 órbitas D₄ de arestas não decididas mais próximas
+  dos cantos (parâmetro `orbitas`, padrão 3). Uma fase de ramificação sobre S, cujos nós são contados,
+  poda todo prefixo cujo padrão 0/1 em S já é lexicograficamente menor que alguma das 8 imagens. Com S
+  decidido, roda a busca de h4 sem mudança. Cada tour encontrado é expandido nas 8 imagens, deduplicadas
+  como ciclo não direcionado (cobre os 13 autossimétricos). Completude: para todo tour T, a imagem g*·T
+  de padrão máximo é lex-leader e não é podada.
+- Referência: lema de Burnside / lex-leader (Crawford et al. 1996). A canonicalização "já existente em
+  `knight_tours_optimized`" citada na fila não existe em `core/`; as 8 simetrias foram escritas do zero.
+- Variante: `h1_simetria_d4` (`variantes/h1_simetria_d4.py`, sobre h4_bitset_trail), commit 115f78b
+- Correção: 6×6 = 9862 (sementes: 0, 1, 2, 42), 8×8 válidos: sim (sementes 0–4, K=4000, distintos)
+- Nós 6×6: 155788 → 26318 (−83,1%; por semente 6590/6580/6582/6566)
+- Tempo 6×6 mediana [mín, máx]: 2,911 [2,886, 2,945] s → 1,410 [1,400, 1,414] s (−51,6%)
+- Nós/tour 8×8: 3,9447 → 0,4377 (−88,9%)
+- Referências verificadas: hipótese já estava na fila (não passou pelo verificador)
+- Revisor independente: não chamado (auditor rejeitou)
+- Veredito: REJEITADO — o harness deu `CRITERIOS: ATENDIDOS`, mas o auditor rejeitou. O critério de
+  escala do 8×8 foi cumprido quase todo pela expansão (cada folha rende até 8 tours a custo zero de nó),
+  e não pela busca. Pela estimativa do auditor, os nós por folha no 8×8 ficam em ~3,5, perto dos 3,94
+  da referência. Além disso, a escolha de `orbitas=3` não foi documentada com a varredura feita, e a
+  amostra 8×8 passa a vir de ~500 órbitas inteiras em vez de 4000 tours independentes.
+- Comando: harness/bench.sh h1_simetria_d4 (JSON: resultados/20261104_053738_h1_simetria_d4.json)
+- Lição: no 6×6 exaustivo o ganho é real (−83% de nós, −52% de tempo, contagem exata). O que falta é
+  uma medida honesta de escala. Ver H1b em CANDIDATOS.md: (1) reportar nós por folha de busca e tours
+  por folha separados no 8×8, ou não expandir no modo amostral; (2) documentar a escolha de `orbitas`
+  com varredura em sementes fora do benchmark (o implementador usou 5, 7, 9, 13: 1 órbita → 18930 nós,
+  2 → 6774, 3 → 6560, 4–12 → 6560–6656); (3) passar pela confirmação com sementes sorteadas.
+  Com o mesmo número de nós, a expansão + checagem lex-leader deixa a variante mais lenta que h4
+  (0 órbitas: 1,61 s contra 0,90 s).

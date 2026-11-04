@@ -2,11 +2,14 @@
 
 Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo e referência.
 
-## H1: Quebra de simetria D₄ durante a busca (lex-leader) — aberta
+## H1: Quebra de simetria D₄ durante a busca (lex-leader) — rejeitada
 - Mecanismo: percorrer só um representante por órbita (1.245 no 6×6) e gerar as imagens pelas 8
   simetrias. Corta ~8× da árvore.
 - Cuidado: os 13 tours autossimétricos têm órbita menor que 8. A expansão tem que dar exatamente 9862.
 - Referência: canonicalização D₄ já existente em `knight_tours_optimized`; lema de Burnside.
+- Resultado (iteração 3): rejeitada pelo auditor, embora o harness tenha dado ATENDIDOS. No 6×6 os nós caíram
+  83% e o tempo 52%, com 9862 exatos. A escala 8×8 (−89% nós/tour) vem quase toda da expansão em 8
+  imagens, que custa zero nó. A escolha de `orbitas=3` não foi documentada. Ver JOURNAL.md e H1b.
 
 ## H2: Contração de caminhos forçados — aberta
 - Mecanismo: quando um vértice fica com grau-alvo atingido por arestas forçadas, a cadeia vira uma
@@ -35,3 +38,13 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
 - Mecanismo: não enumera, só conta 9862 por estados de fronteira. Serve de piso de referência e de
   ponte para o 8×8/10×10. Registrar à parte: não compete com a enumeração no mesmo critério.
 - Referência: Löbbing–Wegener 1996 (BDD); frontier-based search (Minato, ZDD/Graphillion).
+
+## H1b: H1 com medida de escala honesta — aberta
+- Mecanismo: o mesmo de H1 (variante `h1_simetria_d4`, commit 115f78b), mas sem que a expansão infle a
+  escala. Duas opções: (a) no modo amostral (K menor que o total) devolver só os representantes
+  lex-leader, sem expandir, para que nós/tour no 8×8 meça a busca; ou (b) expandir, mas reportar no
+  journal os nós por folha de busca e os tours por folha, ao lado do número do harness.
+  Documentar a escolha de `orbitas` com varredura em sementes fora do benchmark.
+- Referência: lex-leader (Crawford, Ginsberg, Luks, Roy 1996); lema de Burnside.
+- Atenção: a opção (a) muda o comportamento conforme K, e o auditor deve julgar se isso é aceitável.
+  A comparação no 6×6 continua valendo.
