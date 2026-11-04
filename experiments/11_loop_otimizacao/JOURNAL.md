@@ -16,3 +16,4 @@
 - Lição: não vale acelerar a checagem (numba/incremental): o número de nós não muda. Podas estruturais
   mais fortes que |S| = 1 (toughness com |S| ≥ 2) teriam de ser avaliadas por taxa de disparo antes de
   serem implementadas. Os +70 nós na seed 0 vêm da mudança no consumo do RNG do MRV, não de contagem errada.
+- Iteração 1: ACEITO do agente revertido pelo loop (bench.sh h4_bitset_trail: CRITERIOS: NAO_ATENDIDOS (sem ganho de 5% em nós nem em tempo sem sobreposição)). Log: logs/verif_iter1_20261104_051924.txt
