@@ -43,3 +43,7 @@
   A verificação usava como referência o `BASELINE.json` já atualizado pelo agente, comparando
   `h4_bitset_trail` com ela mesma (Δ = 0%). Commits 75ad568 e c326c3b restaurados por cherry-pick;
   o `loop.sh` passou a usar a referência do `BASELINE.json` de antes da iteração.
+- Verificação independente (fora do loop, 2026-11-04): `BENCH_SEMENTES_6="860990 548699 278596 39366"
+  BENCH_SEMENTES_8="652102 642133 666405 233495 675308" harness/bench.sh h4_bitset_trail --ref baseline`
+  → CORRECAO: OK, CRITERIOS: ATENDIDOS. Nós idênticos ao core semente a semente (156724 = 156724),
+  tempo 12,516 [12,468, 12,774] s → 3,040 [2,989, 3,117] s (−75,7%). JSON: resultados/20261104_052117_h4_bitset_trail.json
