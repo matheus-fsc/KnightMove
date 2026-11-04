@@ -1,0 +1,191 @@
+{
+  "candidata": "teste_quebrada",
+  "referencia": "baseline",
+  "data": "2026-11-04 04:59:32",
+  "commit": "ab19fbc8ef83f3987c66215b7b53b4e41af5cdee",
+  "python": "3.14.8",
+  "afinidade": [
+    2
+  ],
+  "rodadas": 1,
+  "sementes_6": [
+    0,
+    1,
+    2,
+    42
+  ],
+  "sementes_8": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "K_8": 4000,
+  "medidas": {
+    "baseline": {
+      "correcao6": [
+        {
+          "semente": 0,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 38600
+        },
+        {
+          "semente": 1,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 38902
+        },
+        {
+          "semente": 2,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 39114
+        },
+        {
+          "semente": 42,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 39172
+        }
+      ],
+      "amostra8": [
+        {
+          "semente": 0,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 15778
+        },
+        {
+          "semente": 1,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 18746
+        },
+        {
+          "semente": 2,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 14169
+        },
+        {
+          "semente": 3,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 16461
+        },
+        {
+          "semente": 4,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 13741
+        }
+      ],
+      "nos6_total": 155788,
+      "nos_por_tour8": 3.94475,
+      "falhas": [],
+      "tempo6": {
+        "mediana_s": 12.186922886000048,
+        "min_s": 12.186922886000048,
+        "max_s": 12.186922886000048,
+        "todos_s": [
+          12.186922886000048
+        ]
+      }
+    },
+    "teste_quebrada": {
+      "correcao6": [
+        {
+          "semente": 0,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9861,
+          "nos": 1
+        },
+        {
+          "semente": 1,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9861,
+          "nos": 1
+        },
+        {
+          "semente": 2,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9861,
+          "nos": 1
+        },
+        {
+          "semente": 42,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9861,
+          "nos": 1
+        }
+      ],
+      "amostra8": [
+        {
+          "semente": 0,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 3999,
+          "nos": 1
+        },
+        {
+          "semente": 1,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 3999,
+          "nos": 1
+        },
+        {
+          "semente": 2,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 3999,
+          "nos": 1
+        },
+        {
+          "semente": 3,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 3999,
+          "nos": 1
+        },
+        {
+          "semente": 4,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 3999,
+          "nos": 1
+        }
+      ],
+      "nos6_total": 4,
+      "nos_por_tour8": 0.00025,
+      "falhas": [
+        "6×6 semente 0: 9862 tours, 9861 distintos, 0 inválidos",
+        "6×6 semente 1: 9862 tours, 9861 distintos, 0 inválidos",
+        "6×6 semente 2: 9862 tours, 9861 distintos, 0 inválidos",
+        "6×6 semente 42: 9862 tours, 9861 distintos, 0 inválidos",
+        "8×8 semente 0: 4000 tours, 3999 distintos, 0 inválidos",
+        "8×8 semente 1: 4000 tours, 3999 distintos, 0 inválidos",
+        "8×8 semente 2: 4000 tours, 3999 distintos, 0 inválidos",
+        "8×8 semente 3: 4000 tours, 3999 distintos, 0 inválidos",
+        "8×8 semente 4: 4000 tours, 3999 distintos, 0 inválidos"
+      ]
+    }
+  },
+  "correcao": "FALHA",
+  "criterios_atendidos": false
+}
