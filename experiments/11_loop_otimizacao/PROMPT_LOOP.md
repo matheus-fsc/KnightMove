@@ -20,15 +20,23 @@ e mantenha o seu contexto enxuto. Passe a cada subagente só o que ele precisa, 
 2. Se houver menos de 2 hipóteses `aberta` na fila, chame o subagente **`pesquisador`** para propor
    de 1 a 3 novas a partir de teoria de grafos ou da literatura (veja "Fontes" abaixo). Cada hipótese
    precisa de mecanismo, motivo para reduzir nós ou custo por nó, e referência. Sem isso, não entra
-   na fila. Se o pesquisador não achar nada com fundamento e a fila estiver vazia, escreva `ESGOTADO`
-   em `ultimo_resultado.txt` e encerre.
-3. Escolha **uma** hipótese `aberta`, priorizando ganho esperado/custo, e marque-a como `testando`.
+   na fila. Passe cada hipótese proposta ao subagente **`verificador-referencias`**: só entra na fila
+   como `aberta` a que voltar CONFIRMADA ou PARCIAL (com a citação corrigida). As NAO_CONFIRMADA vão
+   para `CANDIDATOS.md` como `rejeitada`, com o motivo. Se não sobrar nada com fundamento e a fila
+   estiver vazia, escreva `ESGOTADO` em `ultimo_resultado.txt` e encerre.
+3. Escolha **uma** hipótese `aberta` e marque-a como `testando`. Pese ganho esperado/custo, mas não
+   descarte sempre as caras: se as últimas 3 iterações testaram hipóteses de custo baixo, prefira
+   uma de custo médio ou alto.
 4. Chame o subagente **`implementador`** com a hipótese. Ele a implementa como **variante
    selecionável** (flag ou função separada), sem substituir o baseline, e confirma que compila e roda.
 5. Chame o subagente **`auditor`**, que **não viu a implementação ser feita**. Ele revisa o diff
    (procurando resultados fixos no código, cache de saída, mudança na definição do que é contado ou
    alteração no harness), roda `harness/bench.sh <variante>` e aplica os critérios abaixo. O veredito
-   é do auditor. Você não pode trocá-lo.
+   é do auditor. Você não pode trocá-lo de REJEITADO para ACEITO.
+5b. Se o auditor deu ACEITO, chame o subagente **`revisor-externo`** com o nome da variante, o commit
+   do `BASELINE.json` e a saída do harness. Ele consulta modelos de outra família. Veto final SIM →
+   o veredito vira `REJEITADO`; registre as duas respostas no journal. INDISPONIVEL não muda o
+   veredito, mas fica registrado.
 6. Registre a entrada no `JOURNAL.md`, atualize `CANDIDATOS.md` (e `BASELINE.json` se for ACEITO) e
    faça commit (só neste branch).
 7. Escreva exatamente uma palavra em `ultimo_resultado.txt`: `ACEITO`, `REJEITADO` ou `ESGOTADO`.
@@ -49,8 +57,12 @@ Regras para os subagentes:
 
 - **Correção:** exatamente 9862 ciclos não direcionados no 6×6 em todas as sementes; todos os tours
   da amostra 8×8 são válidos. Falhou em qualquer um → `REJEITADO`, sem exceção.
-- **Ganho real:** melhora de pelo menos 5% em *nós* no 6×6 exaustivo **ou** na mediana de tempo, e o
-  intervalo [mín, máx] das execuções não pode se sobrepor ao do baseline.
+- **Ganho real:** (a) pelo menos 5% a menos de *nós* no 6×6 exaustivo **e** mediana de tempo no
+  máximo 2% pior que a referência; **ou** (b) mediana de tempo pelo menos 5% melhor, sem sobreposição
+  dos intervalos [mín, máx]. Poda que reduz nós mas deixa o motor mais lento não é ganho.
+- **Generalização:** a confirmação final do `loop.sh` roda o harness com sementes sorteadas na hora,
+  diferentes das de desenvolvimento. Parâmetros ajustados às sementes 0, 1, 2, 42 não sobrevivem a
+  isso: escolha parâmetros por argumento, não por varredura no benchmark.
 - **Escala:** os nós por tour na amostra 8×8 não podem piorar mais que 2% em relação ao baseline.
   Ganho só no 6×6 que piora a escala → `REJEITADO`, com anotação.
 - Ao aceitar: atualize `BASELINE.json` com os novos números e o hash do commit.
@@ -73,6 +85,8 @@ Regras para os subagentes:
 - Nós 6×6: <baseline> → <novo> (<Δ%>)
 - Tempo 6×6 mediana [mín, máx]: <baseline> → <novo>
 - Nós/tour 8×8: <baseline> → <novo>
+- Referências verificadas: <status do verificador-referencias, se a hipótese é nova>
+- Revisor externo: <veto Kimi / veto DeepSeek, ou "não chamado">
 - Veredito: ACEITO / REJEITADO — <uma frase do porquê>
 - Comando: harness/bench.sh <variante>
 ```
