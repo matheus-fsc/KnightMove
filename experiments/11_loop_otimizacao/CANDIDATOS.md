@@ -13,10 +13,12 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
   super-aresta. O grafo efetivo encolhe e a propagação fica mais barata.
 - Referência: Kocay 1992; tese de Chalaturnyk 2008 (conferir as seções do algoritmo).
 
-## H3: Poda por 2-conexidade / vértice de corte — aberta
+## H3: Poda por 2-conexidade / vértice de corte — rejeitada
 - Mecanismo: um grafo hamiltoniano é 2-conexo. Se o grafo das arestas ainda possíveis tiver um
   vértice de corte, o ramo morre. Checagem incremental ou a cada k decisões, para controlar o custo.
 - Referência: condição necessária clássica (toughness ≥ 1); Chvátal 1973.
+- Resultado (iteração 1): rejeitada. Nós +0,05%, tempo +31%. A poda quase nunca dispara depois de
+  R2 + union-find (1 poda em ~19k checagens no 6×6). Ver JOURNAL.md.
 
 ## H4: Estado em bitset com desfazer por trail — aberta
 - Mecanismo: 80 arestas cabem em 2 × uint64. Fixar, checar grau e propagar viram operações de máscara;
