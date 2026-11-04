@@ -77,3 +77,34 @@
   2 → 6774, 3 → 6560, 4–12 → 6560–6656); (3) passar pela confirmação com sementes sorteadas.
   Com o mesmo número de nós, a expansão + checagem lex-leader deixa a variante mais lenta que h4
   (0 órbitas: 1,61 s contra 0,90 s).
+
+## Iteração 4 — 2026-11-04 — H1b: H1 com medida de escala honesta
+- Mecanismo: o mesmo lex-leader D₄ da H1 sobre h4_bitset_trail, com S = as 3 órbitas de arestas dos
+  vizinhos de canto na borda, D₄·(0,1), escolhidas por argumento estrutural: grau 3 e ação livre de D₄.
+  A expansão em 8 imagens foi mantida no caminho do harness, que é a opção (b) da H1b. A expansão ficou
+  mais barata (a sequência de vértices sai permutada uma vez por folha). Foi acrescentada
+  `resolver_instrumentado(..., expandir=False)` para medir nós por folha de busca.
+- Referência: lex-leader (Crawford, Ginsberg, Luks, Roy 1996); lema de Burnside.
+- Variante: `h1b_simetria_escala` (`variantes/h1b_simetria_escala.py`), commit aa63e15
+- Correção: 6×6 = 9862 (sementes: 0, 1, 2, 42), 8×8 válidos: sim (sementes 0–4, K=4000, distintos)
+- Nós 6×6: 155788 → 27422 (−82,4%; por semente 6828/6846/6874/6874)
+- Tempo 6×6 mediana [mín, máx]: 2,422 [2,400, 2,481] s → 0,845 [0,841, 0,857] s (−65,1%)
+- Nós/tour 8×8: 3,9447 → 0,4377 no harness, inflado pela expansão. Em nós por folha, com
+  `expandir=False`: 3,9447 → 3,5891 (−9,0%), por semente 3,59/3,67/3,54/3,49/3,66. A semente 4
+  piora 6,6%.
+- Referências verificadas: hipótese já estava na fila (não passou pelo verificador)
+- Revisor independente: não chamado (auditor rejeitou)
+- Veredito: REJEITADO. O harness deu `CRITERIOS: ATENDIDOS` e não há regressão medida, mas falta
+  evidência de escala. Nas 5 sementes do 8×8 as 4000 folhas têm um único padrão em S, o lex poda 0
+  folhas e a fase S gasta 16 nós. A busca amostral não sai do primeiro sub-ramo de S, então os −9% vêm
+  de qual sub-ramo foi amostrado, não da quebra de simetria. O número do harness segue inflado por
+  construção.
+- Comando: harness/bench.sh h1b_simetria_escala (JSON: resultados/20261104_062419_h1b_simetria_escala.json)
+- Lição: no 8×8 amostral (K=4000), a quebra de simetria em DFS é inócua: todas as K folhas caem num só
+  padrão de S. O ganho de H1 é exaustivo (6×6: −82% de nós, −65% de tempo) e o critério de escala, do
+  jeito que está, não consegue medi-lo de forma honesta. Para reabrir, precisa de: (1) amostra 8×8 que
+  atravesse vários padrões de S (reiniciar por padrão, ou sortear o padrão), com o número de padrões e
+  de folhas rejeitadas reportado; (2) decidir com o mantenedor se o modo amostral pode devolver só
+  representantes (opção (a)), porque isso muda o comportamento conforme K; (3) justificar 3 contra 4
+  órbitas: com 4, a varredura fora do benchmark deu 26312 nós contra 27018. É uma decisão de critério,
+  não de implementação, e o loop não deve tentar H1 de novo sem ela.

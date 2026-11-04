@@ -39,7 +39,7 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
   ponte para o 8×8/10×10. Registrar à parte: não compete com a enumeração no mesmo critério.
 - Referência: Löbbing–Wegener 1996 (BDD); frontier-based search (Minato, ZDD/Graphillion).
 
-## H1b: H1 com medida de escala honesta — aberta
+## H1b: H1 com medida de escala honesta — rejeitada
 - Mecanismo: o mesmo de H1 (variante `h1_simetria_d4`, commit 115f78b), mas sem que a expansão infle a
   escala. Duas opções: (a) no modo amostral (K menor que o total) devolver só os representantes
   lex-leader, sem expandir, para que nós/tour no 8×8 meça a busca; ou (b) expandir, mas reportar no
@@ -48,3 +48,7 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
 - Referência: lex-leader (Crawford, Ginsberg, Luks, Roy 1996); lema de Burnside.
 - Atenção: a opção (a) muda o comportamento conforme K, e o auditor deve julgar se isso é aceitável.
   A comparação no 6×6 continua valendo.
+- Resultado (iteração 4): rejeitada pelo auditor (o harness deu ATENDIDOS). Variante `h1b_simetria_escala`,
+  aa63e15. 6×6: −82% de nós e −65% de tempo, com 9862 exatos. 8×8: nós por folha −9%, mas a amostra
+  K=4000 fica num único padrão de S e o lex não poda nada, então a escala não mede a quebra de simetria.
+  Reabrir só com uma decisão do mantenedor sobre como medir escala para simetria (ver JOURNAL.md, iteração 4).
