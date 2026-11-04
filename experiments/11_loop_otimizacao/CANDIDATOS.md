@@ -30,9 +30,12 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
 - Resultado (iteração 2): aceita. Mesma árvore (nós idênticos por semente), tempo 6×6 mediana
   12,61 s → 3,01 s (−76%). Variante `h4_bitset_trail` é o novo baseline. Ver JOURNAL.md.
 
-## H5: Ordem de arestas inspirada em Chalaturnyk 2008 — aberta
+## H5: Ordem de arestas inspirada em Chalaturnyk 2008 — rejeitada
 - Mecanismo: reproduzir a heurística de seleção da tese (Apêndice A) e comparar com MRV + f∞.
 - Referência: tese, Apêndice A e Tabela 11.2.
+- Resultado (iteração 5): rejeitada. A variante `h5_ordem_chalaturnyk` (9a2092f) usa âncora em grau
+  decrescente (§6.2) e a primeira aresta livre (§6.1.1). Nós 6×6 +24,6%, tempo +4,7%, nós/tour 8×8 +3,6%.
+  MRV + f∞ é mais forte que a ordem da tese no grafo do cavalo. Ver JOURNAL.md.
 
 ## H6: DP de fronteira só para contar (baseline de contagem) — aberta
 - Mecanismo: não enumera, só conta 9862 por estados de fronteira. Serve de piso de referência e de

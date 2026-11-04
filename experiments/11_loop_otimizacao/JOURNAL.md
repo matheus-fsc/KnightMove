@@ -108,3 +108,29 @@
   representantes (opção (a)), porque isso muda o comportamento conforme K; (3) justificar 3 contra 4
   órbitas: com 4, a varredura fora do benchmark deu 26312 nós contra 27018. É uma decisão de critério,
   não de implementação, e o loop não deve tentar H1 de novo sem ela.
+
+## Iteração 5 — 2026-11-04 — H5: ordem de ramificação de Chalaturnyk 2008
+- Mecanismo: em h4_bitset_trail, só a seleção de ramificação foi trocada (`_escolher`). A âncora vem de
+  uma lista fixa de vértices em grau decrescente no grafo original, como na tese, §6.2 "Vertex Selection",
+  p. 49–50, que é o padrão dela (coluna t_desc da Tabela 11.2). A âncora é mantida até atingir grau 2.
+  Ramifica na primeira aresta livre da adjacência da âncora, ordenada por rótulo (§6.1.1, p. 41; §11.1,
+  p. 85), com valor "incluir" antes de "excluir" (Apêndice A.3). Empate de grau desempatado por rótulo
+  crescente, porque a tese não especifica. A regra é determinística e ignora a semente.
+- Referência: Chalaturnyk 2008, §6.1.1, §6.2, Apêndice A.3, Tabela 11.2.
+- Variante: `h5_ordem_chalaturnyk` (`variantes/h5_ordem_chalaturnyk.py`), commit 9a2092f
+- Correção: 6×6 = 9862 (sementes: 0, 1, 2, 42), 8×8 válidos: sim
+- Nós 6×6: 155788 → 194160 (+24,6%; 48540 em cada semente)
+- Tempo 6×6 mediana [mín, máx]: 2,418 [2,406, 2,497] s → 2,533 [2,520, 2,560] s (+4,7%)
+- Nós/tour 8×8: 3,9447 → 4,0875 (+3,6%)
+- Referências verificadas: hipótese já estava na fila (não passou pelo verificador). O auditor também
+  não conferiu as páginas citadas.
+- Revisor independente: não chamado (auditor rejeitou)
+- Veredito: REJEITADO — a ordem estática por grau com âncora persistente gera uma árvore maior que
+  MRV + f∞. Piora nós (+24,6%), tempo (+4,7%) e escala 8×8 (+3,6%, acima do limite de 2%).
+- Comando: harness/bench.sh h5_ordem_chalaturnyk (JSON: resultados/20261104_063730_h5_ordem_chalaturnyk.json)
+- Lição: o resultado não contradiz a tese. Na Tabela 11.2, a ordem fixa por grau ganha da ordem dinâmica
+  por maior grau (t_max, Kocay 1992), não de uma regra MRV com desempate f∞. No grafo do cavalo, que é
+  quase regular (graus 2–8), a ordem por grau decrescente começa pelo centro do tabuleiro, enquanto o MRV
+  começa pelos cantos, que são os pontos de restrição. A variante `ordem='asc'` (t_asc) não foi medida,
+  para não escolher olhando o benchmark. Uma heurística de seleção nova precisa vencer MRV + f∞, não a
+  ordem do Kocay.
