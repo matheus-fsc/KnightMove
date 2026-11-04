@@ -1,0 +1,29 @@
+{
+  "variante": "baseline",
+  "descricao": "core/knight_tours.py intocado (R2 + union-find + MRV + f∞)",
+  "commit": "4c3e1eead684f942b4568ce9cc0faca16864ad51",
+  "data": "2026-11-04 05:01:13",
+  "comando": "harness/bench.sh baseline",
+  "resultado": "resultados/20261104_050113_baseline.json",
+  "nos6_total": 155788,
+  "nos6_por_semente": {
+    "0": 38600,
+    "1": 38902,
+    "2": 39114,
+    "42": 39172
+  },
+  "nos_por_tour8": 3.94475,
+  "tempo6": {
+    "mediana_s": 12.36279300199999,
+    "min_s": 12.25962675400001,
+    "max_s": 12.74988572999996,
+    "todos_s": [
+      12.36279300199999,
+      12.705099043000018,
+      12.359224953999956,
+      12.25962675400001,
+      12.74988572999996
+    ]
+  },
+  "nota": "Os critérios comparam candidata e referência medidas na mesma execução do harness; os tempos aqui são só registro."
+}
