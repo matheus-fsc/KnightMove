@@ -60,7 +60,7 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
   K=4000 fica num único padrão de S e o lex não poda nada, então a escala não mede a quebra de simetria.
   Reabrir só com uma decisão do mantenedor sobre como medir escala para simetria (ver JOURNAL.md, iteração 4).
 
-## H7: Candidatos do MRV em buckets de pontuação (mesma árvore do h2) — testando
+## H7: Candidatos do MRV em buckets de pontuação (mesma árvore do h2) — rejeitada
 - Mecanismo: `_escolher` varre os V vértices a cada nó para calcular `s = 100·grau − disp`. Os candidatos
   têm `grau ∈ {0,1}` e `disp ∈ {2..8}`, então são no máximo 14 pontuações. Manter um bitmask de vértices
   por pontuação, atualizado em `_propagar`/`_desfazer` quando `grau` ou `disp` mudam; `_escolher` pega o
@@ -71,6 +71,9 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
   Lecoutre, C. (2013), "Sparse-Sets for Domain Implementation", CP Workshop TRICS, HAL hal-01339250.
   Nenhuma das duas trata de MRV nem de buckets por bitmask: o uso aqui é adaptação de técnica padrão de CP.
 - Verificador: PARCIAL (nome do primeiro autor de 2013 corrigido; adaptação declarada).
+- Resultado (iteração 7): rejeitada. Variante `h7_buckets_mrv` (9394493): nós idênticos ao h2, tempo 6×6
+  +35%. O `_escolher` do h2 é só ~5% do tempo; a manutenção dos buckets em `_propagar`/`_desfazer`
+  (~70% do tempo) custa mais do que economiza. Ver JOURNAL.md.
 
 ## H8: Balanço bipartido de deficit por componente das arestas livres — aberta
 - Mecanismo: o grafo do cavalo é bipartido. Com `def(v) = 2 − grau(v)` e F o subgrafo das arestas

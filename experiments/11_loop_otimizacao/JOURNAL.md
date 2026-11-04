@@ -170,3 +170,29 @@
   CRITERIOS: ATENDIDOS; nós 6×6 156348 → 101726 (−34,9%), tempo 2,607 → 2,320 s (−11,0%), nós/tour 8×8
   3,876 → 2,393 (−38,3%). JSON: resultados/20261104_113840_h2_contracao_caminhos.json.
   O `loop.sh` agora deduz o resultado dos commits quando o arquivo falta.
+
+## Iteração 7 — 2026-11-04 — H7: candidatos do MRV em buckets de pontuação
+- Mecanismo: sobre h2_contracao_caminhos, `grau[]`/`disp[]` viraram uma chave `ch[v] = 16·grau + disp`
+  com um bitmask de vértices por chave (`bk[]`), atualizado com dois XOR por extremo em cada fixação
+  (inclusive as remoções da super-aresta do H2) e desfeito no trail. `_escolher` percorre só os 14 buckets
+  com grau ∈ {0,1} e disp ∈ 2..8 em ordem decrescente de s e sorteia no primeiro não vazio, com o mesmo
+  `rng.integers` do h2. Árvore e consumo do RNG idênticos ao h2.
+- Referência: Briggs & Torczon 1993 (ACM LOPLAS 2:59–69); le Clément de Saint-Marcq, Schaus, Solnon,
+  Lecoutre 2013 (TRICS). Adaptação de técnica padrão de CP: nenhuma das duas trata de MRV.
+- Variante: `h7_buckets_mrv` (`variantes/h7_buckets_mrv.py`), commit 9394493
+- Correção: 6×6 = 9862 (sementes: 0, 1, 2, 42), 8×8 válidos: sim (sementes 0–4, K=4000)
+- Nós 6×6: 102266 → 102266 (0,00%; idênticos por semente 25438/25610/25600/25618)
+- Tempo 6×6 mediana [mín, máx]: 2,264 [2,215, 2,315] s → 3,058 [3,028, 3,105] s (+35,0%)
+- Nós/tour 8×8: 2,5030 → 2,5030 (0,00%)
+- Referências verificadas: PARCIAL (nome do primeiro autor de 2013 corrigido; uso para MRV declarado
+  como adaptação). H8 e H9, propostas na mesma rodada, também PARCIAL; entraram na fila como abertas.
+- Revisor independente: não chamado (auditor rejeitou)
+- Veredito: REJEITADO — mesma árvore e +35% de tempo: manter os buckets em toda fixação e desfazer custa
+  mais do que a varredura que eles substituem.
+- Comando: harness/bench.sh h7_buckets_mrv (JSON: resultados/20261104_114718_h7_buckets_mrv.json)
+- Lição: a premissa da hipótese estava errada. Pelo cProfile do implementador (6×6, semente 0), o
+  `_escolher` do h2 pesa só ~5% do tempo (0,086 s de 1,75 s, 12.719 chamadas), enquanto `_propagar` +
+  `_desfazer` somam ~70% e processam muito mais eventos que nós. Qualquer estrutura incremental que
+  acrescente trabalho por fixação para baratear a escolha perde. O custo por nó, em Python puro, está na
+  propagação e no desfazer: o próximo ataque de custo por nó deve mirar ali (port numba da propagação,
+  como a primeira etapa da H9), e o perfil deve ser medido antes de propor.
