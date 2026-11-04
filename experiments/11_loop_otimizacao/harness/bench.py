@@ -22,8 +22,8 @@ Verificação feita AQUI, sem confiar na variante nem em core/:
   - 8×8 amostra (K = K_8 por semente) nas SEMENTES_8: K tours válidos e distintos.
 
 Critérios (PROMPT_LOOP.md):
-  ganho  : nós 6×6 <= 95% da ref, OU (mediana de tempo <= 95% da ref E
-           máx da candidata < mín da ref)
+  ganho  : (nós 6×6 <= 95% da ref E mediana de tempo <= 102% da ref), OU
+           (mediana de tempo <= 95% da ref E máx da candidata < mín da ref)
   escala : nós/tour 8×8 <= 102% da ref
 
 Saída: resumo legível, JSON em --saida e duas linhas finais:
@@ -49,13 +49,21 @@ EXP = AQUI.parent                                       # .../11_loop_otimizacao
 RAIZ = EXP.parents[1]                                   # raiz do repositório
 VARIANTES = EXP / 'variantes'
 
+def _sementes(var, padrao):
+    v = os.environ.get(var, '').strip()
+    return [int(x) for x in v.replace(',', ' ').split()] if v else padrao
+
+
 TOTAL_6 = 9862
-SEMENTES_6 = [0, 1, 2, 42]
+# Sementes de desenvolvimento. Na verificação final o loop.sh passa sementes
+# sorteadas na hora (BENCH_SEMENTES_6 / BENCH_SEMENTES_8), que nenhum agente vê.
+SEMENTES_6 = _sementes('BENCH_SEMENTES_6', [0, 1, 2, 42])
 K_INF = 10**6
-SEMENTES_8 = [0, 1, 2, 3, 4]
+SEMENTES_8 = _sementes('BENCH_SEMENTES_8', [0, 1, 2, 3, 4])
 K_8 = 4000
 GANHO = 0.95
 ESCALA = 1.02
+TEMPO_MAX = 1.02   # ganho só em nós exige mediana de tempo <= 102% da referência
 TIMEOUT_TAREFA = 1800
 
 MOVES = {(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)}
@@ -277,14 +285,18 @@ def main():
         d_nos = mc['nos6_total'] / mr['nos6_total'] - 1
         tc, tr = mc['tempo6'], mr['tempo6']
         d_t = tc['mediana_s'] / tr['mediana_s'] - 1
-        ganho_nos = mc['nos6_total'] <= GANHO * mr['nos6_total']
+        ganho_nos = (mc['nos6_total'] <= GANHO * mr['nos6_total']
+                     and tc['mediana_s'] <= TEMPO_MAX * tr['mediana_s'])
         ganho_t = tc['mediana_s'] <= GANHO * tr['mediana_s'] and tc['max_s'] < tr['min_s']
         escala = mc['nos_por_tour8'] <= ESCALA * mr['nos_por_tour8']
         d_esc = mc['nos_por_tour8'] / mr['nos_por_tour8'] - 1
         print(f'   Δ nós 6×6: {d_nos:+.2%}   Δ mediana de tempo: {d_t:+.2%}   '
               f'Δ nós/tour 8×8: {d_esc:+.2%}')
         if not (ganho_nos or ganho_t):
-            motivos.append('sem ganho de 5% em nós nem em tempo sem sobreposição')
+            if mc['nos6_total'] <= GANHO * mr['nos6_total']:
+                motivos.append(f'ganho em nós, mas o tempo piorou {d_t:+.2%} (limite +2%)')
+            else:
+                motivos.append('sem ganho de 5% em nós nem em tempo sem sobreposição')
         if not escala:
             motivos.append(f'escala 8×8 piorou {d_esc:+.2%}')
         res['criterios'] = {'delta_nos6': d_nos, 'delta_tempo6': d_t, 'delta_nos_tour8': d_esc,
