@@ -59,3 +59,43 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
   aa63e15. 6×6: −82% de nós e −65% de tempo, com 9862 exatos. 8×8: nós por folha −9%, mas a amostra
   K=4000 fica num único padrão de S e o lex não poda nada, então a escala não mede a quebra de simetria.
   Reabrir só com uma decisão do mantenedor sobre como medir escala para simetria (ver JOURNAL.md, iteração 4).
+
+## H7: Candidatos do MRV em buckets de pontuação (mesma árvore do h2) — testando
+- Mecanismo: `_escolher` varre os V vértices a cada nó para calcular `s = 100·grau − disp`. Os candidatos
+  têm `grau ∈ {0,1}` e `disp ∈ {2..8}`, então são no máximo 14 pontuações. Manter um bitmask de vértices
+  por pontuação, atualizado em `_propagar`/`_desfazer` quando `grau` ou `disp` mudam; `_escolher` pega o
+  bucket não vazio de maior `s` e extrai os candidatos em ordem crescente (`m & -m`), igual à lista atual.
+  Mesmo `len(cand)` e mesmo sorteio → árvore e consumo do RNG idênticos ao h2. Só ataca custo por nó.
+- Referência: Briggs, P.; Torczon, L. (1993), "An efficient representation for sparse sets", ACM LOPLAS
+  2(1–4):59–69, DOI 10.1145/176454.176484; le Clément de Saint-Marcq, V.; Schaus, P.; Solnon, C.;
+  Lecoutre, C. (2013), "Sparse-Sets for Domain Implementation", CP Workshop TRICS, HAL hal-01339250.
+  Nenhuma das duas trata de MRV nem de buckets por bitmask: o uso aqui é adaptação de técnica padrão de CP.
+- Verificador: PARCIAL (nome do primeiro autor de 2013 corrigido; adaptação declarada).
+
+## H8: Balanço bipartido de deficit por componente das arestas livres — aberta
+- Mecanismo: o grafo do cavalo é bipartido. Com `def(v) = 2 − grau(v)` e F o subgrafo das arestas
+  livres, cada componente de F precisa ter soma de deficit dos brancos = soma dos pretos; senão, poda.
+  Se e é ponte de F, `x_e = D_W(S) − D_B(S)` do lado S, forçando 0/1 sem nó. Custo O(V+E) por checagem.
+- Go/no-go obrigatório (lição de H3): instrumentar o h2 e só implementar se disparar em ≥ 5% dos nós.
+- Referência: inspirada no teste de bipartição de Kocay, descrito em Chalaturnyk 2008, §9.2.1 (p. 68–69:
+  "if a bipartition is found, c is set to the absolute value of the difference of the two sets found"),
+  §9.2.2 (p. 69–70), §9.3.1–9.3.2 (p. 70–72); Kocay, W. (1992), Discrete Math. 101(1–3):171–188,
+  DOI 10.1016/0012-365X(92)90601-B. Kocay usa a diferença de tamanho das classes no Gr inteiro, sem
+  deficit e sem componentes: a versão por componente com deficit e a regra da ponte são generalização
+  própria, não citação.
+- Verificador: PARCIAL.
+
+## H9: Filtragem GAC do 2-fator bipartido (fluxo + SCC) com kernel numba — aberta
+- Mecanismo: o ciclo hamiltoniano é um 2-fator; no grafo bipartido isso é um b-emparelhamento W–B com
+  `b(v) = def(v)` nas arestas livres. Manter o emparelhamento por caminhos aumentantes; sem
+  b-emparelhamento perfeito → poda; SCC no residual desliga arestas fora de todo b-emparelhamento perfeito.
+  Kernel (estado, trail, R2, `outro[]`, fluxo) em numba. Sugestão: primeiro o port numba sem filtragem
+  (mesma árvore com buffer de sorteios pré-gerado), depois o filtro, para separar os ganhos.
+  Medir a taxa de disparo fora do loop antes (networkx max-flow em cada nó do h2).
+- Referência: Régin (1994), "A Filtering Algorithm for Constraints of Difference in CSPs", AAAI-94,
+  p. 362–367; Régin (1996), "Generalized Arc Consistency for Global Cardinality Constraint", AAAI-96,
+  p. 209–215; Kaya & Hooker (2006), "A Filter for the Circuit Constraint", CP 2006, LNCS 4204, p. 706–710,
+  DOI 10.1007/11889205_55; Lam, Pitrou & Seibert (2015), "Numba: A LLVM-based Python JIT Compiler",
+  LLVM-HPC '15, DOI 10.1145/2833157.2833162. Tutte (1952) só como contexto de f-fatores. A redução
+  "2-fator → b-emparelhamento/gcc via Régin 1996" é adaptação própria.
+- Verificador: PARCIAL.
