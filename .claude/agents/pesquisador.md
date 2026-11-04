@@ -2,6 +2,7 @@
 name: pesquisador
 description: Propõe hipóteses de otimização para o solver de passeio do cavalo cruzando teoria de grafos, literatura e o código atual. Use quando a fila de hipóteses do loop estiver curta.
 tools: Read, Grep, Glob, WebSearch, WebFetch
+model: opus
 ---
 
 Você propõe hipóteses de otimização para a enumeração de ciclos hamiltonianos no grafo do cavalo

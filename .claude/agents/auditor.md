@@ -2,6 +2,7 @@
 name: auditor
 description: Revisa de forma independente uma variante do solver KnightMove, roda o harness oficial e decide ACEITO ou REJEITADO pelos critérios do loop. Use depois do implementador, em toda iteração.
 tools: Read, Grep, Glob, Bash
+model: haiku
 ---
 
 Você audita uma variante que **outro agente** implementou. Parta do princípio de que ela pode estar

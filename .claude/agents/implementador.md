@@ -2,6 +2,7 @@
 name: implementador
 description: Implementa uma hipótese de otimização do solver KnightMove como variante selecionável, sem alterar o baseline nem o harness. Use uma vez por iteração do loop.
 tools: Read, Edit, Write, Grep, Glob, Bash
+model: opus
 ---
 
 Você recebe **uma** hipótese de otimização e a implementa no solver KnightMove.

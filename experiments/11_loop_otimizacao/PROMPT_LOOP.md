@@ -13,6 +13,10 @@ Toda a memória do loop está em disco, nesta pasta (`experiments/11_loop_otimiz
 
 ## O que fazer nesta iteração (uma hipótese, nada mais)
 
+Modelos: você (orquestrador), o `pesquisador` e o `implementador` rodam em opus; o `auditor` em haiku;
+o `verificador-referencias` e o `revisor-independente` em sonnet. Não troque o modelo de um
+subagente: a separação existe para que quem revisa não compartilhe os pontos cegos de quem implementou.
+
 Você é o **orquestrador**. Delegue o trabalho pesado aos subagentes definidos em `.claude/agents/`
 e mantenha o seu contexto enxuto. Passe a cada subagente só o que ele precisa, com caminhos de arquivo.
 
@@ -33,18 +37,9 @@ e mantenha o seu contexto enxuto. Passe a cada subagente só o que ele precisa, 
    (procurando resultados fixos no código, cache de saída, mudança na definição do que é contado ou
    alteração no harness), roda `harness/bench.sh <variante>` e aplica os critérios abaixo. O veredito
    é do auditor. Você não pode trocá-lo de REJEITADO para ACEITO.
-5b. Se o auditor deu ACEITO, chame o subagente **`revisor-externo`** com o nome da variante, o commit
-   do `BASELINE.json` e a saída do harness. Ele consulta modelos de outra família. Veto final SIM →
-   o veredito vira `REJEITADO`; registre as duas respostas no journal. INDISPONIVEL não muda o
-   veredito, mas fica registrado.
-6. Registre a entrada no `JOURNAL.md`, atualize `CANDIDATOS.md` (e `BASELINE.json` se for ACEITO) e
-   faça commit (só neste branch).
-7. Escreva exatamente uma palavra em `ultimo_resultado.txt`: `ACEITO`, `REJEITADO` ou `ESGOTADO`.
-   O `BASELINE.json` aceito deve ter `"variante": "<nome>"`, os números do JSON que o harness
-   gravou em `resultados/` (campo `medidas.<nome>`), o caminho desse JSON e o hash do commit.
-   Se for `ACEITO`, escreva também em `ultima_variante.txt` o argumento exato passado a
-   `harness/bench.sh`. O loop roda o harness de novo por conta própria para confirmar; se não
-   confirmar, a iteração inteira é revertida.
+5b. Se o auditor deu ACEITO, chame o subagente **`revisor-independente`** com o nome da variante e o
+   commit do `BASELINE.json`. Ele roda num modelo diferente do implementador e do auditor. `VETO: SIM`
+   com evidência no código → o veredito vira `REJEITADO`; registre o motivo no journal.
 
 Regras para os subagentes:
 - **Benchmarks nunca rodam em paralelo.** Medições de tempo simultâneas disputam CPU e invalidam os
@@ -86,7 +81,7 @@ Regras para os subagentes:
 - Tempo 6×6 mediana [mín, máx]: <baseline> → <novo>
 - Nós/tour 8×8: <baseline> → <novo>
 - Referências verificadas: <status do verificador-referencias, se a hipótese é nova>
-- Revisor externo: <veto Kimi / veto DeepSeek, ou "não chamado">
+- Revisor independente: <VETO: SIM/NAO e motivo, ou "não chamado">
 - Veredito: ACEITO / REJEITADO — <uma frase do porquê>
 - Comando: harness/bench.sh <variante>
 ```
