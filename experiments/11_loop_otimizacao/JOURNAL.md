@@ -162,3 +162,11 @@
   subciclo), e a checagem nova custa em todo nó. O custo por nó segue sendo o gargalo: a próxima
   hipótese de custo por nó (numba/arrays fixos sobre h2) tem margem. Falta a confirmação com sementes
   sorteadas do `loop.sh`.
+- Correção (fora do loop, 2026-11-04): as iterações que aceitaram H2 (3 vezes, commits 527bfd4, fe2f766,
+  af165c5) foram revertidas pelo `loop.sh` porque o orquestrador encerrou sem gravar
+  `ultimo_resultado.txt`. A última versão (131b3a8 + af165c5) foi restaurada por cherry-pick e verificada
+  com sementes sorteadas: `BENCH_SEMENTES_6="472022 823122 470520 878120" BENCH_SEMENTES_8="261418 744880
+  298945 648870 490130" harness/bench.sh h2_contracao_caminhos --ref h4_bitset_trail` → CORRECAO: OK,
+  CRITERIOS: ATENDIDOS; nós 6×6 156348 → 101726 (−34,9%), tempo 2,607 → 2,320 s (−11,0%), nós/tour 8×8
+  3,876 → 2,393 (−38,3%). JSON: resultados/20261104_113840_h2_contracao_caminhos.json.
+  O `loop.sh` agora deduz o resultado dos commits quando o arquivo falta.
