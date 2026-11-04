@@ -134,3 +134,31 @@
   começa pelos cantos, que são os pontos de restrição. A variante `ordem='asc'` (t_asc) não foi medida,
   para não escolher olhando o benchmark. Uma heurística de seleção nova precisa vencer MRV + f∞, não a
   ordem do Kocay.
+
+## Iteração 6 — 2026-11-04 — H2: contração de caminhos forçados (super-aresta)
+- Mecanismo: sobre h4_bitset_trail, o union-find foi trocado por um mapa de pontas `outro[]` (cada ponta
+  de caminho fixado aponta para a outra), desfeito pelo trail. A regra nova: quando um caminho é criado ou
+  estendido, a aresta livre entre as suas duas pontas é desligada na propagação, sem contar nó, a menos que
+  o caminho já tenha V−1 arestas. No h4 essa aresta ficava livre até alguém fixá-la em 1. Enquanto isso,
+  inflava a disponibilidade das pontas, atrasava a R2 e podia ser escolhida para ramificar, gastando um nó
+  só para descobrir o subciclo. A "contração" no sentido de grafo reduzido já existia no h4, porque a R2
+  desliga as arestas livres de vértices de grau 2. Com `simples=False` (controle: só a troca do union-find,
+  sem a regra) os nós são idênticos aos do h4, segundo o implementador; o revisor não reconfirmou.
+- Referência: Chalaturnyk 2008, §3.4 (p. 14–17), §3.5.1 (p. 18–20), §6.1.1 (p. 36–42); Kocay 1992 via
+  tese. Citações não conferidas pelo verificador-referencias, porque a hipótese já estava na fila.
+- Variante: `h2_contracao_caminhos` (`variantes/h2_contracao_caminhos.py`, sobre h4), commit 131b3a8
+- Correção: 6×6 = 9862 (sementes: 0, 1, 2, 42), 8×8 válidos: sim (sementes 0–4, K=4000, 4000/4000 distintos)
+- Nós 6×6: 155788 → 102266 (−34,4%; por semente 25438/25610/25600/25618)
+- Tempo 6×6 mediana [mín, máx]: 2,914 [2,911, 2,933] s → 2,677 [2,672, 2,697] s (−8,1%, sem sobreposição)
+- Nós/tour 8×8: 3,9447 → 2,5030 (−36,5%; as 5 sementes melhoram)
+- Referências verificadas: hipótese já estava na fila (não passou pelo verificador)
+- Revisor independente: VETO: NAO. A leitura de código confirmou a contagem de nós igual à do h4, o
+  desfazer de `outro[]` em LIFO e a poda sólida: a aresta fecharia um ciclo com menos de V vértices. O
+  teste dinâmico do revisor (6×6 com semente 7, 7×7) não terminou a tempo.
+- Veredito: ACEITO — a regra da super-aresta corta um terço da árvore no 6×6 e no 8×8. Atende a (a) e a
+  (b), com os intervalos de tempo separados.
+- Comando: harness/bench.sh h2_contracao_caminhos (JSON: resultados/20261104_070148_h2_contracao_caminhos.json)
+- Lição: −34% de nós rendeu só −8% de tempo. Os nós cortados eram baratos (ramos que morriam logo no
+  subciclo), e a checagem nova custa em todo nó. O custo por nó segue sendo o gargalo: a próxima
+  hipótese de custo por nó (numba/arrays fixos sobre h2) tem margem. Falta a confirmação com sementes
+  sorteadas do `loop.sh`.

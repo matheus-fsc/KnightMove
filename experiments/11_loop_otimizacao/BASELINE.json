@@ -1,28 +1,28 @@
 {
-  "variante": "h4_bitset_trail",
-  "descricao": "H4: estado em bitset (int Python) + desfazer por trail; mesma árvore de busca do core/knight_tours.py",
-  "commit": "75ad568faba1cba8ab9731f5e1f8c5084067e7d7",
-  "data": "2026-11-04 05:13:58",
-  "comando": "harness/bench.sh h4_bitset_trail",
-  "resultado": "resultados/20261104_051358_h4_bitset_trail.json",
-  "nos6_total": 155788,
+  "variante": "h2_contracao_caminhos",
+  "descricao": "H2: sobre h4_bitset_trail, mapa de pontas de caminho (outro[]) no lugar do union-find e remoção, na propagação, da aresta livre que fecharia um caminho fixado em subciclo",
+  "commit": "131b3a8867224c4c17c946099428b01b1be35655",
+  "data": "2026-11-04 07:01:48",
+  "comando": "harness/bench.sh h2_contracao_caminhos",
+  "resultado": "resultados/20261104_070148_h2_contracao_caminhos.json",
+  "nos6_total": 102266,
   "nos6_por_semente": {
-    "0": 38600,
-    "1": 38902,
-    "2": 39114,
-    "42": 39172
+    "0": 25438,
+    "1": 25610,
+    "2": 25600,
+    "42": 25618
   },
-  "nos_por_tour8": 3.94475,
+  "nos_por_tour8": 2.50305,
   "tempo6": {
-    "mediana_s": 3.011438425000051,
-    "min_s": 2.940893158000108,
-    "max_s": 3.1416831139999886,
+    "mediana_s": 2.6768216239997855,
+    "min_s": 2.671976743000414,
+    "max_s": 2.69696394300081,
     "todos_s": [
-      3.1416831139999886,
-      3.0003483360001155,
-      2.940893158000108,
-      3.0932731020002393,
-      3.011438425000051
+      2.671976743000414,
+      2.6768216239997855,
+      2.69696394300081,
+      2.6734543109996594,
+      2.6773683589999564
     ]
   },
   "nota": "Os critérios comparam candidata e referência medidas na mesma execução do harness; os tempos aqui são só registro."

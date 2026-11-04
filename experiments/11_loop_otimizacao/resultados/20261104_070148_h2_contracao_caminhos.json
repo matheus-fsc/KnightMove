@@ -1,0 +1,205 @@
+{
+  "candidata": "h2_contracao_caminhos",
+  "referencia": "h4_bitset_trail",
+  "data": "2026-11-04 07:01:48",
+  "commit": "131b3a8867224c4c17c946099428b01b1be35655",
+  "python": "3.14.8",
+  "afinidade": [
+    2
+  ],
+  "rodadas": 5,
+  "sementes_6": [
+    0,
+    1,
+    2,
+    42
+  ],
+  "sementes_8": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "K_8": 4000,
+  "medidas": {
+    "h4_bitset_trail": {
+      "correcao6": [
+        {
+          "semente": 0,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 38600
+        },
+        {
+          "semente": 1,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 38902
+        },
+        {
+          "semente": 2,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 39114
+        },
+        {
+          "semente": 42,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 39172
+        }
+      ],
+      "amostra8": [
+        {
+          "semente": 0,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 15778
+        },
+        {
+          "semente": 1,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 18746
+        },
+        {
+          "semente": 2,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 14169
+        },
+        {
+          "semente": 3,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 16461
+        },
+        {
+          "semente": 4,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 13741
+        }
+      ],
+      "nos6_total": 155788,
+      "nos_por_tour8": 3.94475,
+      "falhas": [],
+      "tempo6": {
+        "mediana_s": 2.9143603419997817,
+        "min_s": 2.9110769079998136,
+        "max_s": 2.933401394999237,
+        "todos_s": [
+          2.9140795540006366,
+          2.933401394999237,
+          2.9143603419997817,
+          2.9110769079998136,
+          2.9235498510006437
+        ]
+      }
+    },
+    "h2_contracao_caminhos": {
+      "correcao6": [
+        {
+          "semente": 0,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 25438
+        },
+        {
+          "semente": 1,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 25610
+        },
+        {
+          "semente": 2,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 25600
+        },
+        {
+          "semente": 42,
+          "tours": 9862,
+          "invalidos": 0,
+          "distintos": 9862,
+          "nos": 25618
+        }
+      ],
+      "amostra8": [
+        {
+          "semente": 0,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 10737
+        },
+        {
+          "semente": 1,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 11933
+        },
+        {
+          "semente": 2,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 8655
+        },
+        {
+          "semente": 3,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 9887
+        },
+        {
+          "semente": 4,
+          "tours": 4000,
+          "invalidos": 0,
+          "distintos": 4000,
+          "nos": 8849
+        }
+      ],
+      "nos6_total": 102266,
+      "nos_por_tour8": 2.50305,
+      "falhas": [],
+      "tempo6": {
+        "mediana_s": 2.6768216239997855,
+        "min_s": 2.671976743000414,
+        "max_s": 2.69696394300081,
+        "todos_s": [
+          2.671976743000414,
+          2.6768216239997855,
+          2.69696394300081,
+          2.6734543109996594,
+          2.6773683589999564
+        ]
+      }
+    }
+  },
+  "criterios": {
+    "delta_nos6": -0.3435566282383752,
+    "delta_tempo6": -0.08150629645097396,
+    "delta_nos_tour8": -0.36547309715444576,
+    "ganho_nos": true,
+    "ganho_tempo": true,
+    "escala": true
+  },
+  "correcao": "OK",
+  "criterios_atendidos": true
+}

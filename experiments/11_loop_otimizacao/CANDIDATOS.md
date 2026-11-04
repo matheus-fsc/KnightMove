@@ -11,10 +11,14 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
   83% e o tempo 52%, com 9862 exatos. A escala 8×8 (−89% nós/tour) vem quase toda da expansão em 8
   imagens, que custa zero nó. A escolha de `orbitas=3` não foi documentada. Ver JOURNAL.md e H1b.
 
-## H2: Contração de caminhos forçados — aberta
+## H2: Contração de caminhos forçados — aceita
 - Mecanismo: quando um vértice fica com grau-alvo atingido por arestas forçadas, a cadeia vira uma
   super-aresta. O grafo efetivo encolhe e a propagação fica mais barata.
 - Referência: Kocay 1992; tese de Chalaturnyk 2008 (conferir as seções do algoritmo).
+- Resultado (iteração 6): aceita. A contração em si já existia no h4: a R2 desliga as arestas livres dos
+  vértices de grau 2. O ganho vem da regra da super-aresta: a aresta livre entre as duas pontas de um
+  caminho fixado é desligada na propagação. Nós 6×6 −34,4%, tempo −8,1%, nós/tour 8×8 −36,5%.
+  Variante `h2_contracao_caminhos` (131b3a8) é o novo baseline. Ver JOURNAL.md.
 
 ## H3: Poda por 2-conexidade / vértice de corte — rejeitada
 - Mecanismo: um grafo hamiltoniano é 2-conexo. Se o grafo das arestas ainda possíveis tiver um
