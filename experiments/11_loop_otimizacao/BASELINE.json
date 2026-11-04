@@ -1,10 +1,10 @@
 {
-  "variante": "baseline",
-  "descricao": "core/knight_tours.py intocado (R2 + union-find + MRV + f∞)",
-  "commit": "4c3e1eead684f942b4568ce9cc0faca16864ad51",
-  "data": "2026-11-04 05:01:13",
-  "comando": "harness/bench.sh baseline",
-  "resultado": "resultados/20261104_050113_baseline.json",
+  "variante": "h4_bitset_trail",
+  "descricao": "H4: estado em bitset (int Python) + desfazer por trail; mesma árvore de busca do core/knight_tours.py",
+  "commit": "75ad568faba1cba8ab9731f5e1f8c5084067e7d7",
+  "data": "2026-11-04 05:13:58",
+  "comando": "harness/bench.sh h4_bitset_trail",
+  "resultado": "resultados/20261104_051358_h4_bitset_trail.json",
   "nos6_total": 155788,
   "nos6_por_semente": {
     "0": 38600,
@@ -14,15 +14,15 @@
   },
   "nos_por_tour8": 3.94475,
   "tempo6": {
-    "mediana_s": 12.36279300199999,
-    "min_s": 12.25962675400001,
-    "max_s": 12.74988572999996,
+    "mediana_s": 3.011438425000051,
+    "min_s": 2.940893158000108,
+    "max_s": 3.1416831139999886,
     "todos_s": [
-      12.36279300199999,
-      12.705099043000018,
-      12.359224953999956,
-      12.25962675400001,
-      12.74988572999996
+      3.1416831139999886,
+      3.0003483360001155,
+      2.940893158000108,
+      3.0932731020002393,
+      3.011438425000051
     ]
   },
   "nota": "Os critérios comparam candidata e referência medidas na mesma execução do harness; os tempos aqui são só registro."

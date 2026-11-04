@@ -20,10 +20,12 @@ Status: `aberta | testando | aceita | rejeitada`. Cada item precisa de mecanismo
 - Resultado (iteração 1): rejeitada. Nós +0,05%, tempo +31%. A poda quase nunca dispara depois de
   R2 + union-find (1 poda em ~19k checagens no 6×6). Ver JOURNAL.md.
 
-## H4: Estado em bitset com desfazer por trail — aberta
+## H4: Estado em bitset com desfazer por trail — aceita
 - Mecanismo: 80 arestas cabem em 2 × uint64. Fixar, checar grau e propagar viram operações de máscara;
   o trail evita copiar o estado a cada nó. Ataca o custo por nó, não a contagem de nós.
 - Referência: técnica padrão de solvers SAT/CP (trail do MiniSat).
+- Resultado (iteração 2): aceita. Mesma árvore (nós idênticos por semente), tempo 6×6 mediana
+  12,61 s → 3,01 s (−76%). Variante `h4_bitset_trail` é o novo baseline. Ver JOURNAL.md.
 
 ## H5: Ordem de arestas inspirada em Chalaturnyk 2008 — aberta
 - Mecanismo: reproduzir a heurística de seleção da tese (Apêndice A) e comparar com MRV + f∞.
