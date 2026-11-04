@@ -100,3 +100,9 @@ Comece pelas que estiverem abertas em `CANDIDATOS.md`. Para gerar novas, use:
 - simetria (D₄, lex-leader), decomposição por fronteira (transfer matrix, ZDD/frontier-based search),
   meet-in-the-middle;
 - estruturas de dados (bitset, trail, union-find com desfazer) e custo por nó.
+
+## Antes de encerrar (obrigatório, inclusive quando o resultado é ACEITO)
+
+1. `ultimo_resultado.txt` contém **só uma palavra**: `ACEITO`, `REJEITADO` ou `ESGOTADO`.
+2. Se `ACEITO`: `ultima_variante.txt` contém só o nome da variante.
+3. Confira com `cat experiments/11_loop_otimizacao/ultimo_resultado.txt` antes da mensagem final.
