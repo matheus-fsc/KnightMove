@@ -1,6 +1,6 @@
 # 12 — Cota SUPERIOR para c = limsup N(n)^{1/n²}
 
-Pacote `cota_superior` (19/12/2026): instruções originais em `PROMPT.md`.
+Pacote recebido em `~/Downloads/cota_superior.tar.gz` (19/12/2026); instruções em `PROMPT.md`.
 Fontes originais sem alteração: `SHA256SUMS.orig` (cotasup.c = `065ac9f7a1de9feb9bf775c63e118987c90612ff47ed488f6e6453e61b434afe`).
 
 Compilação (gcc 16.2.1):
@@ -18,6 +18,7 @@ gcc -O3 -march=native -o fmaxw fmaxw.c -lm
 | sanduíche força bruta | `python3 -I sanduiche_bruto.py m n θ` | Bglob ≤ DP_max ≤ DP_sum = Bsum em 4×3 e 5×3 (4×4 excede 600 s em Python) | `sanduiche_bruto.log` |
 | V2 | `./cotasup 6 60 0.765625 0.6875 0.765625` | λ_cert = 1133.359240468, 3.228950/casa, fantasma>0, 0 violações, 17 s, 51 MB | `V2_V3.log` |
 | V3 | `./cotasup 6 60 1 1 1` | λ_cert = 1508.302265369 (≥ 1508), 3.386476/casa | `V2_V3.log` |
+| V4 (implementação independente) | `python3 -I cotasup_indep.py m cols θ --exato` (Python + scipy, sem código do cotasup.c) | mesmos suportes e λ_float em m=4,5,6; certificado em **frações exatas**: λ ≤ 132.927104 / 379.192524 / 1113.609311 → 3.395498 / 3.279231 / 3.219503 por casa. m=7,8 não cabem (memória) | `cotasup_indep.log` |
 
 ## Certificados
 | m | θ | λ_float | λ_cert | por casa | estados | tempo | pico RSS | log |
@@ -48,10 +49,3 @@ T2 (m=8, só se houver ≥ 7.5 GB livres). Saída em `T1_T2.log`, `cert_m7_*.out
 
 Cota por casa: o `por_casa_cert` que o programa imprime é arredondado ao mais próximo (em m=4 dá 3.395497 < valor real).
 Os valores da tabela vêm de `python3 -I arredonda_por_casa.py` (frações exatas, arredondado para cima) → `arredonda_por_casa.log`.
-
-## Veredito
-**Positivo.** limsup N(n)^{1/n²} ≤ **3,154400** (m = 8, θ = (41,44,41)/64), certificado com arredondamento para cima
-e validado contra contagens exatas independentes (V1) e força bruta (sanduíche). Abaixo da cota genérica
-3,5671 (argumento de Feder–Subi), que por sua vez melhora o 4 de KPW 1997. Na literatura consultada não achamos
-cota superior melhor. Limites: a cota conta 2-fatores, não passeios, e maximiza o corte de cima vértice a
-vértice; a memória cresce como 3^(2m+1), então m = 9 (~51 GB) já não cabe numa máquina de 16 GB.
