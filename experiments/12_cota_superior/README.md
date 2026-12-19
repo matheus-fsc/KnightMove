@@ -49,3 +49,15 @@ T2 (m=8, só se houver ≥ 7.5 GB livres). Saída em `T1_T2.log`, `cert_m7_*.out
 
 Cota por casa: o `por_casa_cert` que o programa imprime é arredondado ao mais próximo (em m=4 dá 3.395497 < valor real).
 Os valores da tabela vêm de `python3 -I arredonda_por_casa.py` (frações exatas, arredondado para cima) → `arredonda_por_casa.log`.
+
+## V5 — certificado em aritmética inteira (2026-12-19)
+
+- `cotasup_exportw.c` = `cotasup.c` + 1 linha que grava o w (variável `WOUT`); reproduz o λ_cert exatamente.
+- `verifica_inteiro.c` (gcc -O3 -march=native, -lgmp): lê w, representa cada float EXATAMENTE como inteiro w·2^E (E=0 → automático),
+  pesos por linha multiplicados por denominador comum (64, 41, 11), aplica G uma vez em `__int128` com guardas de estouro,
+  compara G(w)·Q ≤ P·Ktot·w com GMP. Sem ponto flutuante na prova.
+- Resultado (`verifica_inteiro_alvo.log`): G(w) ≤ (λ_cert + 1e-9)·w em todos os estados, w(fantasma)>0, 0 violações, para m=4,5,6,7,8
+  com os Θ da tabela. m=8: 270 s, 6,4 GB.
+- Atenção: com E=36 fixo (`ceil`), o arredondamento das entradas pequenas de w dá λ um pouco maior (m=8: 9804.35) — não é erro, é perturbação do w.
+- Ressalva: o checador foi escrito pelo mesmo assistente depois de ler o cotasup.c; código separado, mas não leitura independente do método.
+- Reprodução em 2ª máquina (revisor, nuvem): m=7 λ_cert=3301.926845, mesmo suporte e por casa; m=8 pendente.

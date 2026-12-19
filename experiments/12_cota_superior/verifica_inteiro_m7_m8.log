@@ -1,0 +1,23 @@
+=== cotasup_exportw 7 80 0.640625 0.6875 0.640625 1e-8 (2026-12-19 16:59:43)
+w(fantasma)>0: sim
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925383 lam_cert=3301.926655350 por_casa_cert=3.181860 violacoes=0
+w gravado em wtmp/w_m7.bin
+exit=0 tempo=220.2s pico_RSS=440MB
+=== verifica_inteiro 7 41 44 41 E=36 (2026-12-19 17:03:23)
+m=7 theta=(41,44,41)/64 E=36  Ktot=54600040185856  suporte_G=10902452
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+max G(w)/w (long double) = 3301.9314326546
+lambda = 3301931434/1000000 = 3301.931434 (verificado em inteiros)  por_casa ~ 3.181861  maior termo ~ 2^113.3
+exit=0 tempo=8.1s pico_RSS=713MB
+=== cotasup_exportw 8 60 0.640625 0.6875 0.640625 1e-7 (2026-12-19 17:03:31)
+w(fantasma)>0: sim
+m=8 theta=(0.640625,0.6875,0.640625) estados_suporte=98119397 lam_float=9802.423739 lam_cert=9802.431078388 por_casa_cert=3.154400 violacoes=0
+w gravado em wtmp/w_m8.bin
+exit=0 tempo=2323.0s pico_RSS=3943MB
+=== verifica_inteiro 8 41 44 41 E=36 (2026-12-19 17:42:14)
+m=8 theta=(41,44,41)/64 E=36  Ktot=54600040185856  suporte_G=98119397
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+max G(w)/w (long double) = 9804.3488594104
+lambda = 9804348861/1000000 = 9804.348861 (verificado em inteiros)  por_casa ~ 3.154477  bits da comparacao final ~ 115 (GMP)  w exato: nao (ceil)
+exit=0 tempo=111.0s pico_RSS=6406MB
+=== fim 2026-12-19 17:44:06

@@ -1,0 +1,13 @@
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 132927135261/1000000000 = 132.927135 (verificado em inteiros)  por_casa ~ 3.395497  bits da comparacao final ~ 119 (GMP)  w exato: sim
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 379192639626/1000000000 = 379.192640 (verificado em inteiros)  por_casa ~ 3.279231  bits da comparacao final ~ 125 (GMP)  w exato: sim
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 1113600592583/1000000000 = 1113.600593 (verificado em inteiros)  por_casa ~ 3.219499  bits da comparacao final ~ 135 (GMP)  w exato: sim
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 3301926655351/1000000000 = 3301.926655 (verificado em inteiros)  por_casa ~ 3.181860  bits da comparacao final ~ 143 (GMP)  w exato: sim
+m=8 theta=(41,44,41)/64 E=61  Ktot=54600040185856  suporte_G=98119397
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+max G(w)/w (long double) = 9802.4310783879
+lambda = 9802431078389/1000000000 = 9802.431078 (verificado em inteiros)  por_casa ~ 3.154400  bits da comparacao final ~ 150 (GMP)  w exato: sim
+exit=0 tempo=269.5s pico_RSS=6405MB
