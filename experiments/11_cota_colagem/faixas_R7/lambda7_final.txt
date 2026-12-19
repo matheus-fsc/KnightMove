@@ -1,0 +1,14 @@
+n max par: 60
+
+# Intervalo longo, n0 = 20
+n=30: lambda7 = 179.330346  por casa = 2.098701
+n=40: lambda7 = 179.329992  por casa = 2.098700
+n=50: lambda7 = 179.329873  por casa = 2.098700
+n=60: lambda7 = 179.329813  por casa = 2.098700
+
+# Ajuste linear log N vs n (n par, 20..60, 21 pontos)
+inclinacao = 5.18922590 +- 1.51e-07  -> lambda7 = 179.329681 (+- 0.0000 estat.)  c = exp(-17.1639)  por casa = 2.098700
+residuo max = 3.287e-05
+
+lambda7 = 179.3298 +- 0.0001  (erro = max |intervalo longo n=60 - ajuste|, |n=60 - n=50|)
+lambda7^(1/7) = 2.098700 +- 0.000000

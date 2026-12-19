@@ -47,3 +47,9 @@ cavalo_10x10/data_parallel/
 
 # ---- config local do Claude Code (pessoal, nao versionar) ----
 .claude/settings.local.json
+
+# ---- PDFs de editoras (não redistribuíveis) ----
+**/referencia/*.pdf
+**/referencia_algoritmo/*.pdf
+paper/referencia/
+paper/referencia_algoritmo/

@@ -14,5 +14,7 @@ numeração é a mesma do fluxograma no README raiz.
 | 07 | `07_topologia/` | esse deficit 3 é do plano ou do cavalo? |
 | 08 | `08_heuristicas/` | dá para usar a estrutura local para guiar a busca? |
 | 09 | `09_cross_domain/` | o método transfere para outros problemas? |
+| 11 | `11_cota_colagem/` | contando blocos exatamente, a cota inferior de 1997 melhora? |
+| 12 | `12_cota_superior/` | e a cota superior 4^{n²}, dá para baixar? |
 
 Cada subdiretório tem README próprio com o veredito.
