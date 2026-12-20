@@ -1,0 +1,5 @@
+# 6x10  D tem 11 dígitos; rigoroso=True  (fonte: D6x10_rigor.json)
+# tipo  primo  residuo  origem
+crt 4611686018427387847 27912277402 derivado_de_D
+crt 4611686018427387817 27912277402 derivado_de_D
+# D < M=prod(crt): True

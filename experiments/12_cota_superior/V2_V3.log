@@ -1,0 +1,10 @@
+== V2
+w(fantasma)>0: sim
+m=6 theta=(0.765625,0.6875,0.765625) estados_suporte=1205595 lam_float=1133.358747 lam_cert=1133.359240468 por_casa_cert=3.228950 violacoes=0
+exit=0 tempo=17.2s pico_RSS=51MB
+col 31 lam=1133.358747 por_casa=3.228949
+== V3
+w(fantasma)>0: sim
+m=6 theta=(1,1,1) estados_suporte=1205595 lam_float=1508.301717 lam_cert=1508.302265369 por_casa_cert=3.386476 violacoes=0
+exit=0 tempo=26.2s pico_RSS=51MB
+col 49 lam=1508.301717 por_casa=3.386476

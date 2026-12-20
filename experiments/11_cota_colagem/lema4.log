@@ -1,0 +1,3 @@
+tours 6x6 com as 4 portas: 1228
+cada fusão usa 4 vértices: True | fusões disjuntas entre si: True
+3000/3000 viraram ciclo hamiltoniano do 18x18 | volta recuperou os 9 blocos em 3000/3000 | tours distintos: 3000

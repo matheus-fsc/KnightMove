@@ -1,0 +1,12 @@
+m=4 theta=(43,46,43)/64 E=36  Ktot=65640589164544  suporte_G=14784
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 132927137/1000000 = 132.927137 (verificado em inteiros)  por_casa ~ 3.395497  maior termo ~ 2^108.9
+exit=0
+m=5 theta=(42,44,42)/64 E=36  Ktot=57295937470464  suporte_G=130763
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 379192641/1000000 = 379.192641 (verificado em inteiros)  por_casa ~ 3.279231  maior termo ~ 2^110.2
+exit=0
+m=6 theta=(42,43,42)/64 E=36  Ktot=54721171685376  suporte_G=1205595
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 1113600594/1000000 = 1113.600594 (verificado em inteiros)  por_casa ~ 3.219499  maior termo ~ 2^111.7
+exit=0

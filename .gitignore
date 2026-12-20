@@ -1,0 +1,14 @@
+*.pdf
+formalization/lean/.lake/
+experiments/11_cota_colagem/tmE
+experiments/11_cota_colagem/enum
+experiments/11_cota_colagem/enumR
+experiments/11_cota_colagem/t6.bin
+experiments/12_cota_superior/cotasup
+experiments/12_cota_superior/cotasup_omp
+experiments/12_cota_superior/cotasup_exportw
+experiments/12_cota_superior/verifica_inteiro
+experiments/12_cota_superior/fmaxw
+experiments/12_cota_superior/fmaxtest
+experiments/12_cota_superior/wtmp*/
+__pycache__/

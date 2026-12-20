@@ -1,0 +1,4 @@
+{s((1, 0), (3, 1)), s((2, 58), (4, 59)), s((0, 29), (1, 31)), s((5, 30), (6, 32))}
+'fourDoors_H7_L60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.Gluing.knight_gluing_bound_h7_L60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.Gluing.knight_gluing_bound_square_H' depends on axioms: [propext, Classical.choice, Quot.sound]

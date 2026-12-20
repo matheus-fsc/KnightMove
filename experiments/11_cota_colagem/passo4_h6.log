@@ -1,0 +1,42 @@
+=== python3 -I crt.py 6 20 4  (início 16:36:29)
+6x20: ln D ≈ 65.599612 (≈ 95 bits) -> 3 primos; 1 rodada levou 92s
+D = 30870916920446580558379999243
+dígitos 29, bits 95, folga do produto dos primos 91 bits
+confere mod 2^64: True | |ln D − log flutuante| = 2.84e-14
+cota por casa c ≥ D^(1/(hL)) = 1.727480
+tempo total L=20: 170s
+=== python3 -I crt.py 6 30 4  (início 16:39:19)
+6x30: ln D ≈ 107.206802 (≈ 155 bits) -> 4 primos; 1 rodada levou 123s
+D = 36251199727424095399498261416922690197206228710
+dígitos 47, bits 155, folga do produto dos primos 93 bits
+confere mod 2^64: True | |ln D − log flutuante| = 2.84e-14
+cota por casa c ≥ D^(1/(hL)) = 1.814107
+tempo total L=30: 273s
+=== python3 -I crt.py 6 40 4  (início 16:43:52)
+6x40: ln D ≈ 148.808091 (≈ 215 bits) -> 5 primos; 1 rodada levou 181s
+D = 42318756243727409467716072227588258838421516582052403202413724765
+dígitos 65, bits 215, folga do produto dos primos 95 bits
+confere mod 2^64: True | |ln D − log flutuante| = 2.84e-14
+cota por casa c ≥ D^(1/(hL)) = 1.858991
+tempo total L=40: 553s
+=== python3 -I crt.py 6 60 4  (início 16:53:05)
+6x60: ln D ≈ 232.011386 (≈ 335 bits) -> 7 primos; 1 rodada levou 265s
+D = 57711825473765053649037295781713080691119717672782098967483774458716168997050670567444238492733301456
+dígitos 101, bits 335, folga do produto dos primos 99 bits
+confere mod 2^64: True | |ln D − log flutuante| = 2.84e-14
+cota por casa c ≥ D^(1/(hL)) = 1.904989
+tempo total L=60: 874s
+=== python3 -I crt.py 6 80 4  (início 17:07:39)
+6x80: ln D ≈ 315.214650 (≈ 455 bits) -> 9 primos; 1 rodada levou 291s
+D = 78701516415798174844300892458732543968849084835252633075734251874743854482680832346335834278549026773765007667113433892523280023032370857
+dígitos 137, bits 455, folga do produto dos primos 103 bits
+confere mod 2^64: True | |ln D − log flutuante| = 5.68e-14
+cota por casa c ≥ D^(1/(hL)) = 1.928413
+tempo total L=80: 1346s
+=== python3 -I crt.py 6 100 4  (início 17:30:05)
+6x100: ln D ≈ 398.417914 (≈ 575 bits) -> 11 primos; 1 rodada levou 257s
+D = 107325109150439566813440936801665234679444821079539832698140316452440347592491015866797467527130997606058480412343499008393146590421817135280770704677919971738509444145229571
+dígitos 174, bits 575, folga do produto dos primos 107 bits
+confere mod 2^64: True | |ln D − log flutuante| = 1.14e-13
+cota por casa c ≥ D^(1/(hL)) = 1.942605
+tempo total L=100: 1432s

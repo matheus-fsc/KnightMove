@@ -1,0 +1,12 @@
+✔ [2602/2610] Built KnightTour.Gluing.Switch
+✔ [2603/2610] Built KnightTour.Gluing.Fuse
+✔ [2604/2610] Built KnightTour.Gluing.Map
+✔ [2605/2610] Built KnightTour.Gluing.Tree
+⚠ [2606/2610] Built KnightTour.Gluing.Knight
+warning: ././././KnightTour/Gluing/Knight.lean:253:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2607/2610] Built KnightTour.Gluing.KnightH
+✔ [2608/2610] Built KnightTour.Gluing
+✔ [2609/2610] Built KnightTour
+Build completed successfully.
+lake build  35,72s user 4,07s system 99% cpu 40,171 total

@@ -1,0 +1,14 @@
+== cotasup 4 400 0.671875 0.71875 0.671875 1e-9
+w(fantasma)>0: sim
+m=4 theta=(0.671875,0.71875,0.671875) estados_suporte=14784 lam_float=132.927104 lam_cert=132.927138880 por_casa_cert=3.395497 violacoes=0
+exit=0 tempo=1.5s pico_RSS=12MB
+col 397 lam=132.927108 por_casa=3.395497
+col 398 lam=132.927108 por_casa=3.395497
+col 399 lam=132.927104 por_casa=3.395497
+== cotasup 5 400 0.65625 0.6875 0.65625 1e-9
+w(fantasma)>0: sim
+m=5 theta=(0.65625,0.6875,0.65625) estados_suporte=130763 lam_float=379.192526 lam_cert=379.192629432 por_casa_cert=3.279231 violacoes=0
+exit=0 tempo=18.9s pico_RSS=12MB
+col 397 lam=379.192516 por_casa=3.279231
+col 398 lam=379.192551 por_casa=3.279231
+col 399 lam=379.192526 por_casa=3.279231

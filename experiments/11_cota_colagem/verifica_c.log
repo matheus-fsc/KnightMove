@@ -1,0 +1,8 @@
+L= 10  c >= 1.493126  (exato: c^60 <= D < (c+1e-6)^60)  sha256=38dafd14a57852703b8265b48b137c503c072cc68011a77c1248dc95f85efc53
+L= 14  c >= 1.622824  (exato: c^84 <= D < (c+1e-6)^84)  sha256=9df8e251d57d84633b97f4b41a10fc029fed7f58d75e836a7a3592f2a3239a45
+L= 20  c >= 1.727479  (exato: c^120 <= D < (c+1e-6)^120)  sha256=8caa08d2e495e58576cbe4af070ab3e5a80aa11c2528ce845fb1e35e36b7cfee
+L= 30  c >= 1.814107  (exato: c^180 <= D < (c+1e-6)^180)  sha256=78419d559aa6e7cba52e1ccfd3d5ca049cd712507fff8efbcff249f548cd2fce
+L= 40  c >= 1.858990  (exato: c^240 <= D < (c+1e-6)^240)  sha256=67787716b00953399fba73f5d7514ab4f474168f83cc81d02e1eb709de58b9eb
+L= 60  c >= 1.904988  (exato: c^360 <= D < (c+1e-6)^360)  sha256=eba8873c995e91fd4c5385e00bbfb94224fede688c30077fde2bf5d8037c06dd
+L= 80  c >= 1.928412  (exato: c^480 <= D < (c+1e-6)^480)  sha256=a8d4ad3516d35888aef731ec2e99f0858a0487e896ab97e9d9dc16ccabe98653
+L=100  c >= 1.942605  (exato: c^600 <= D < (c+1e-6)^600)  sha256=94770a3fd10c898de91450c9f4f8bba5a99b96e941db1f6d9cbedfa7df73b17c

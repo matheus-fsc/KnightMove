@@ -1,0 +1,5 @@
+crt.py (h=6, L=100): k = 50 | tmE argv: ./tmE 6 100 1 0 3 1 2 98 4 99 0 49 1 51 4 50 5 52
+esquerda  crt (1, 0)-(3, 1)   lean (1, 0)-(3, 1)   igual=True
+direita   crt (2, 98)-(4, 99)   lean (2, 98)-(4, 99)   igual=True
+cima      crt (0, 49)-(1, 51)   lean (0, 49)-(1, 51)   igual=True
+baixo     crt (4, 50)-(5, 52)   lean (4, 50)-(5, 52)   igual=True

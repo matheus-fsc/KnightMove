@@ -1,0 +1,23 @@
+=== aguardando pid 206124 (2026-12-19 03:49:55)
+=== T1 início 2026-12-19 09:19:56
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:          15598        5585        8905         288        1689       10013
+7 3.181796 [0.6477759663378375, 0.685195245421458, 0.647868870510784]
+theta diádico m=7: 0.640625 0.6875 0.640625
+w(fantasma)>0: sim
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925383 lam_cert=3301.926655350 por_casa_cert=3.181860 violacoes=0
+exit=0 tempo=224.0s pico_RSS=440MB
+col 43 lam=3301.925383 por_casa=3.181860
+col 44 lam=3301.925352 por_casa=3.181860
+col 45 lam=3301.925383 por_casa=3.181860
+razão lam_cert/lam_float (m=7, 80 col) = 1.0000003853357822
+=== T1 fim 2026-12-19 10:48:43
+=== T2 memória disponível 9666 MB
+=== T2 início 2026-12-19 10:48:43
+w(fantasma)>0: sim
+m=8 theta=(0.640625,0.6875,0.640625) estados_suporte=98119397 lam_float=9802.423739 lam_cert=9802.431078388 por_casa_cert=3.154400 violacoes=0
+exit=0 tempo=2027.5s pico_RSS=3943MB
+col 35 lam=9802.424466 por_casa=3.154399
+col 36 lam=9802.423875 por_casa=3.154399
+col 37 lam=9802.423739 por_casa=3.154399
+=== T2 fim 2026-12-19 11:22:31
