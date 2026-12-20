@@ -1,0 +1,5 @@
+=== H=7 JOBS=2 extende_rigor.py 60 (início 2026-12-19 07:43:32)
+L=60 q=4611686018427387631: tmE=3131102357948196765 X mod q=3131102357948196765 confere=True (5696s)
+L=60 q=4611686018427387701: tmE=2277388299826406588 X mod q=2277388299826406588 confere=True (5725s)
+L=60: log2 Brégman = 655.7, log2 M = 684.0 (2^64 · 8 primos do crt.py · 2 extras) -> X = D RIGOROSO: True
+=== fim 2026-12-19 09:18:57 exit=0

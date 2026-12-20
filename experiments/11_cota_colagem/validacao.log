@@ -1,0 +1,22 @@
+# validação (passo 3) refeita em 2026-12-18T22:07:55-03:00, math-pc
+$ ./tmE 6 6 | tail -1
+R=6 estados max (durante a coluna)=955674
+6 6 9.1964442667840718 9862 742969
+$ ./tmE 6 6 1 0 3 1 2 4 4 5 0 1 1 3 4 2 5 4 | tail -1
+R=6 estados max (durante a coluna)=493739
+6 6 7.1131421087070876 1228 172761
+$ ulimit -v 6000000; ./tmE 7 6 | tail -1
+R=7 estados max (durante a coluna)=23056954
+7 6 13.880959289734434 1067638 15734534
+$ python3 -I crt.py 6 10 2
+6x10: ln D ≈ 24.052332 (≈ 35 bits) -> 2 primos; 1 rodada levou 28s
+D = 27912277402
+dígitos 11, bits 35, folga do produto dos primos 89 bits
+confere mod 2^64: True | |ln D − log flutuante| = 3.55e-15
+cota por casa c ≥ D^(1/(hL)) = 1.493126
+$ python3 -I crt.py 6 14 2
+6x14: ln D ≈ 40.670101 (≈ 59 bits) -> 3 primos; 1 rodada levou 62s
+D = 460045060928616576
+dígitos 18, bits 59, folga do produto dos primos 127 bits
+confere mod 2^64: True | |ln D − log flutuante| = 7.11e-15
+cota por casa c ≥ D^(1/(hL)) = 1.622824

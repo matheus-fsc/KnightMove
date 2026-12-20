@@ -1,0 +1,7 @@
+# 6x30  D tem 47 dígitos; rigoroso=True  (fonte: D6x30_rigor.json)
+# tipo  primo  residuo  origem
+crt 4611686018427387847 3275181996442444816 derivado_de_D
+crt 4611686018427387817 3925287009809794480 derivado_de_D
+crt 4611686018427387787 4575395091318939424 derivado_de_D
+crt 4611686018427387761 3294150169708384342 derivado_de_D
+# D < M=prod(crt): True

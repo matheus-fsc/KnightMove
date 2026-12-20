@@ -1,0 +1,6 @@
+== cotasup 6 200 0.65625 0.671875 0.65625 1e-9
+w(fantasma)>0: sim
+m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600168 lam_cert=1113.600592582 por_casa_cert=3.219499 violacoes=0
+exit=0 tempo=101.2s pico_RSS=51MB
+col 198 lam=1113.600233 por_casa=3.219498
+col 199 lam=1113.600168 por_casa=3.219498

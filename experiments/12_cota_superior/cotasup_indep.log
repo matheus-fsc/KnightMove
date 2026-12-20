@@ -1,0 +1,10 @@
+m=4 theta=('43/64', '23/32', '43/64') lam_float=132.927103 por_casa=3.395497 suporte=14784
+EXATO: w(fantasma)>0: True  violacoes=0  lambda_exato=132.927103379  (<= 132.927103380)  por_casa=3.395497
+python3 -I cotasup_indep.py 4 200 43/64 46/64 43/64 --exato  0,59s user 0,06s system 77% cpu 0,843 total
+m=5 theta=('21/32', '11/16', '21/32') lam_float=379.192516 por_casa=3.279231 suporte=130763
+python3 -I cotasup_indep.py 5 300 42/64 44/64 42/64  2,07s user 0,09s system 99% cpu 2,177 total
+m=6 theta=('21/32', '43/64', '21/32') lam_float=1113.600205 por_casa=3.219498 suporte=1205595
+python3 -I cotasup_indep.py 6 120 42/64 43/64 42/64  21,82s user 18,98s system 98% cpu 41,283 total
+m=5 theta=('21/32', '11/16', '21/32') lam_float=379.192516 por_casa=3.279231 suporte=130763
+EXATO: w(fantasma)>0: True  violacoes=0  lambda_exato=379.192523757  (<= 379.192523758)  por_casa=3.279231
+EXATO: w(fantasma)>0: True  violacoes=0  lambda_exato=1113.609310770  (<= 1113.609310771)  por_casa=3.219503

@@ -1,0 +1,122 @@
+✔ [2607/2637] Built KnightTour.Sorries
+✔ [2608/2637] Built KnightTour.EdgewiseConst
+ℹ [2609/2637] Built KnightTour.Basic
+info: ././././KnightTour/Basic.lean:70:0: 36
+info: ././././KnightTour/Basic.lean:71:0: 80
+info: ././././KnightTour/Basic.lean:72:0: 45
+info: ././././KnightTour/Basic.lean:73:0: 64
+info: ././././KnightTour/Basic.lean:74:0: 168
+info: ././././KnightTour/Basic.lean:75:0: 105
+info: ././././KnightTour/Basic.lean:76:0: 100
+info: ././././KnightTour/Basic.lean:77:0: 288
+info: ././././KnightTour/Basic.lean:78:0: 189
+info: ././././KnightTour/Basic.lean:81:0: 2
+info: ././././KnightTour/Basic.lean:82:0: 2
+✔ [2610/2637] Built KnightTour.GF2Path
+✔ [2611/2637] Built KnightTour.Gluing.Switch
+✔ [2612/2637] Built KnightTour.FaceCycles
+⚠ [2613/2637] Built KnightTour.Lemma1
+warning: ././././KnightTour/Lemma1.lean:62:8: declaration uses 'sorry'
+info: ././././KnightTour/Lemma1.lean:71:0: 8
+info: ././././KnightTour/Lemma1.lean:72:0: 8
+info: ././././KnightTour/Lemma1.lean:73:0: 8
+⚠ [2614/2637] Built KnightTour.CycleSpaceDim
+warning: ././././KnightTour/CycleSpaceDim.lean:54:0: automatically included section variable(s) unused in theorem 'KnightTour.cbd_apply':
+  [DecidableRel G.Adj]
+  [Fintype ↑G.edgeSet]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableRel G.Adj] [Fintype ↑G.edgeSet] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././KnightTour/CycleSpaceDim.lean:253:0: automatically included section variable(s) unused in theorem 'KnightTour.edgeIncl_injective':
+  [Fintype V]
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+  [DecidableRel G'.Adj]
+  [Fintype ↑G.edgeSet]
+  [Fintype ↑G'.edgeSet]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  V] [DecidableEq
+  V] [DecidableRel G.Adj] [DecidableRel G'.Adj] [Fintype ↑G.edgeSet] [Fintype ↑G'.edgeSet] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././KnightTour/CycleSpaceDim.lean:259:27: unused variable `hsub`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././KnightTour/CycleSpaceDim.lean:267:0: automatically included section variable(s) unused in theorem 'KnightTour.extEdge_incl':
+  [Fintype V]
+  [DecidableEq V]
+  [DecidableRel G.Adj]
+  [Fintype ↑G.edgeSet]
+  [Fintype ↑G'.edgeSet]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] [Fintype ↑G.edgeSet] [Fintype ↑G'.edgeSet] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2615/2637] Built KnightTour.Gluing.Fuse
+ℹ [2616/2637] Built KnightTour.GF2Space
+info: ././././KnightTour/GF2Space.lean:24:0: 80
+info: ././././KnightTour/GF2Space.lean:25:0: 168
+info: ././././KnightTour/GF2Space.lean:88:0: 35
+info: ././././KnightTour/GF2Space.lean:125:0: 3
+⚠ [2617/2637] Built KnightTour.ConjectureXOR
+warning: ././././KnightTour/ConjectureXOR.lean:84:8: declaration uses 'sorry'
+warning: ././././KnightTour/ConjectureXOR.lean:119:8: declaration uses 'sorry'
+✔ [2618/2637] Built KnightTour.Gluing.Map
+✔ [2619/2637] Built KnightTour.Gluing.Tree
+⚠ [2620/2637] Built KnightTour.TheoremU
+info: ././././KnightTour/TheoremU.lean:95:0: 0
+info: ././././KnightTour/TheoremU.lean:98:0: 0
+info: ././././KnightTour/TheoremU.lean:101:0: 1
+info: ././././KnightTour/TheoremU.lean:105:0: 2
+info: ././././KnightTour/TheoremU.lean:110:0: 3
+warning: ././././KnightTour/TheoremU.lean:116:8: declaration uses 'sorry'
+ℹ [2621/2637] Built KnightTour.Connectivity
+info: ././././KnightTour/Connectivity.lean:49:0: 32
+info: ././././KnightTour/Connectivity.lean:50:0: 4
+info: ././././KnightTour/Connectivity.lean:51:0: 60
+info: ././././KnightTour/Connectivity.lean:52:0: 96
+ℹ [2622/2637] Built KnightTour.Verification
+info: ././././KnightTour/Verification.lean:15:0: (36, 80, 45, 3)
+info: ././././KnightTour/Verification.lean:18:0: (64, 168, 105)
+info: ././././KnightTour/Verification.lean:21:0: (100, 288, 189)
+info: ././././KnightTour/Verification.lean:49:0: [(0, 0, 0), (1, 0, 0), (2, 1, 1), (3, 2, 2), (4, 3, 3)]
+info: ././././KnightTour/Verification.lean:62:0: 8
+info: ././././KnightTour/Verification.lean:63:0: 8
+info: ././././KnightTour/Verification.lean:64:0: 8
+info: ././././KnightTour/Verification.lean:67:0: 0
+info: ././././KnightTour/Verification.lean:94:0: [(2, 4), (3, 8), (4, 12), (6, 8), (8, 4)]
+✔ [2623/2637] Built KnightTour.RectBulkConnectivity
+⚠ [2624/2637] Built KnightTour.Gluing.Knight
+warning: ././././KnightTour/Gluing/Knight.lean:253:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2625/2637] Built KnightTour.Gluing.KnightH
+✔ [2626/2637] Built KnightTour.Gluing
+✔ [2627/2637] Built KnightTour.BulkConnectivity
+⚠ [2628/2637] Built KnightTour.QAbstract
+warning: ././././KnightTour/QAbstract.lean:123:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././KnightTour/QAbstract.lean:140:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2629/2637] Built KnightTour.TheoremQ3
+warning: ././././KnightTour/TheoremQ3.lean:54:8: unused variable `edges`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././KnightTour/TheoremQ3.lean:56:8: unused variable `mand`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././KnightTour/TheoremQ3.lean:86:8: declaration uses 'sorry'
+info: ././././KnightTour/TheoremQ3.lean:112:0: 35
+info: ././././KnightTour/TheoremQ3.lean:113:0: 38
+✔ [2630/2637] Built KnightTour.PuncGraph
+✔ [2631/2637] Built KnightTour.PuncCount
+✔ [2632/2637] Built KnightTour.Reduction
+✔ [2633/2637] Built KnightTour.CornerFiber
+⚠ [2634/2637] Built KnightTour.RectQAbstract
+warning: ././././KnightTour/RectQAbstract.lean:102:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././KnightTour/RectQAbstract.lean:116:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2635/2637] Built KnightTour.RectangularQ3
+info: ././././KnightTour/RectangularQ3.lean:97:0: 3
+info: ././././KnightTour/RectangularQ3.lean:98:0: 3
+info: ././././KnightTour/RectangularQ3.lean:99:0: 3
+warning: ././././KnightTour/RectangularQ3.lean:104:8: declaration uses 'sorry'
+✔ [2636/2637] Built KnightTour
+Build completed successfully.
+exit=0

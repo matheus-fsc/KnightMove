@@ -1,0 +1,7 @@
+n= 20: ln lambda6 ≈ 4.159132771   lambda6^(1/6) ≈ 2.000083
+n= 40: ln lambda6 ≈ 4.160163183   lambda6^(1/6) ≈ 2.000427
+n= 60: ln lambda6 ≈ 4.160163178   lambda6^(1/6) ≈ 2.000427
+n= 80: ln lambda6 ≈ 4.160163178   lambda6^(1/6) ≈ 2.000427
+n= 90: ln lambda6 ≈ 4.160163178   lambda6^(1/6) ≈ 2.000427
+n=100: ln lambda6 ≈ 4.160163178   lambda6^(1/6) ≈ 2.000427
+diferença de 1 coluna em n=100: lambda6^(1/6) ≈ 2.000427

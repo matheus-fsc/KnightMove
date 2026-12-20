@@ -1,0 +1,25 @@
+w(fantasma)>0: sim
+m=4 theta=(0.671875,0.71875,0.671875) estados_suporte=14784 lam_float=132.927100 lam_cert=132.927139565 por_casa_cert=3.395497 violacoes=0 tempo=0s
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 132927139566/1000000000 = 132.927140 (verificado em inteiros)  por_casa ~ 3.395497  bits da comparacao final ~ 119 (GMP)  w exato: sim
+exit_V5=0
+w(fantasma)>0: sim
+m=5 theta=(0.65625,0.6875,0.65625) estados_suporte=130763 lam_float=379.192516 lam_cert=379.192656945 por_casa_cert=3.279231 violacoes=0 tempo=0s
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 379192656946/1000000000 = 379.192657 (verificado em inteiros)  por_casa ~ 3.279231  bits da comparacao final ~ 125 (GMP)  w exato: sim
+exit_V5=0
+w(fantasma)>0: sim
+m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600244 lam_cert=1113.600585144 por_casa_cert=3.219499 violacoes=0 tempo=4s
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 1113600585145/1000000000 = 1113.600585 (verificado em inteiros)  por_casa ~ 3.219499  bits da comparacao final ~ 135 (GMP)  w exato: sim
+exit_V5=0
+w(fantasma)>0: sim
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925400 lam_cert=3301.926790249 por_casa_cert=3.181860 violacoes=0 tempo=19s
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 3301926790250/1000000000 = 3301.926790 (verificado em inteiros)  por_casa ~ 3.181860  bits da comparacao final ~ 143 (GMP)  w exato: sim
+exit_V5=0
+w(fantasma)>0: sim
+m=8 theta=(0.640625,0.6875,0.640625) estados_suporte=98119397 lam_float=9802.424106 lam_cert=9802.437062705 por_casa_cert=3.154400 violacoes=0 tempo=103s
+w_int(fantasma)>0: sim  violacoes(w=0,G>0)=0  falhas(G(w) > lambda w)=0
+lambda = 9802437062706/1000000000 = 9802.437063 (verificado em inteiros)  por_casa ~ 3.154400  bits da comparacao final ~ 150 (GMP)  w exato: sim
+exit_V5=0

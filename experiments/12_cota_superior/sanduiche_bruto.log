@@ -1,0 +1,6 @@
+m=4 n=3 theta=(0.7,0.6,0.8) preench_grau<=2=10000
+  Bglob=3.841629e+04  DP_max=9.570789e+04  DP_sum=3.408252e+06  Bsum=3.408251e+06
+  OK
+m=5 n=3 theta=(0.765625,0.6875,0.765625) preench_grau<=2=231275
+  Bglob=5.716641e+04  DP_max=9.781742e+04  DP_sum=4.856041e+06  Bsum=4.856039e+06
+  OK

@@ -1,0 +1,16 @@
+=== extende_rigor (início 2026-12-18 23:08:07)
+L=10: log2 Brégman = 79.1, log2 M = 188.0 (2^64 · 2 primos do crt.py · 0 extras) -> X = D RIGOROSO: True
+L=14: log2 Brégman = 116.2, log2 M = 250.0 (2^64 · 3 primos do crt.py · 0 extras) -> X = D RIGOROSO: True
+L=20: log2 Brégman = 171.9, log2 M = 250.0 (2^64 · 3 primos do crt.py · 0 extras) -> X = D RIGOROSO: True
+L=30: log2 Brégman = 264.7, log2 M = 312.0 (2^64 · 4 primos do crt.py · 0 extras) -> X = D RIGOROSO: True
+L=40: log2 Brégman = 357.5, log2 M = 374.0 (2^64 · 5 primos do crt.py · 0 extras) -> X = D RIGOROSO: True
+L=60 q=4611686018427387709: tmE=3026238150304971178 X mod q=3026238150304971178 confere=True (596s)
+L=60: log2 Brégman = 543.1, log2 M = 560.0 (2^64 · 7 primos do crt.py · 1 extras) -> X = D RIGOROSO: True
+L=80 q=4611686018427387631: tmE=2354136565187840981 X mod q=2354136565187840981 confere=True (824s)
+L=80 q=4611686018427387617: tmE=1849279006092435580 X mod q=1849279006092435580 confere=True (675s)
+L=80: log2 Brégman = 728.8, log2 M = 746.0 (2^64 · 9 primos do crt.py · 2 extras) -> X = D RIGOROSO: True
+L=100 q=4611686018427387587: tmE=343740728513081366 X mod q=343740728513081366 confere=True (695s)
+L=100 q=4611686018427387461: tmE=872999682021851419 X mod q=872999682021851419 confere=True (677s)
+L=100 q=4611686018427387421: tmE=2712030400746655992 X mod q=2712030400746655992 confere=True (823s)
+L=100: log2 Brégman = 914.4, log2 M = 932.0 (2^64 · 11 primos do crt.py · 3 extras) -> X = D RIGOROSO: True
+=== fim 2026-12-19 00:19:38 exit=0

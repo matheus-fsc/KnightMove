@@ -1,0 +1,7 @@
+=== ulimit -v 6000000; python3 -I crt.py 7 60 2  (início 2026-12-18 22:23:16)
+7x60: ln D ≈ 291.509469 (≈ 421 bits) -> 8 primos; 1 rodada levou 9264s
+D = 3989822904656679904836356260269715298529777222513462687184964135116926576515610233165442992346813848952317588939261364900646748
+dígitos 127, bits 421, folga do produto dos primos 75 bits
+confere mod 2^64: True | |ln D − log flutuante| = 1.71e-13
+cota por casa c ≥ D^(1/(hL)) = 2.001847
+=== fim 2026-12-19 07:43:21 exit=0 tempo=33605s

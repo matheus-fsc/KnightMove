@@ -53,3 +53,10 @@ cavalo_10x10/data_parallel/
 **/referencia_algoritmo/*.pdf
 paper/referencia/
 paper/referencia_algoritmo/
+
+# logs e relatórios citados na nota (v1.2): não ignorar
+!experiments/11_cota_colagem/*.log
+!experiments/12_cota_superior/*.log
+!formalization/**/lake_build*.log
+!formalization/lean/audit_logs/*.out
+!experiments/12_cota_superior/cert_*.out

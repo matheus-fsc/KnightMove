@@ -129,7 +129,7 @@ batem nos dois valores. As rodadas modulares não foram repetidas.
 | número | comando | arquivo |
 |---|---|---|
 | D(7×60) (127 dígitos, 421 bits), 8 primos + mod 2^64 | `ulimit -v 6000000; python3 -I crt.py 7 60 2` (≈9,3 h, 2 processos de ~4,2 GB) | `passo5_h7_L60.log`, `D7x60_exato.json` |
-| exatidão: 2 primos extras, log2 M = 684,0 > log2 Brégman = 655,7 | `ulimit -v 6000000; H=7 JOBS=2 python3 -I extende_rigor.py 60` (≈1,6 h) | `extende_rigor_h7.log`, `D7x60_rigor.json` (`rigoroso: true`) |
+| exatidão: 2 primos extras, log2 M = 684,0 > log2(B/2) = 655,7 (log2 B = 656,7) | `ulimit -v 6000000; H=7 JOBS=2 python3 -I extende_rigor.py 60` (≈1,6 h) | `extende_rigor_h7.log`, `D7x60_rigor.json` (`rigoroso: true`) |
 | c ≥ 2,001846 (truncado, c^420 ≤ D < (c+1e-6)^420, só inteiros) | `python3 -I verifica_c_h7.py` | `verifica_c_h7.log` |
 | portas = as do Lean (`DblockH 7 30`), axiomas padrão | `lake env lean audit_logs/PortasH7L60.lean` (em `formalization/lean`) | `audit_logs/PortasH7L60.out` |
 
@@ -138,3 +138,17 @@ O `crt.py` imprime "c ≥ 2.001847" (arredondado); o valor certificado (truncado
 
 Força bruta 6×8 (`./enumR 6 8 1 0 3 1 2 6 4 7 0 3 1 5 4 4 5 6`, 46146 s): ciclos = 55488142, com as 4 portas = 5385538,
 igual ao `tmE` (`enumR_6x8.log`).
+
+
+## Revisão v1.2 (19/12/2026)
+
+- **log₂ da cota de Brégman.** O campo `log2_bregman` dos `*_rigor.json` (e o valor impresso por `extende_rigor.py`)
+  é log₂(B/2), não log₂ B. A comparação exata (2M)^lcm > B^lcm equivale a M > B/2. Valores corretos de log₂ B e
+  log₂(B/2) para todos os blocos: `python3 -I log2_bregman.py` → `log2_bregman.log`.
+- **Resíduos modulares.** `residuos/residuos_<h>x<L>.txt` lista, para cada bloco, todos os primos usados e o resíduo
+  de D. Para os primos do CRT o resíduo é *derivado* do D reconstruído (`crt.py` não grava os resíduos brutos do tmE);
+  como D < M, D é o único inteiro em [0, M) com esses resíduos, então a informação é equivalente. Para os primos
+  extras o resíduo bruto do tmE está nos `*_rigor.json` (`residuo_tmE`) e o script confere que é igual a D mod q.
+  Regenerar: `python3 -I residuos/gera_residuos.py`.
+- **Logs.** Até a v1.1-nota o `.gitignore` (`*.log`) excluía todos os logs desta pasta; a partir da v1.2 eles estão
+  no repositório (exceção no `.gitignore`). Nenhum passa de 50 kB.

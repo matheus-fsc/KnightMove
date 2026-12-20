@@ -1,0 +1,9 @@
+(8!)^(1/8)            = 3.764350600
+(8!)^(1/16)(7!)^(1/14) = 3.567010245
+check (8!)^7 (7!)^8 * 10000^112 < 35671^112 (constante < 3.5671): True
+check (8!)^7 (7!)^8 * 10000^112 > 35670^112 (constante > 3.5670; o 3.5669 do PROMPT esta errado): True
+check 40320 * 10^32 < 37644^8 (Brégman < 3.7644): True
+n=6: Bregman = 4.2586e+12   Feder-Subi (graus reais) = 1.1058e+11   por casa: 2.2429 / 2.0266
+n=8: Bregman = 1.2816e+26   Feder-Subi (graus reais) = 4.5425e+23   por casa: 2.5582 / 2.3423
+n=10: Bregman = 1.5551e+44   Feder-Subi (graus reais) = 4.8906e+40   por casa: 2.7664 / 2.5521
+n=8: pm^2/4 = 2.0303e+18
