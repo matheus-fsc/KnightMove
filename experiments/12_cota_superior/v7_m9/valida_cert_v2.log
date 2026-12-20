@@ -1,0 +1,24 @@
+=== m=6  w = w6.f32 (sha 6aa5ff7714430808…), λ_cert desta rodada = 1113.600611211
+--- cert_dbl, alvo λ_cert
+m=6 Θ=(42,43,42)/64 λ=1113.600611211 estados=1594323 w>0: 1205595
+max G↑(w)/w (arredondado p/ cima) = 1113.600611211   violações (G↑/w > λ↓): 0   w=0 com G>0: 0   w(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+--- cert_int64, alvo λ_cert·(1+1e-3) = 1114.714211822
+m=6 Θ=(42,43,42)/64 λ=1114.714211822 estados=1594323 w>0: 1205595  K=30
+max G↑(W)/W = 1113.615157771   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+--- V5 verifica_inteiro, mesmo w, alvo λ_cert
+max G(w)/w (long double) = 1113.6006112108
+lambda = 1113600611212/1000000000 = 1113.600611 (verificado em inteiros)  por_casa ~ 3.219499  bits da comparacao final ~ 135 (GMP)  w exato: sim
+=== m=7  w = w7.f32 (sha d13699731661118c…), λ_cert desta rodada = 3301.932970993
+--- cert_dbl, alvo λ_cert
+m=7 Θ=(41,44,41)/64 λ=3301.932970993 estados=14348907 w>0: 10902452
+max G↑(w)/w (arredondado p/ cima) = 3301.932970993   violações (G↑/w > λ↓): 0   w=0 com G>0: 0   w(x0) > 0: sim
+CERTIFICADO OK   (0.3 s)
+--- cert_int64, alvo λ_cert·(1+1e-3) = 3305.234903964
+m=7 Θ=(41,44,41)/64 λ=3305.234903964 estados=14348907 w>0: 10902452  K=30
+max G↑(W)/W = 3302.361581921   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.3 s)
+--- V5 verifica_inteiro, mesmo w, alvo λ_cert
+max G(w)/w (long double) = 3301.9329709928
+lambda = 3301932970994/1000000000 = 3301.932971 (verificado em inteiros)  por_casa ~ 3.181861  bits da comparacao final ~ 143 (GMP)  w exato: sim

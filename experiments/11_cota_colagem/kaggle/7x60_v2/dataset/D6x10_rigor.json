@@ -1,0 +1,14 @@
+{
+ "h": 6,
+ "L": 10,
+ "D": "27912277402",
+ "primos_crt": [
+  4611686018427387847,
+  4611686018427387817
+ ],
+ "primos_extras": [],
+ "log2_bregman": 79.07846612332224,
+ "log2_M": 188.0,
+ "bregman_coberto": true,
+ "rigoroso": true
+}

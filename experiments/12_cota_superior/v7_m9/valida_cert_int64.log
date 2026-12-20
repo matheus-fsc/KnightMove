@@ -1,0 +1,30 @@
+=== m=6 cotasup_omp com WOUT
+w(fantasma)>0: sim
+m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600241 lam_cert=1113.600611211 por_casa_cert=3.219499 violacoes=0 tempo=1s
+6aa5ff7714430808ab7f31fec080ea8d489309e39a349502a798a2814ef35854  w6.f32
+=== cert_int64 (independente) λ = λ_cert + 1e-9 = 1113.600611212
+m=6 Θ=(42,43,42)/64 λ=1113.600611212 estados=1594323 w>0: 1205595  K=30
+max G↑(W)/W = 1113.615157771   violações de Q·G↑(W) ≤ P·W: 4625 (primeira 391)   W(x0) > 0: sim
+FALHOU   (0.0 s)
+=== V5 verifica_inteiro, mesmo w, alvo λ_cert
+max G(w)/w (long double) = 1113.6006112108
+lambda = 1113600611212/1000000000 = 1113.600611 (verificado em inteiros)  por_casa ~ 3.219499  bits da comparacao final ~ 135 (GMP)  w exato: sim
+=== m=7 cotasup_omp com WOUT
+w(fantasma)>0: sim
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925304 lam_cert=3301.932970993 por_casa_cert=3.181861 violacoes=0 tempo=9s
+d13699731661118ce0f6e16d4a07e0b20ddf3bc287e219af588c48f5da074583  w7.f32
+=== cert_int64 (independente) λ = λ_cert + 1e-9 = 3301.932970994
+m=7 Θ=(41,44,41)/64 λ=3301.932970994 estados=14348907 w>0: 10902452  K=30
+max G↑(W)/W = 3302.361581921   violações de Q·G↑(W) ≤ P·W: 5855 (primeira 2749)   W(x0) > 0: sim
+FALHOU   (0.3 s)
+=== V5 verifica_inteiro, mesmo w, alvo λ_cert
+max G(w)/w (long double) = 3301.9329709928
+lambda = 3301932970994/1000000000 = 3301.932971 (verificado em inteiros)  por_casa ~ 3.181861  bits da comparacao final ~ 143 (GMP)  w exato: sim
+=== m=6 sem WOUT
+m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600241 lam_cert=1113.600611211 por_casa_cert=3.219499 violacoes=0 tempo=1s
+=== m=6 com WOUT (de cot_m6.txt)
+m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600241 lam_cert=1113.600611211 por_casa_cert=3.219499 violacoes=0 tempo=1s
+=== m=7 sem WOUT
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925304 lam_cert=3301.932970993 por_casa_cert=3.181861 violacoes=0 tempo=8s
+=== m=7 com WOUT (de cot_m7.txt)
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925304 lam_cert=3301.932970993 por_casa_cert=3.181861 violacoes=0 tempo=9s
