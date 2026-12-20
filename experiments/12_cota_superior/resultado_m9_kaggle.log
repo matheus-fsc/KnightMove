@@ -1,0 +1,22 @@
+# Saída do notebook Kaggle "cotasup-knight-m9" (versão 1, CPU 4 núcleos Xeon 2.20GHz, 31 GB, sem swap, gcc 13.3.0)
+# Transcrita do log da página do Kaggle em 2026-12-19/20 (o .log original está na saída do notebook).
+# Status: Successfully ran in 14846.6s
+3e3051a465f0defe0ed9d9007f0503df2594a97b79a5e1bc8eb81c27df3bf6a8  cotasup_omp.c
+gcc -O3 -march=native -frounding-math -fopenmp -o cotasup_omp cotasup_omp.c -lm
+w(fantasma)>0: sim
+m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600244 lam_cert=1113.600585144 por_casa_cert=3.219499 violacoes=0 tempo=48s
+w(fantasma)>0: sim
+m=8 theta=(0.640625,0.6875,0.640625) estados_suporte=98119397 lam_float=9802.424106 lam_cert=9802.437062705 por_casa_cert=3.154400 violacoes=0 tempo=1018s
+Sat Dec 19 10:17:40 PM UTC 2026
+w(fantasma)>0: sim
+m=9 theta=(0.640625,0.6875,0.640625) estados_suporte=883196190 lam_float=29109.691942 lam_cert=29109.708078411 por_casa_cert=3.133316 violacoes=0 tempo=13756s
+Sun Dec 20 02:06:57 AM UTC 2026
+col 39 lam=29109.692467 por_casa=3.133316 t=11454s
+col 40 lam=29109.692976 por_casa=3.133316 t=11749s
+col 41 lam=29109.689661 por_casa=3.133316 t=12041s
+col 42 lam=29109.694091 por_casa=3.133316 t=12333s
+col 43 lam=29109.690449 por_casa=3.133316 t=12628s
+col 44 lam=29109.692598 por_casa=3.133316 t=12918s
+col 45 lam=29109.692446 por_casa=3.133316 t=13211s
+col 46 lam=29109.691942 por_casa=3.133316 t=13505s
+# por casa arredondado para cima (frações exatas, λ_cert ↑ 29109.708079): 3.133317 < π

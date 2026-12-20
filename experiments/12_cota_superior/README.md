@@ -61,3 +61,16 @@ Os valores da tabela vêm de `python3 -I arredonda_por_casa.py` (frações exata
 - Atenção: com E=36 fixo (`ceil`), o arredondamento das entradas pequenas de w dá λ um pouco maior (m=8: 9804.35) — não é erro, é perturbação do w.
 - Ressalva: o checador foi escrito pelo mesmo assistente depois de ler o cotasup.c; código separado, mas não leitura independente do método.
 - Reprodução em 2ª máquina (revisor, nuvem): m=7 λ_cert=3301.926845, mesmo suporte e por casa; m=8 pendente.
+
+## V6: m = 9 com cotasup_omp.c no Kaggle (19 a 20/12/2026)
+
+- `cotasup_omp.c` (SHA-256 3e3051a4…f6a8): mesmo operador do cotasup.c em forma de "puxar" (gather), OpenMP,
+  ~23 GB para m = 9. Validação local m = 4..8 (`valida_omp.log`): mesmo suporte e λ_float do cotasup.c, e todos os
+  certificados aprovados no checador inteiro V5.
+- Kaggle (4 núcleos, 31 GB, notebook `kaggle/cotasup_m9.ipynb`): m = 6 e 8 idênticos aos locais; m = 9 com
+  Θ = (41,44,41)/64: λ_cert = 29109.708078411, suporte 883 196 190, 0 violações, w(fantasma) > 0, 3,8 h
+  (`resultado_m9_kaggle.log`). Por casa, arredondado para cima: **3.133317 < π**.
+- Ressalva: o w do m = 9 não foi exportado e o V5 não cabe na memória para m = 9; esse certificado depende de uma
+  implementação e do arredondamento dirigido.
+- Curiosidade (não usada na nota): `faixa2f.c` dá a taxa dos 2-fatores em faixas sem cortes, cota inferior para a
+  constante dos 2-fatores F: 2.219546 em m = 8 (`faixa2f.log`). Junto com a cota superior, 2.22 ≤ F ≤ 3.1333.
