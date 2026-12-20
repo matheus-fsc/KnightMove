@@ -47,3 +47,11 @@ cavalo_10x10/data_parallel/
 
 # ---- config local do Claude Code (pessoal, nao versionar) ----
 .claude/settings.local.json
+
+# ---- experimento 13 (integrabilidade): transições regeneráveis (comandos e SHA-256 no README) ----
+experiments/13_integrabilidade/**/*.bin
+experiments/13_integrabilidade/**/*.est
+experiments/13_integrabilidade/**/gen
+experiments/13_integrabilidade/**/gen_cil
+experiments/13_integrabilidade/**/gen_lacos
+!experiments/13_integrabilidade/**/*.log

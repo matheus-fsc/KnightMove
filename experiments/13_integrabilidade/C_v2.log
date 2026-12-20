@@ -1,0 +1,13 @@
+=== q14.bin 14 1 1 10:41:03
+{"S": 4782969, "n_cfc": 4766593, "cfc": 6006, "cfc_seguinte": 4004, "periodo": 2, "dim_classe": 3003, "passo_rotacao": 2, "L": 7, "k": 1, "dim_setor": 429, "err_orto": 2.220446049250313e-16, "degenerados_removidos": 98, "N": 237, "imag_rel_max": 1.647054681869799e-15, "tipo": "real", "r_medio": 0.38361038683848864, "tempo_s": 4.9, "pico_GB": 0.6, "arquivo": "q14.bin", "pesos": [1.0, 1.0]}
+=== q16.bin 16 1 1 10:41:09
+{"S": 43046721, "n_cfc": 42981194, "cfc": 22880, "cfc_seguinte": 16016, "periodo": 2, "dim_classe": 11440, "passo_rotacao": 2, "L": 8, "k": 1, "dim_setor": 1430, "err_orto": 1.1102230246251565e-16, "degenerados_removidos": 372, "N": 698, "imag_rel_max": 5.382140229730009e-15, "tipo": "real", "r_medio": 0.3810999520984446, "tempo_s": 93.5, "pico_GB": 5.61, "arquivo": "q16.bin", "pesos": [1.0, 1.0]}
+=== t9.bin 9 1 1 10:42:44
+{"S": 19683, "n_cfc": 2, "cfc": 9842, "cfc_seguinte": 9841, "periodo": 1, "dim_classe": 9842, "passo_rotacao": 1, "L": 9, "k": 1, "dim_setor": 1092, "err_orto": 7.771561172376096e-16, "degenerados_removidos": 0, "N": 873, "imag_rel_max": 0.7782811059445943, "tipo": "complexo", "z_abs": 0.726582653046315, "cos_arg": -0.0802734613378377, "tempo_s": 5.9, "pico_GB": 0.73, "arquivo": "t9.bin", "pesos": [1.0, 1.0, 1.0]}
+=== t10.bin 10 1 1 10:42:51
+{"S": 59049, "n_cfc": 2, "cfc": 29525, "cfc_seguinte": 29524, "periodo": 1, "dim_classe": 29525, "passo_rotacao": 1, "L": 10, "k": 1, "dim_setor": 2928, "err_orto": 6.661338147750939e-16, "degenerados_removidos": 0, "N": 2343, "imag_rel_max": 0.9692100439507867, "tipo": "complexo", "z_abs": 0.7265091131557135, "cos_arg": -0.1501792489274718, "tempo_s": 52.0, "pico_GB": 3.95, "arquivo": "t10.bin", "pesos": [1.0, 1.0, 1.0]}
+=== c5.bin 5 2 1 10:43:43
+{"S": 59049, "n_cfc": 2, "cfc": 29525, "cfc_seguinte": 29524, "periodo": 1, "dim_classe": 29525, "passo_rotacao": 1, "L": 5, "k": 1, "dim_setor": 5904, "err_orto": 2.220446049250313e-16, "degenerados_removidos": 0, "N": 4499, "imag_rel_max": 0.9926480544947106, "tipo": "complexo", "z_abs": 0.7072606343024245, "cos_arg": -0.1656877967462945, "tempo_s": 860.5, "pico_GB": 1.67, "arquivo": "c5.bin", "pesos": [1.0, 1.0, 1.0, 1.0]}
+=== c5.bin 5 2 2 10:58:05
+{"S": 59049, "n_cfc": 2, "cfc": 29525, "cfc_seguinte": 29524, "periodo": 1, "dim_classe": 29525, "passo_rotacao": 1, "L": 5, "k": 2, "dim_setor": 5904, "err_orto": 2.220446049250313e-16, "degenerados_removidos": 0, "N": 4475, "imag_rel_max": 0.9912143075275824, "tipo": "complexo", "z_abs": 0.7217180729387928, "cos_arg": -0.19305844517923818, "tempo_s": 199.3, "pico_GB": 1.64, "arquivo": "c5.bin", "pesos": [1.0, 1.0, 1.0, 1.0]}
+=== fim 11:01:26

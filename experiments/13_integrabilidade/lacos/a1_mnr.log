@@ -1,0 +1,24 @@
+L= 8 n=0.001 integrável λ=k/2     sv: 1.5e+00 3.0e-15 2.0e-15
+L= 8 n=0.001 integrável λ=0,3k    sv: 1.5e+00 5.1e-15 2.5e-15
+L= 8 n=0.001 w_c×0,8 (não int.)   sv: 1.7e+00 4.4e-03 4.9e-15
+L= 8 n=0.500 integrável λ=k/2     sv: 2.4e+00 7.5e-15 2.9e-15
+L= 8 n=0.500 integrável λ=0,3k    sv: 2.4e+00 9.9e-15 3.7e-15
+L= 8 n=0.500 w_c×0,8 (não int.)   sv: 2.7e+00 2.9e-03 4.4e-15
+L= 8 n=1.000 integrável λ=k/2     sv: 4.5e+00 6.1e-15 1.2e-29
+L= 8 n=1.000 integrável λ=0,3k    sv: 4.3e+00 7.5e-15 5.9e-15
+L= 8 n=1.000 w_c×0,8 (não int.)   sv: 4.8e+00 1.7e-03 7.1e-15
+L= 8 n=1.414 integrável λ=k/2     sv: 8.8e+00 2.4e-14 7.3e-15
+L= 8 n=1.414 integrável λ=0,3k    sv: 8.3e+00 1.4e-14 9.8e-15
+L= 8 n=1.414 w_c×0,8 (não int.)   sv: 9.2e+00 9.5e-04 1.7e-14
+L=10 n=0.001 integrável λ=k/2     sv: 1.8e+00 3.7e-14 7.7e-15
+L=10 n=0.001 integrável λ=0,3k    sv: 1.9e+00 2.0e-14 8.7e-15
+L=10 n=0.001 w_c×0,8 (não int.)   sv: 2.1e+00 5.8e-03 5.7e-14
+L=10 n=0.500 integrável λ=k/2     sv: 3.0e+00 3.7e-14 1.1e-14
+L=10 n=0.500 integrável λ=0,3k    sv: 3.0e+00 7.3e-14 1.2e-14
+L=10 n=0.500 w_c×0,8 (não int.)   sv: 3.3e+00 4.1e-03 6.6e-14
+L=10 n=1.000 integrável λ=k/2     sv: 5.4e+00 6.4e-14 9.2e-27
+L=10 n=1.000 integrável λ=0,3k    sv: 5.2e+00 2.8e-14 2.0e-14
+L=10 n=1.000 w_c×0,8 (não int.)   sv: 5.8e+00 2.6e-03 1.2e-13
+L=10 n=1.414 integrável λ=k/2     sv: 1.1e+01 1.5e-13 2.8e-14
+L=10 n=1.414 integrável λ=0,3k    sv: 1.0e+01 8.8e-14 3.2e-14
+L=10 n=1.414 w_c×0,8 (não int.)   sv: 1.1e+01 1.6e-03 1.1e-13

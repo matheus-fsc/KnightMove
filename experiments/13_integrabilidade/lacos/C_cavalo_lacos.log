@@ -1,0 +1,9 @@
+=== cavalo h=5 n=0.001 12:07:19
+{"base": "cl5", "n": 0.001, "h": 5, "S": 123109, "n_cfc": 1, "cfc": 123109, "periodo": 1, "rot_preserva": true, "ref_preserva": true, "dim_setor": 12817, "mem_densa_GB_est": 4.9, "lambda_max_setor": 187.44098113940356, "N": 5005, "reais_no_corte": 116, "degenerados_removidos": 0, "z_abs": 0.7220581857263435, "cos_arg": -0.17850291871880156, "erro_cos": 0.009164684806918896, "tempo_s": 533.3, "pico_GB": 3.58}
+=== cavalo h=5 n=0.5 12:16:13
+{"base": "cl5", "n": 0.5, "h": 5, "S": 123109, "n_cfc": 1, "cfc": 123109, "periodo": 1, "rot_preserva": true, "ref_preserva": true, "dim_setor": 12817, "mem_densa_GB_est": 4.9, "lambda_max_setor": 203.57098575608666, "N": 5032, "reais_no_corte": 122, "degenerados_removidos": 0, "z_abs": 0.722834699097777, "cos_arg": -0.1981809385657702, "erro_cos": 0.009056888493591842, "tempo_s": 484.2, "pico_GB": 3.58}
+=== cavalo h=5 n=1 12:24:17
+{"base": "cl5", "n": 1.0, "h": 5, "S": 123109, "n_cfc": 1, "cfc": 123109, "periodo": 1, "rot_preserva": true, "ref_preserva": true, "dim_setor": 12817, "mem_densa_GB_est": 4.9, "lambda_max_setor": 220.04647229110654, "N": 4908, "reais_no_corte": 215, "degenerados_removidos": 0, "z_abs": 0.6902282324011465, "cos_arg": -0.10922544465364528, "erro_cos": 0.009799674139756968, "tempo_s": 467.5, "pico_GB": 3.58}
+=== cavalo h=5 n=1.4142135623730951 12:32:05
+{"base": "cl5", "n": 1.4142135623730951, "h": 5, "S": 123109, "n_cfc": 1, "cfc": 123109, "periodo": 1, "rot_preserva": true, "ref_preserva": true, "dim_setor": 12817, "mem_densa_GB_est": 4.9, "lambda_max_setor": 233.93172147798745, "N": 5002, "reais_no_corte": 186, "degenerados_removidos": 0, "z_abs": 0.7216122154636248, "cos_arg": -0.19521761339359034, "erro_cos": 0.009133679705338259, "tempo_s": 466.7, "pico_GB": 3.58}
+=== fim 12:39:53

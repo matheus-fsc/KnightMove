@@ -1,0 +1,4 @@
+{"ref": "Ginibre real", "N_mat": 1000, "N": 394, "reais_no_corte": 13, "degenerados_removidos": 0, "z_abs": 0.7368237103425009, "cos_arg": -0.1667534676413183, "erro_cos": 0.03154837239645921}
+{"ref": "Poisson real (blocos 2x2)", "N_mat": 1000, "N": 128, "reais_no_corte": 544, "degenerados_removidos": 0, "z_abs": 0.7022170666622356, "cos_arg": -0.06097734581937633, "erro_cos": 0.06532881057042271}
+{"ref": "Ginibre real", "N_mat": 4000, "N": 1580, "reais_no_corte": 39, "degenerados_removidos": 0, "z_abs": 0.7384238171525955, "cos_arg": -0.23377518741551823, "erro_cos": 0.015886700716037826}
+{"ref": "Poisson real (blocos 2x2)", "N_mat": 4000, "N": 545, "reais_no_corte": 2110, "degenerados_removidos": 0, "z_abs": 0.6780072501314364, "cos_arg": 0.03936554299758554, "erro_cos": 0.03117278213104224}

@@ -1,0 +1,6 @@
+Poisson 2D n=2000  N=1600 |z|=0.664 cos=0.005
+Poisson 2D n=5000  N=4000 |z|=0.663 cos=-0.012
+Ginibre n=1000  N=800 |z|=0.733 cos=-0.207
+Ginibre REAL (só complexos) n=1000  N=783 |z|=0.748 cos=-0.229
+Ginibre n=2000  N=1600 |z|=0.749 cos=-0.221
+Ginibre REAL (só complexos) n=2000  N=1571 |z|=0.730 cos=-0.203
