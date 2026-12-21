@@ -1,0 +1,55 @@
+=== sessão 2026-12-21 02:08:55 H,L = 7 60 LOTE = 2 JOBS = 3
+crt.py               96ae0bcc557f6e5905fce7d61cc985bdef68c182472f0bd89d72e14ee16dc7e8 ok
+crt_rig.py           f0024cefc495e09b55deca63258c6c74d8067cd676fd68d29bedafd61de2bc8e ok
+D6x10_exato.json     aeaf02c344b461fa43fc73bfa19e575925f136dc8f97923ec971a879a91f66a1 ok
+D6x10_rigor.json     53da542a077fc6917276a71152ade2043bc7c88a674a947c3826b45e176c9df9 ok
+D7x60_exato.json     b9c2e68d026e060b7a014d091272d3c72626ababa6386883f8cf14891edc8b33 ok
+D7x60_rigor.json     ef4a6ec6d9275f670ed4b0deb9d0fe1c6a6be5e4fd64d333bcbd709391dc0c7a ok
+primos_10.txt        60447d7a4d137200be011fac39cda5bcade4ebc17d79235774762cda0719fdf1 ok
+primos.txt           6198cb5611f9dfc7188b4d40610ff3dd048a3c074aff04aa748b7ec821e5d578 ok
+tmE.c                50c1585d7d77c7dfa9c8beec3655c393a1649d46f502b2710ebbfa7d5e5453e1 ok
+$ gcc --version | head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+$ nproc
+4
+$ free -g
+               total        used        free      shared  buff/cache   available
+Mem:              31           1          25           0           4          30
+Swap:              0           0           0
+$ lscpu | grep -E 'Model name|^CPU\(s\)|MHz'
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+$ python3 --version
+Python 3.13.18
+$ gcc -O3 -march=native -o /kaggle/working/bin/tmE /kaggle/input/datasets/matheusfsc/knight-7x60/tmE.c -lm
+
+lote 2: 11 tarefas, faltam 5: [4611686018427387737, 4611686018427387733, 4611686018427387709, 4611686018427387701, 4611686018427387631]
+p=4611686018427387737: resíduo=1802196388456801698 ln D=291.50946856236851  tempo 11559 s  (sessão 3.21 h)
+p=4611686018427387709: resíduo=3795451724005720344 ln D=291.50946856236851  tempo 11586 s  (sessão 3.22 h)
+p=4611686018427387733: resíduo=1102404498461967691 ln D=291.50946856236851  tempo 11669 s  (sessão 3.24 h)
+p=4611686018427387701: resíduo=2277388299826406588 ln D=291.50946856236851  tempo 9843 s  (sessão 5.95 h)
+p=4611686018427387631: resíduo=3131102357948196765 ln D=291.50946856236851  tempo 9835 s  (sessão 5.95 h)
+ainda faltam (todas as tarefas): []
+$ python3 crt.py 7 60  (saída 0)
+7x60: ln D ≈ 291.509469 (≈ 421 bits) -> 8 primos; 1 rodada levou 0s
+D = 3989822904656679904836356260269715298529777222513462687184964135116926576515610233165442992346813848952317588939261364900646748
+dígitos 127, bits 421, folga do produto dos primos 75 bits
+confere mod 2^64: True | |ln D − log flutuante| = 1.71e-13
+cota por casa c ≥ D^(1/(hL)) = 2.001847
+
+$ python3 crt_rig.py 7 60  (saída 0)
+7x60: cota de Brégman log2 D < 655.7; usando 2^64 e 10 primos (log2 M = 684.0)
+D = 3989822904656679904836356260269715298529777222513462687184964135116926576515610233165442992346813848952317588939261364900646748
+dígitos 127, bits 421 | (2M)^lcm > num (Brégman coberto): True
+conferência extra (não usada na prova): |ln D − log flutuante| = 1.71e-13 | c ≈ 2.001847
+
+ok  crt.py == D_exato da nota
+ok  crt_rig.py == D_exato da nota
+ok  crt_rig.py == D_rigor da nota
+ok  SHA-256 do decimal igual
+ok  D mod 2^64 == modo simples
+ok  |ln D - ln do modo simples| < 1e-6
+ok  Brégman em inteiros: (2M)^lcm > prod (d!)^(n_d lcm/d), i.e. M > B/2
+ok  D < M
+SHA-256(D) = 0c6104d22f161a47188db5f6b9071e428d130b39766605a0219c9c8d71ee5a70   log2 M = 684.0   log2 B = 655.7
+REPRODUÇÃO OK

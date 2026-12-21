@@ -1,0 +1,16 @@
+{
+ "H": 7,
+ "L": 60,
+ "D": "3989822904656679904836356260269715298529777222513462687184964135116926576515610233165442992346813848952317588939261364900646748",
+ "sha256": "0c6104d22f161a47188db5f6b9071e428d130b39766605a0219c9c8d71ee5a70",
+ "checagens": {
+  "crt.py == D_exato da nota": true,
+  "crt_rig.py == D_exato da nota": true,
+  "crt_rig.py == D_rigor da nota": true,
+  "SHA-256 do decimal igual": true,
+  "D mod 2^64 == modo simples": true,
+  "|ln D - ln do modo simples| < 1e-6": true,
+  "Br\u00e9gman em inteiros: (2M)^lcm > prod (d!)^(n_d lcm/d), i.e. M > B/2": true,
+  "D < M": true
+ }
+}
