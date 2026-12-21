@@ -1,0 +1,75 @@
+[{"stream_name":"stderr","time":10.27928776,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.279354865,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.279378284,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.27938353,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.238076379,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.238157028,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.238311613,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.23832456,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.231716815,"data":"=== sessão 2026-12-20 18:18:53 H,L = 7 60 LOTE = 1 JOBS = 3\n"}
+,{"stream_name":"stdout","time":13.37619714,"data":"crt.py               96ae0bcc557f6e5905fce7d61cc985bdef68c182472f0bd89d72e14ee16dc7e8 ok\n"}
+,{"stream_name":"stdout","time":13.651962287,"data":"crt_rig.py           f0024cefc495e09b55deca63258c6c74d8067cd676fd68d29bedafd61de2bc8e ok\n"}
+,{"stream_name":"stdout","time":13.795577316,"data":"D6x10_exato.json     aeaf02c344b461fa43fc73bfa19e575925f136dc8f97923ec971a879a91f66a1 ok\n"}
+,{"stream_name":"stdout","time":14.069862715,"data":"D6x10_rigor.json     53da542a077fc6917276a71152ade2043bc7c88a674a947c3826b45e176c9df9 ok\n"}
+,{"stream_name":"stdout","time":14.214937168,"data":"D7x60_exato.json     b9c2e68d026e060b7a014d091272d3c72626ababa6386883f8cf14891edc8b33 ok\n"}
+,{"stream_name":"stdout","time":14.499567503,"data":"D7x60_rigor.json     ef4a6ec6d9275f670ed4b0deb9d0fe1c6a6be5e4fd64d333bcbd709391dc0c7a ok\n"}
+,{"stream_name":"stdout","time":14.634023825,"data":"primos_10.txt        60447d7a4d137200be011fac39cda5bcade4ebc17d79235774762cda0719fdf1 ok\n"}
+,{"stream_name":"stdout","time":14.924259471,"data":"primos.txt           6198cb5611f9dfc7188b4d40610ff3dd048a3c074aff04aa748b7ec821e5d578 ok\n"}
+,{"stream_name":"stdout","time":15.05051045,"data":"tmE.c                50c1585d7d77c7dfa9c8beec3655c393a1649d46f502b2710ebbfa7d5e5453e1 ok\n"}
+,{"stream_name":"stdout","time":15.052051039,"data":"$ gcc --version | head -1\n"}
+,{"stream_name":"stdout","time":15.08168715,"data":"gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n"}
+,{"stream_name":"stdout","time":15.082849373,"data":"$ nproc\n"}
+,{"stream_name":"stdout","time":15.087807932,"data":"4\n"}
+,{"stream_name":"stdout","time":15.088973558,"data":"$ free -g\n"}
+,{"stream_name":"stdout","time":15.110786684,"data":"               total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":15.110847509,"data":"Mem:              31           1          26           0           4          30\n"}
+,{"stream_name":"stdout","time":15.11085706,"data":"Swap:              0           0           0\n"}
+,{"stream_name":"stdout","time":15.111989489,"data":"$ lscpu | grep -E 'Model name|^CPU\\(s\\)|MHz'\n"}
+,{"stream_name":"stdout","time":15.126616976,"data":"CPU(s):                                  4\n"}
+,{"stream_name":"stdout","time":15.126666894,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\n"}
+,{"stream_name":"stdout","time":15.127703406,"data":"$ python3 --version\n"}
+,{"stream_name":"stdout","time":15.132023081,"data":"Python 3.13.18\n"}
+,{"stream_name":"stdout","time":15.152575579,"data":"$ gcc -O3 -march=native -o /kaggle/working/bin/tmE /kaggle/input/datasets/matheusfsc/knight-7x60/tmE.c -lm\n"}
+,{"stream_name":"stdout","time":16.333586107,"data":"\n"}
+,{"stream_name":"stdout","time":16.803881653,"data":"lote 1: 6 tarefas, faltam 6: [0, 4611686018427387847, 4611686018427387817, 4611686018427387787, 4611686018427387761, 4611686018427387751]\n"}
+,{"stream_name":"stderr","time":12904.231101669,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":12904.456061578,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":12904.456097203,"data":"\n"}
+,{"stream_name":"stderr","time":12904.456528682,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":12904.52312134,"data":"p=4611686018427387817: resíduo=2426241717254485489 ln D=291.50946856236851  tempo 12888 s  (sessão 3.58 h)\n"}
+,{"stream_name":"stderr","time":12908.510553706,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":12908.713591696,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":12908.713672502,"data":"\n"}
+,{"stream_name":"stderr","time":12908.713679306,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":12908.74142254,"data":"p=0: resíduo=14471618962556112732 ln D=291.50946856236851  tempo 12892 s  (sessão 3.58 h)\n"}
+,{"stream_name":"stderr","time":12943.22372944,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":12943.41392587,"data":"p=4611686018427387847: resíduo=3419959907594615196 ln D=291.50946856236851  tempo 12927 s  (sessão 3.59 h)\n"}
+,{"stream_name":"stderr","time":12943.427963483,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":12943.428006418,"data":"\n"}
+,{"stream_name":"stderr","time":12943.4286542,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":25819.280398963,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":25819.467432583,"data":"p=4611686018427387761: resíduo=2784645641013041516 ln D=291.50946856236851  tempo 12911 s  (sessão 7.17 h)\n"}
+,{"stream_name":"stderr","time":25819.484381481,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":25819.484447508,"data":"\n"}
+,{"stream_name":"stderr","time":25819.484455362,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":25887.637522956,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":25887.818644217,"data":"p=4611686018427387751: resíduo=4159399112165342396 ln D=291.50946856236851  tempo 12944 s  (sessão 7.19 h)\n"}
+,{"stream_name":"stderr","time":25887.841161675,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":25887.841218268,"data":"\n"}
+,{"stream_name":"stderr","time":25887.841224714,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":25916.921217676,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":25917.108651238,"data":"p=4611686018427387787: resíduo=3147197899950164902 ln D=291.50946856236851  tempo 13013 s  (sessão 7.19 h)\n"}
+,{"stream_name":"stdout","time":25917.124622393,"data":"ainda faltam (todas as tarefas): [4611686018427387737, 4611686018427387733, 4611686018427387709, 4611686018427387701, 4611686018427387631]\n"}
+,{"stream_name":"stderr","time":25917.125945114,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":25917.125981481,"data":"\n"}
+,{"stream_name":"stderr","time":25917.126015002,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":25917.17325012,"data":"INCOMPLETO: faltam [4611686018427387737, 4611686018427387733, 4611686018427387709, 4611686018427387701, 4611686018427387631]. Rode a próxima sessão (LOTE=2) com esta saída como dataset de entrada.\n"}
+,{"stream_name":"stderr","time":25922.128216304,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25922.128262614,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":25922.404306268,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":25922.404333265,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":25923.69665374,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":25923.816399717,"data":"[NbConvertApp] Writing 21340 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25927.428384152,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":25928.181363745,"data":"[NbConvertApp] Writing 344550 bytes to __results__.html\n"}
+]
