@@ -1,0 +1,50 @@
+m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600241 lam_cert=1113.600611211 por_casa_cert=3.219499 violacoes=0 tempo=1s
+== cert_intNB alvo 1113.600611211 (λ·(1+0))
+m=6 Θ=(42,43,42)/64 λ=1113.600611211 estados=1594323 w>0: 1205595  NB=10 K=64  faixa de w: 2^-26 .. 2^1 (27 bits)  min W>0 ≈ 2^38
+max G↑(W)/W = 1113.600611211   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+== cert_intNB9 alvo 1113.600611211 (λ·(1+0))
+m=6 Θ=(42,43,42)/64 λ=1113.600611211 estados=1594323 w>0: 1205595  NB=9 K=56  faixa de w: 2^-26 .. 2^1 (27 bits)  min W>0 ≈ 2^30
+max G↑(W)/W = 1113.600611211   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+== cert_intNB alvo 1113.601724812 (λ·(1+1e-6))
+m=6 Θ=(42,43,42)/64 λ=1113.601724812 estados=1594323 w>0: 1205595  NB=10 K=64  faixa de w: 2^-26 .. 2^1 (27 bits)  min W>0 ≈ 2^38
+max G↑(W)/W = 1113.600611211   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+== cert_intNB9 alvo 1113.601724812 (λ·(1+1e-6))
+m=6 Θ=(42,43,42)/64 λ=1113.601724812 estados=1594323 w>0: 1205595  NB=9 K=56  faixa de w: 2^-26 .. 2^1 (27 bits)  min W>0 ≈ 2^30
+max G↑(W)/W = 1113.600611211   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+== cert_intNB alvo 1114.714211822 (λ·(1+1e-3))
+m=6 Θ=(42,43,42)/64 λ=1114.714211822 estados=1594323 w>0: 1205595  NB=10 K=64  faixa de w: 2^-26 .. 2^1 (27 bits)  min W>0 ≈ 2^38
+max G↑(W)/W = 1113.600611211   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+== cert_intNB9 alvo 1114.714211822 (λ·(1+1e-3))
+m=6 Θ=(42,43,42)/64 λ=1114.714211822 estados=1594323 w>0: 1205595  NB=9 K=56  faixa de w: 2^-26 .. 2^1 (27 bits)  min W>0 ≈ 2^30
+max G↑(W)/W = 1113.600611211   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.0 s)
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925304 lam_cert=3301.932970993 por_casa_cert=3.181861 violacoes=0 tempo=7s
+== cert_intNB alvo 3301.932970993 (λ·(1+0))
+m=7 Θ=(41,44,41)/64 λ=3301.932970993 estados=14348907 w>0: 10902452  NB=10 K=63  faixa de w: 2^-32 .. 2^1 (33 bits)  min W>0 ≈ 2^31
+max G↑(W)/W = 3301.932970993   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.4 s)
+== cert_intNB9 alvo 3301.932970993 (λ·(1+0))
+m=7 Θ=(41,44,41)/64 λ=3301.932970993 estados=14348907 w>0: 10902452  NB=9 K=55  faixa de w: 2^-32 .. 2^1 (33 bits)  min W>0 ≈ 2^23
+max G↑(W)/W = 3301.932970999   violações de Q·G↑(W) ≤ P·W: 4 (primeira 12342151)   W(x0) > 0: sim
+FALHOU   (0.4 s)
+== cert_intNB alvo 3301.936272926 (λ·(1+1e-6))
+m=7 Θ=(41,44,41)/64 λ=3301.936272926 estados=14348907 w>0: 10902452  NB=10 K=63  faixa de w: 2^-32 .. 2^1 (33 bits)  min W>0 ≈ 2^31
+max G↑(W)/W = 3301.932970993   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.4 s)
+== cert_intNB9 alvo 3301.936272926 (λ·(1+1e-6))
+m=7 Θ=(41,44,41)/64 λ=3301.936272926 estados=14348907 w>0: 10902452  NB=9 K=55  faixa de w: 2^-32 .. 2^1 (33 bits)  min W>0 ≈ 2^23
+max G↑(W)/W = 3301.932970999   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.4 s)
+== cert_intNB alvo 3305.234903964 (λ·(1+1e-3))
+m=7 Θ=(41,44,41)/64 λ=3305.234903964 estados=14348907 w>0: 10902452  NB=10 K=63  faixa de w: 2^-32 .. 2^1 (33 bits)  min W>0 ≈ 2^31
+max G↑(W)/W = 3301.932970993   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.4 s)
+== cert_intNB9 alvo 3305.234903964 (λ·(1+1e-3))
+m=7 Θ=(41,44,41)/64 λ=3305.234903964 estados=14348907 w>0: 10902452  NB=9 K=55  faixa de w: 2^-32 .. 2^1 (33 bits)  min W>0 ≈ 2^23
+max G↑(W)/W = 3301.932970999   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (0.4 s)
