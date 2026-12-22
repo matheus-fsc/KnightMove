@@ -19,3 +19,13 @@ Validação com o MESMO w do V5 (`valida_cert_v2.log`), w de `cotasup_omp m 60 �
 
 (Esses w vêm de rodadas novas; seus λ_cert diferem nos últimos dígitos dos da Tabela da nota, que vêm do cotasup.c.)
 Notebook da fila: `../kaggle/cotasup_m9_cert.ipynb` (fontes embutidas com SHA-256 conferido; valida m=6,7 antes do m=9).
+
+## Resultado no Kaggle (21/12/2026)
+
+| checador | alvo | resultado | log |
+|---|---|---|---|
+| cert_dbl | λ_cert = 29109.708078411 e 29109.708079 | OK, OK | `kaggle_v2/cert_dbl_m9.log` |
+| cert_int64 (32 bits) | λ·(1+10⁻³), π⁹↓ | FALHOU (resolução) | `kaggle_v2/cert_int64_m9.log` |
+| cert_intNB (80 bits) | λ·(1+10⁻³), π⁹↓, λ·(1+10⁻⁶), λ_cert, 29109.708079 | OK nos 5 | `kaggle_intNB/cert_intNB_m9.log` |
+
+`kaggle_v1/` é a primeira tentativa (notebook com a última célula quebrada; cotasup_omp e cert_dbl iguais aos da v2).
