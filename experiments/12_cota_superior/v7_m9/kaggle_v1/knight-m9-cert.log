@@ -1,0 +1,85 @@
+[{"stream_name":"stderr","time":8.531396454,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.531472784,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.531481385,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.531485195,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.281144198,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.281188758,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.281195468,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.281200425,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.542308292,"data":"Writing cotasup_omp.c\n"}
+,{"stream_name":"stdout","time":10.557432074,"data":"Writing cert_dbl.c\n"}
+,{"stream_name":"stdout","time":10.573894877,"data":"Writing cert_int64.c\n"}
+,{"stream_name":"stdout","time":10.588536496,"data":"cotasup_omp.c 3e3051a465f0defe0ed9d9007f0503df2594a97b79a5e1bc8eb81c27df3bf6a8 ok\n"}
+,{"stream_name":"stdout","time":10.588611583,"data":"cert_dbl.c bd5dfa02905ae609eb11b5fa2c1ebf9d50cd4d83afd3b2e48bc8f4d9d66bcfae ok\n"}
+,{"stream_name":"stdout","time":10.588620655,"data":"cert_int64.c d371bf157b0e9f76b11b637c82048b15aaac17f97415c6bdd84fbb7d721e4327 ok\n"}
+,{"stream_name":"stdout","time":10.668831532,"data":"gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\r\n"}
+,{"stream_name":"stdout","time":10.668865416,"data":"4\r\n"}
+,{"stream_name":"stdout","time":10.668870993,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":10.668876232,"data":"Mem:              31           1          26           0           4          30\r\n"}
+,{"stream_name":"stdout","time":10.668881161,"data":"Swap:              0           0           0\r\n"}
+,{"stream_name":"stdout","time":10.672176221,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\r\n"}
+,{"stream_name":"stdout","time":11.806044607,"data":"cotasup_omp ok\r\n"}
+,{"stream_name":"stdout","time":12.179129509,"data":"cert_dbl ok\r\n"}
+,{"stream_name":"stdout","time":12.645431886,"data":"cert_int64 ok\r\n"}
+,{"stream_name":"stdout","time":18.54139063,"data":"w(fantasma)\u003e0: sim\r\n"}
+,{"stream_name":"stdout","time":18.541476922,"data":"m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600241 lam_cert=1113.600611211 por_casa_cert=3.219499 violacoes=0 tempo=6s\r\n"}
+,{"stream_name":"stdout","time":18.748143546,"data":"max G↑(w)/w (arredondado p/ cima) = 1113.600611211   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":18.748184999,"data":"CERTIFICADO OK   (0.2 s)\r\n"}
+,{"stream_name":"stdout","time":19.161024609,"data":"max G↑(W)/W = 1113.615157771   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":19.161063599,"data":"CERTIFICADO OK   (0.2 s)\r\n"}
+,{"stream_name":"stdout","time":76.113427826,"data":"w(fantasma)\u003e0: sim\r\n"}
+,{"stream_name":"stdout","time":76.113477192,"data":"m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925304 lam_cert=3301.932970993 por_casa_cert=3.181861 violacoes=0 tempo=57s\r\n"}
+,{"stream_name":"stdout","time":78.32625008,"data":"max G↑(w)/w (arredondado p/ cima) = 3301.932970993   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":78.326298701,"data":"CERTIFICADO OK   (2.1 s)\r\n"}
+,{"stream_name":"stdout","time":81.071503986,"data":"max G↑(W)/W = 3302.361581921   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":81.071899933,"data":"CERTIFICADO OK   (2.4 s)\r\n"}
+,{"stream_name":"stdout","time":9602.065871935,"data":"Sun Dec 20 10:56:25 PM UTC 2026\n"}
+,{"stream_name":"stdout","time":9602.065951158,"data":"w(fantasma)\u003e0: sim\n"}
+,{"stream_name":"stdout","time":9602.065957276,"data":"m=9 theta=(0.640625,0.6875,0.640625) estados_suporte=883196190 lam_float=29109.691942 lam_cert=29109.708078411 por_casa_cert=3.133316 violacoes=0 tempo=9499s\n"}
+,{"stream_name":"stdout","time":9602.065961752,"data":"Mon Dec 21 01:34:45 AM UTC 2026\n"}
+,{"stream_name":"stdout","time":9602.065965585,"data":"col 40 lam=29109.692976 por_casa=3.133316 t=8087s\n"}
+,{"stream_name":"stdout","time":9602.065969498,"data":"col 41 lam=29109.689661 por_casa=3.133316 t=8288s\n"}
+,{"stream_name":"stdout","time":9602.06597319,"data":"col 42 lam=29109.694091 por_casa=3.133316 t=8489s\n"}
+,{"stream_name":"stdout","time":9602.065976862,"data":"col 43 lam=29109.690449 por_casa=3.133316 t=8690s\n"}
+,{"stream_name":"stdout","time":9602.065980448,"data":"col 44 lam=29109.692598 por_casa=3.133316 t=8890s\n"}
+,{"stream_name":"stdout","time":9602.065984035,"data":"col 45 lam=29109.692446 por_casa=3.133316 t=9091s\n"}
+,{"stream_name":"stdout","time":9602.065987635,"data":"col 46 lam=29109.691942 por_casa=3.133316 t=9292s\n"}
+,{"stream_name":"stdout","time":9602.065991347,"data":"w gravado em /kaggle/working/w9.f32\n"}
+,{"stream_name":"stdout","time":9602.065995057,"data":"6cde20d03670cd989703f2270eb3027b267d29202d31594845f174175342d0db  w9.f32\n"}
+,{"stream_name":"stdout","time":9602.065998832,"data":"-rw-r--r-- 1 root root 4649045868 Dec 21 01:31 w9.f32\n"}
+,{"stream_name":"stdout","time":10087.058824191,"data":"λ_cert desta rodada = 29109.708078411\n"}
+,{"stream_name":"stdout","time":10087.058917588,"data":"=== cert_dbl alvo 29109.708078411\n"}
+,{"stream_name":"stdout","time":10087.058924606,"data":"m=9 Θ=(41,44,41)/64 λ=29109.708078411 estados=1162261467 w\u003e0: 883196190\n"}
+,{"stream_name":"stdout","time":10087.058930184,"data":"max G↑(w)/w (arredondado p/ cima) = 29109.708078411   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\n"}
+,{"stream_name":"stdout","time":10087.058934848,"data":"CERTIFICADO OK   (236.4 s)\n"}
+,{"stream_name":"stdout","time":10087.058938545,"data":"=== cert_dbl alvo 29109.708079\n"}
+,{"stream_name":"stdout","time":10087.05894246,"data":"m=9 Θ=(41,44,41)/64 λ=29109.708079 estados=1162261467 w\u003e0: 883196190\n"}
+,{"stream_name":"stdout","time":10087.05894638,"data":"max G↑(w)/w (arredondado p/ cima) = 29109.708078411   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\n"}
+,{"stream_name":"stdout","time":10087.058950498,"data":"CERTIFICADO OK   (235.0 s)\n"}
+,{"stream_name":"stderr","time":10087.511642821,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":10087.513067851,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":10087.513092634,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":10087.513102281,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":10087.51312516,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":10087.51313075,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":10087.513135478,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":10087.513140165,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":10087.513145673,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":10087.513148997,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":10087.513152073,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":10087.513155871,"data":"Exception encountered at \"In [8]\":\n"}
+,{"stream_name":"stderr","time":10087.513159038,"data":"  File \"/tmp/ipykernel_16/269032761.py\", line 3\n"}
+,{"stream_name":"stderr","time":10087.51316218,"data":"    L=$(grep -o 'lam_cert=[0-9.]*' resultado_m9.log | cut -d= -f2)\n"}
+,{"stream_name":"stderr","time":10087.51316523,"data":"      ^\n"}
+,{"stream_name":"stderr","time":10087.51316817,"data":"SyntaxError: invalid syntax\n"}
+,{"stream_name":"stderr","time":10087.513171086,"data":"\n"}
+,{"stream_name":"stderr","time":10087.513173931,"data":"\n"}
+,{"stream_name":"stderr","time":10090.852682195,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10090.852725517,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10091.072189815,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10091.07221636,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10091.985465947,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":10092.119106423,"data":"[NbConvertApp] Writing 36936 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":10095.491370797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10096.34561584,"data":"[NbConvertApp] Writing 469318 bytes to __results__.html\n"}
+]

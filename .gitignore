@@ -12,3 +12,10 @@ experiments/12_cota_superior/fmaxw
 experiments/12_cota_superior/fmaxtest
 experiments/12_cota_superior/wtmp*/
 __pycache__/
+experiments/12_cota_superior/v7_m9/*.f32
+experiments/12_cota_superior/v7_m9/cert_dbl
+experiments/12_cota_superior/v7_m9/cert_int64
+experiments/12_cota_superior/v7_m9/cert_intNB
+experiments/12_cota_superior/v7_m9/cert_intNB9
+experiments/12_cota_superior/v7_m9/cotasup_omp
+experiments/12_cota_superior/v7_m9/verifica_inteiro

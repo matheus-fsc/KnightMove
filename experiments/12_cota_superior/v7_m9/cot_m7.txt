@@ -1,0 +1,2 @@
+w(fantasma)>0: sim
+m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925304 lam_cert=3301.932970993 por_casa_cert=3.181861 violacoes=0 tempo=9s

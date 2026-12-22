@@ -1,0 +1,75 @@
+[{"stream_name":"stderr","time":11.765293078,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.765351304,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.765356991,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.765359963,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.63411037,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.634165371,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.634171423,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.634175514,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.158106092,"data":"Writing cotasup_omp.c\n"}
+,{"stream_name":"stdout","time":14.174181803,"data":"Writing cert_dbl.c\n"}
+,{"stream_name":"stdout","time":14.191189245,"data":"Writing cert_int64.c\n"}
+,{"stream_name":"stdout","time":14.204665546,"data":"cotasup_omp.c 3e3051a465f0defe0ed9d9007f0503df2594a97b79a5e1bc8eb81c27df3bf6a8 ok\n"}
+,{"stream_name":"stdout","time":14.204701519,"data":"cert_dbl.c bd5dfa02905ae609eb11b5fa2c1ebf9d50cd4d83afd3b2e48bc8f4d9d66bcfae ok\n"}
+,{"stream_name":"stdout","time":14.204707526,"data":"cert_int64.c d371bf157b0e9f76b11b637c82048b15aaac17f97415c6bdd84fbb7d721e4327 ok\n"}
+,{"stream_name":"stdout","time":14.286981099,"data":"gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\r\n"}
+,{"stream_name":"stdout","time":14.287018473,"data":"4\r\n"}
+,{"stream_name":"stdout","time":14.302038938,"data":"               total        used        free      shared  buff/cache   available\r\n"}
+,{"stream_name":"stdout","time":14.302076764,"data":"Mem:              31           1          26           0           4          30\r\n"}
+,{"stream_name":"stdout","time":14.302082477999999,"data":"Swap:              0           0           0\r\n"}
+,{"stream_name":"stdout","time":14.302086661,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\r\n"}
+,{"stream_name":"stdout","time":15.687281245,"data":"cotasup_omp ok\r\n"}
+,{"stream_name":"stdout","time":16.053410708,"data":"cert_dbl ok\r\n"}
+,{"stream_name":"stdout","time":16.515652733,"data":"cert_int64 ok\r\n"}
+,{"stream_name":"stdout","time":24.815602305,"data":"w(fantasma)\u003e0: sim\r\n"}
+,{"stream_name":"stdout","time":24.815689062,"data":"m=6 theta=(0.65625,0.671875,0.65625) estados_suporte=1205595 lam_float=1113.600241 lam_cert=1113.600611211 por_casa_cert=3.219499 violacoes=0 tempo=8s\r\n"}
+,{"stream_name":"stdout","time":25.072767012,"data":"max G↑(w)/w (arredondado p/ cima) = 1113.600611211   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":25.07280345,"data":"CERTIFICADO OK   (0.2 s)\r\n"}
+,{"stream_name":"stdout","time":25.541597998,"data":"max G↑(W)/W = 1113.615157771   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":25.541643651,"data":"CERTIFICADO OK   (0.3 s)\r\n"}
+,{"stream_name":"stdout","time":106.881049847,"data":"w(fantasma)\u003e0: sim\r\n"}
+,{"stream_name":"stdout","time":106.881089956,"data":"m=7 theta=(0.640625,0.6875,0.640625) estados_suporte=10902452 lam_float=3301.925304 lam_cert=3301.932970993 por_casa_cert=3.181861 violacoes=0 tempo=81s\r\n"}
+,{"stream_name":"stdout","time":109.438445753,"data":"max G↑(w)/w (arredondado p/ cima) = 3301.932970993   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":109.438482778,"data":"CERTIFICADO OK   (2.5 s)\r\n"}
+,{"stream_name":"stdout","time":113.118434538,"data":"max G↑(W)/W = 3302.361581921   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) \u003e 0: sim\r\n"}
+,{"stream_name":"stdout","time":113.118468806,"data":"CERTIFICADO OK   (3.3 s)\r\n"}
+,{"stream_name":"stdout","time":13979.809483977,"data":"Mon Dec 21 02:10:22 AM UTC 2026\n"}
+,{"stream_name":"stdout","time":13979.809578474,"data":"w(fantasma)\u003e0: sim\n"}
+,{"stream_name":"stdout","time":13979.809589845,"data":"m=9 theta=(0.640625,0.6875,0.640625) estados_suporte=883196190 lam_float=29109.691942 lam_cert=29109.708078411 por_casa_cert=3.133316 violacoes=0 tempo=13849s\n"}
+,{"stream_name":"stdout","time":13979.809595527,"data":"Mon Dec 21 06:01:11 AM UTC 2026\n"}
+,{"stream_name":"stdout","time":13979.809599937,"data":"col 40 lam=29109.692976 por_casa=3.133316 t=11832s\n"}
+,{"stream_name":"stdout","time":13979.809604734,"data":"col 41 lam=29109.689661 por_casa=3.133316 t=12123s\n"}
+,{"stream_name":"stdout","time":13979.809610333,"data":"col 42 lam=29109.694091 por_casa=3.133316 t=12421s\n"}
+,{"stream_name":"stdout","time":13979.809615454,"data":"col 43 lam=29109.690449 por_casa=3.133316 t=12715s\n"}
+,{"stream_name":"stdout","time":13979.809620215,"data":"col 44 lam=29109.692598 por_casa=3.133316 t=13006s\n"}
+,{"stream_name":"stdout","time":13979.809624885,"data":"col 45 lam=29109.692446 por_casa=3.133316 t=13299s\n"}
+,{"stream_name":"stdout","time":13979.809629554,"data":"col 46 lam=29109.691942 por_casa=3.133316 t=13594s\n"}
+,{"stream_name":"stdout","time":13979.809634189,"data":"w gravado em /kaggle/working/w9.f32\n"}
+,{"stream_name":"stdout","time":13979.809647512,"data":"6cde20d03670cd989703f2270eb3027b267d29202d31594845f174175342d0db  w9.f32\n"}
+,{"stream_name":"stdout","time":13979.809653467,"data":"-rw-r--r-- 1 root root 4649045868 Dec 21 05:56 w9.f32\n"}
+,{"stream_name":"stdout","time":14571.64034797,"data":"λ_cert desta rodada = 29109.708078411\n"}
+,{"stream_name":"stdout","time":14571.640709163,"data":"=== cert_dbl alvo 29109.708078411\n"}
+,{"stream_name":"stdout","time":14571.640724833,"data":"m=9 Θ=(41,44,41)/64 λ=29109.708078411 estados=1162261467 w\u003e0: 883196190\n"}
+,{"stream_name":"stdout","time":14571.640730687,"data":"max G↑(w)/w (arredondado p/ cima) = 29109.708078411   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\n"}
+,{"stream_name":"stdout","time":14571.640736762,"data":"CERTIFICADO OK   (294.8 s)\n"}
+,{"stream_name":"stdout","time":14571.640741291,"data":"=== cert_dbl alvo 29109.708079\n"}
+,{"stream_name":"stdout","time":14571.640745731,"data":"m=9 Θ=(41,44,41)/64 λ=29109.708079 estados=1162261467 w\u003e0: 883196190\n"}
+,{"stream_name":"stdout","time":14571.640750497,"data":"max G↑(w)/w (arredondado p/ cima) = 29109.708078411   violações (G↑/w \u003e λ↓): 0   w=0 com G\u003e0: 0   w(x0) \u003e 0: sim\n"}
+,{"stream_name":"stdout","time":14571.640756347,"data":"CERTIFICADO OK   (283.1 s)\n"}
+,{"stream_name":"stdout","time":15285.32852555,"data":"=== cert_int64 alvo 29138.817786489\n"}
+,{"stream_name":"stdout","time":15285.328617696,"data":"m=9 Θ=(41,44,41)/64 λ=29138.817786489 estados=1162261467 w\u003e0: 883196190  K=30\n"}
+,{"stream_name":"stdout","time":15285.328624026,"data":"max G↑(W)/W = 30957.000000000   violações de Q·G↑(W) ≤ P·W: 3906 (primeira 4118682)   W(x0) \u003e 0: sim\n"}
+,{"stream_name":"stdout","time":15285.328628066,"data":"FALHOU   (333.7 s)\n"}
+,{"stream_name":"stdout","time":15285.328643718,"data":"=== cert_int64 alvo 29809.099333\n"}
+,{"stream_name":"stdout","time":15285.328647601,"data":"m=9 Θ=(41,44,41)/64 λ=29809.099333 estados=1162261467 w\u003e0: 883196190  K=30\n"}
+,{"stream_name":"stdout","time":15285.328651319,"data":"max G↑(W)/W = 30957.000000000   violações de Q·G↑(W) ≤ P·W: 33 (primeira 290542116)   W(x0) \u003e 0: sim\n"}
+,{"stream_name":"stdout","time":15285.328655266,"data":"FALHOU   (336.6 s)\n"}
+,{"stream_name":"stderr","time":15292.284219194,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15292.28427511,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15292.584434506,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15292.584466226,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15293.753471686,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":15293.873715682,"data":"[NbConvertApp] Writing 37405 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":15297.973865019,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15298.954211112,"data":"[NbConvertApp] Writing 470576 bytes to __results__.html\n"}
+]

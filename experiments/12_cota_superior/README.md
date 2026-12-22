@@ -70,7 +70,23 @@ Os valores da tabela vêm de `python3 -I arredonda_por_casa.py` (frações exata
 - Kaggle (4 núcleos, 31 GB, notebook `kaggle/cotasup_m9.ipynb`): m = 6 e 8 idênticos aos locais; m = 9 com
   Θ = (41,44,41)/64: λ_cert = 29109.708078411, suporte 883 196 190, 0 violações, w(fantasma) > 0, 3,8 h
   (`resultado_m9_kaggle.log`). Por casa, arredondado para cima: **3.133317 < π**.
-- Ressalva: o w do m = 9 não foi exportado e o V5 não cabe na memória para m = 9; esse certificado depende de uma
-  implementação e do arredondamento dirigido.
+- Ressalva (superada pelo V7): o w desta rodada não foi exportado e o V5 não cabe na memória para m = 9.
 - Curiosidade (não usada na nota): `faixa2f.c` dá a taxa dos 2-fatores em faixas sem cortes, cota inferior para a
   constante dos 2-fatores F: 2.219546 em m = 8 (`faixa2f.log`). Junto com a cota superior, 2.22 ≤ F ≤ 3.1333.
+
+## V7: m = 9 checado em inteiros (21/12/2026) — pasta `v7_m9/`
+
+- `cotasup_omp.c` (inalterado) rodado de novo no Kaggle com `WOUT=w9.f32`: mesmo suporte, mesmo
+  λ_cert = 29109.708078411 (`v7_m9/kaggle_v2/resultado_m9.log`); SHA-256 do w: `6cde20d0…d0db` (`w9.sha256`).
+  O w9.f32 (4,65 GB) não está no repositório; o notebook `kaggle/cotasup_m9_cert.ipynb` o regenera (~4 h).
+- Dois checadores escritos a partir da Definição def:G, sem ler cotasup*.c nem verifica_inteiro.c (README de `v7_m9/`):
+  - `cert_dbl.c` (double, FE_UPWARD por thread): CERTIFICADO OK com λ = 29109.708078411 e com 29109.708079
+    (`v7_m9/kaggle_v2/cert_dbl_m9.log`).
+  - `cert_intNB.c` (inteiros exatos: W = ⌈w·2^60⌉, passos arredondados para cima em inteiros de 80 bits, Q·G(W) ≤ P·W):
+    CERTIFICADO OK nos 5 alvos, inclusive λ_cert exato e 29109.708079 (`v7_m9/kaggle_intNB/cert_intNB_m9.log`;
+    notebook `kaggle/m9_intNB/`). A faixa de w em m = 9 é de 51 bits.
+  - `cert_int64.c` (W em 32 bits, K = 30) FALHA em m = 8 e m = 9 por resolução (`v7_m9/kaggle_v2/cert_int64_m9.log`);
+    por isso o cert_intNB.
+- Validação do cert_intNB com w novos: m = 6, 7 no λ_cert exato; m = 8 em λ_cert·(1+10⁻⁶) (no λ_cert exato do m = 8,
+  ele e o cert_dbl acusam os mesmos 2 estados no limite da 13ª casa) — `v7_m9/valida_cert_intNB*.log`.
+- Com isso a linha m = 9 da Tabela fica checada em inteiros como m ≤ 8: **limsup N(n)^{1/n²} ≤ 3.133317 < π**.

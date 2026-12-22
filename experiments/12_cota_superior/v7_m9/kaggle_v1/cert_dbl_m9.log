@@ -1,0 +1,24 @@
+m=9 Θ=(41,44,41)/64 λ=29109.708078411 estados=1162261467 w>0: 883196190
+passo linha 0 ok (18.2 s)
+passo linha 1 ok (43.2 s)
+passo linha 2 ok (76.6 s)
+passo linha 3 ok (107.3 s)
+passo linha 4 ok (138.0 s)
+passo linha 5 ok (168.7 s)
+passo linha 6 ok (199.7 s)
+passo linha 7 ok (219.8 s)
+passo linha 8 ok (235.0 s)
+max G↑(w)/w (arredondado p/ cima) = 29109.708078411   violações (G↑/w > λ↓): 0   w=0 com G>0: 0   w(x0) > 0: sim
+CERTIFICADO OK   (236.4 s)
+m=9 Θ=(41,44,41)/64 λ=29109.708079 estados=1162261467 w>0: 883196190
+passo linha 0 ok (17.0 s)
+passo linha 1 ok (42.3 s)
+passo linha 2 ok (75.6 s)
+passo linha 3 ok (106.3 s)
+passo linha 4 ok (137.0 s)
+passo linha 5 ok (167.7 s)
+passo linha 6 ok (198.4 s)
+passo linha 7 ok (218.5 s)
+passo linha 8 ok (233.7 s)
+max G↑(w)/w (arredondado p/ cima) = 29109.708078411   violações (G↑/w > λ↓): 0   w=0 com G>0: 0   w(x0) > 0: sim
+CERTIFICADO OK   (235.0 s)

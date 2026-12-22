@@ -1,0 +1,92 @@
+[{"stream_name":"stderr","time":9.837583905,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.8376352,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.837641925,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.837646013,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.632135066,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.632179217000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.632185156,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.632189362,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.69276078,"data":"=== sessão 2026-12-21 02:08:55 H,L = 7 60 LOTE = 2 JOBS = 3\n"}
+,{"stream_name":"stdout","time":12.760935255,"data":"crt.py               96ae0bcc557f6e5905fce7d61cc985bdef68c182472f0bd89d72e14ee16dc7e8 ok\n"}
+,{"stream_name":"stdout","time":12.921192124,"data":"crt_rig.py           f0024cefc495e09b55deca63258c6c74d8067cd676fd68d29bedafd61de2bc8e ok\n"}
+,{"stream_name":"stdout","time":13.025467339,"data":"D6x10_exato.json     aeaf02c344b461fa43fc73bfa19e575925f136dc8f97923ec971a879a91f66a1 ok\n"}
+,{"stream_name":"stdout","time":13.152920898,"data":"D6x10_rigor.json     53da542a077fc6917276a71152ade2043bc7c88a674a947c3826b45e176c9df9 ok\n"}
+,{"stream_name":"stdout","time":13.259655025,"data":"D7x60_exato.json     b9c2e68d026e060b7a014d091272d3c72626ababa6386883f8cf14891edc8b33 ok\n"}
+,{"stream_name":"stdout","time":13.388716689,"data":"D7x60_rigor.json     ef4a6ec6d9275f670ed4b0deb9d0fe1c6a6be5e4fd64d333bcbd709391dc0c7a ok\n"}
+,{"stream_name":"stdout","time":13.494422701,"data":"primos_10.txt        60447d7a4d137200be011fac39cda5bcade4ebc17d79235774762cda0719fdf1 ok\n"}
+,{"stream_name":"stdout","time":13.622644077,"data":"primos.txt           6198cb5611f9dfc7188b4d40610ff3dd048a3c074aff04aa748b7ec821e5d578 ok\n"}
+,{"stream_name":"stdout","time":13.745426306,"data":"tmE.c                50c1585d7d77c7dfa9c8beec3655c393a1649d46f502b2710ebbfa7d5e5453e1 ok\n"}
+,{"stream_name":"stdout","time":13.746632022,"data":"$ gcc --version | head -1\n"}
+,{"stream_name":"stdout","time":13.772401226,"data":"gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n"}
+,{"stream_name":"stdout","time":13.773359742,"data":"$ nproc\n"}
+,{"stream_name":"stdout","time":13.778117979,"data":"4\n"}
+,{"stream_name":"stdout","time":13.779031792,"data":"$ free -g\n"}
+,{"stream_name":"stdout","time":13.803193328999999,"data":"               total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":13.803221629,"data":"Mem:              31           1          25           0           4          30\n"}
+,{"stream_name":"stdout","time":13.803226969,"data":"Swap:              0           0           0\n"}
+,{"stream_name":"stdout","time":13.804221116,"data":"$ lscpu | grep -E 'Model name|^CPU\\(s\\)|MHz'\n"}
+,{"stream_name":"stdout","time":13.815573681,"data":"CPU(s):                                  4\n"}
+,{"stream_name":"stdout","time":13.81560244,"data":"Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\n"}
+,{"stream_name":"stdout","time":13.816490643,"data":"$ python3 --version\n"}
+,{"stream_name":"stdout","time":13.820014935,"data":"Python 3.13.18\n"}
+,{"stream_name":"stdout","time":13.838394279,"data":"$ gcc -O3 -march=native -o /kaggle/working/bin/tmE /kaggle/input/datasets/matheusfsc/knight-7x60/tmE.c -lm\n"}
+,{"stream_name":"stdout","time":14.902740092,"data":"\n"}
+,{"stream_name":"stdout","time":15.766861808,"data":"lote 2: 11 tarefas, faltam 5: [4611686018427387737, 4611686018427387733, 4611686018427387709, 4611686018427387701, 4611686018427387631]\n"}
+,{"stream_name":"stderr","time":11574.119704301,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":11574.327059958,"data":"p=4611686018427387737: resíduo=1802196388456801698 ln D=291.50946856236851  tempo 11559 s  (sessão 3.21 h)\n"}
+,{"stream_name":"stderr","time":11574.331508109,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":11574.331550018,"data":"\n"}
+,{"stream_name":"stderr","time":11574.331555637,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":11601.393632035,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":11601.51481838,"data":"p=4611686018427387709: resíduo=3795451724005720344 ln D=291.50946856236851  tempo 11586 s  (sessão 3.22 h)\n"}
+,{"stream_name":"stderr","time":11601.594244469,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":11601.594280849,"data":"\n"}
+,{"stream_name":"stderr","time":11601.594286053,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":11684.456852982,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":11684.654757403,"data":"p=4611686018427387733: resíduo=1102404498461967691 ln D=291.50946856236851  tempo 11669 s  (sessão 3.24 h)\n"}
+,{"stream_name":"stderr","time":11684.65981112,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":11684.659839741,"data":"\n"}
+,{"stream_name":"stderr","time":11684.659844645,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":21417.547344854,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":21417.680186683,"data":"p=4611686018427387701: resíduo=2277388299826406588 ln D=291.50946856236851  tempo 9843 s  (sessão 5.95 h)\n"}
+,{"stream_name":"stderr","time":21417.751079821,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":21417.75111879,"data":"\n"}
+,{"stream_name":"stderr","time":21417.751124509,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":21436.411248942,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":21436.54006978,"data":"p=4611686018427387631: resíduo=3131102357948196765 ln D=291.50946856236851  tempo 9835 s  (sessão 5.95 h)\n"}
+,{"stream_name":"stdout","time":21436.570001251,"data":"ainda faltam (todas as tarefas): []\n"}
+,{"stream_name":"stderr","time":21436.570962265,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stderr","time":21436.570986597,"data":"\n"}
+,{"stream_name":"stderr","time":21436.570992598,"data":"R=7 estados max (durante a coluna)=39235191\n"}
+,{"stream_name":"stdout","time":21438.04689099,"data":"$ python3 crt.py 7 60  (saída 0)\n"}
+,{"stream_name":"stdout","time":21438.048021535,"data":"7x60: ln D ≈ 291.509469 (≈ 421 bits) -\u003e 8 primos; 1 rodada levou 0s\n"}
+,{"stream_name":"stdout","time":21438.048048277,"data":"D = 3989822904656679904836356260269715298529777222513462687184964135116926576515610233165442992346813848952317588939261364900646748\n"}
+,{"stream_name":"stdout","time":21438.048054457,"data":"dígitos 127, bits 421, folga do produto dos primos 75 bits\n"}
+,{"stream_name":"stdout","time":21438.048075168,"data":"confere mod 2^64: True | |ln D − log flutuante| = 1.71e-13\n"}
+,{"stream_name":"stdout","time":21438.048079577,"data":"cota por casa c ≥ D^(1/(hL)) = 2.001847\n"}
+,{"stream_name":"stdout","time":21438.048083011,"data":"\n"}
+,{"stream_name":"stdout","time":21439.630086233,"data":"$ python3 crt_rig.py 7 60  (saída 0)\n"}
+,{"stream_name":"stdout","time":21439.631240772,"data":"7x60: cota de Brégman log2 D \u003c 655.7; usando 2^64 e 10 primos (log2 M = 684.0)\n"}
+,{"stream_name":"stdout","time":21439.631265187,"data":"D = 3989822904656679904836356260269715298529777222513462687184964135116926576515610233165442992346813848952317588939261364900646748\n"}
+,{"stream_name":"stdout","time":21439.631270306,"data":"dígitos 127, bits 421 | (2M)^lcm \u003e num (Brégman coberto): True\n"}
+,{"stream_name":"stdout","time":21439.631274333,"data":"conferência extra (não usada na prova): |ln D − log flutuante| = 1.71e-13 | c ≈ 2.001847\n"}
+,{"stream_name":"stdout","time":21439.631278661,"data":"\n"}
+,{"stream_name":"stdout","time":21439.63479617,"data":"ok  crt.py == D_exato da nota\n"}
+,{"stream_name":"stdout","time":21439.635942574,"data":"ok  crt_rig.py == D_exato da nota\n"}
+,{"stream_name":"stdout","time":21439.636991987,"data":"ok  crt_rig.py == D_rigor da nota\n"}
+,{"stream_name":"stdout","time":21439.638139064,"data":"ok  SHA-256 do decimal igual\n"}
+,{"stream_name":"stdout","time":21439.639261132,"data":"ok  D mod 2^64 == modo simples\n"}
+,{"stream_name":"stdout","time":21439.640323455,"data":"ok  |ln D - ln do modo simples| \u003c 1e-6\n"}
+,{"stream_name":"stdout","time":21439.641338317,"data":"ok  Brégman em inteiros: (2M)^lcm \u003e prod (d!)^(n_d lcm/d), i.e. M \u003e B/2\n"}
+,{"stream_name":"stdout","time":21439.642266137,"data":"ok  D \u003c M\n"}
+,{"stream_name":"stdout","time":21439.643309723,"data":"SHA-256(D) = 0c6104d22f161a47188db5f6b9071e428d130b39766605a0219c9c8d71ee5a70   log2 M = 684.0   log2 B = 655.7\n"}
+,{"stream_name":"stdout","time":21439.644171011,"data":"REPRODUÇÃO OK\n"}
+,{"stream_name":"stderr","time":21443.309034576,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21443.309073431,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21443.520915386,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21443.520947314,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21444.446878553,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":21444.550576732,"data":"[NbConvertApp] Writing 22147 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":21447.706889789,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21448.441128117,"data":"[NbConvertApp] Writing 345019 bytes to __results__.html\n"}
+]

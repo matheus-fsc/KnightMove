@@ -1,0 +1,20 @@
+m=8 theta=(0.640625,0.6875,0.640625) estados_suporte=98119397 lam_float=9802.424106 lam_cert=9802.437062705 por_casa_cert=3.154400 violacoes=0 tempo=98s
+m=8 Θ=(41,44,41)/64 λ=9802.437062705 estados=129140163 w>0: 98119397
+max G↑(w)/w (arredondado p/ cima) = 9802.437062705   violações (G↑/w > λ↓): 2   w=0 com G>0: 0   w(x0) > 0: sim
+FALHOU   (3.1 s)
+== cert_intNB alvo 9802.437062705 (λ·(1+0))
+m=8 Θ=(41,44,41)/64 λ=9802.437062705 estados=129140163 w>0: 98119397  NB=10 K=61  faixa de w: 2^-38 .. 2^1 (39 bits)  min W>0 ≈ 2^23
+max G↑(W)/W = 9802.437062707   violações de Q·G↑(W) ≤ P·W: 2 (primeira 124221052)   W(x0) > 0: sim
+FALHOU   (5.8 s)
+== cert_intNB alvo 9802.446865142 (λ·(1+1e-6))
+m=8 Θ=(41,44,41)/64 λ=9802.446865142 estados=129140163 w>0: 98119397  NB=10 K=61  faixa de w: 2^-38 .. 2^1 (39 bits)  min W>0 ≈ 2^23
+max G↑(W)/W = 9802.437062707   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (4.9 s)
+== cert_intNB alvo 9812.239499768 (λ·(1+1e-3))
+m=8 Θ=(41,44,41)/64 λ=9812.239499768 estados=129140163 w>0: 98119397  NB=10 K=61  faixa de w: 2^-38 .. 2^1 (39 bits)  min W>0 ≈ 2^23
+max G↑(W)/W = 9802.437062707   violações de Q·G↑(W) ≤ P·W: 0 (primeira -1)   W(x0) > 0: sim
+CERTIFICADO OK   (4.9 s)
+== cert_int64 (K=30) alvo λ·(1+1e-3), para comparação
+m=8 Θ=(41,44,41)/64 λ=9812.239499768 estados=129140163 w>0: 98119397  K=30
+max G↑(W)/W = 9833.500000000   violações de Q·G↑(W) ≤ P·W: 23 (primeira 11136759)   W(x0) > 0: sim
+FALHOU   (2.9 s)
