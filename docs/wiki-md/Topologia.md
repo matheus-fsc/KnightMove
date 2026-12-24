@@ -63,10 +63,23 @@ O resultado mais interessante da seção. Varrendo 11 combinações de paridade
 - logo `H_1 = Z`, não `Z²`;
 - `n+m` par implica `Q = 1`; `n+m` ímpar implica `Q = 0`.
 
+Nota de 24/12/2026: a regra da garrafa de Klein é um argumento de cor (as
+arestas que cruzam a costura trocam a cor de `x + y` conforme a paridade de
+`n + m`; ver a docstring de `klein_winding.py`), não uma propriedade de
+`H_1`. O mesmo argumento decide o toro cisalhado.
+
 ## Toro cisalhado
 
 Toro com parâmetro de cisalhamento `s`. Serve como família interpolante e para
 testar se os resultados dependem da geometria específica ou só da topologia.
+
+**Correção de 24/12/2026.** A regra antiga "`Q > 0` sse `s = n/2`" estava
+errada e vinha de um bug no cálculo do winding (`sheared_shared/sheared_winding.py`
+devolvia sempre `(0,0)`). Com `n`, `m` pares manda a paridade de `s`: `s` ímpar
+força `w_x` par (argumento de cor, o mesmo da garrafa de Klein), `s` par não
+restringe. Medido no 8×8 com a cadeia de flips: `s = 1, 3, 5` dão 2 classes,
+`s = 0, 2, 4` dão 4 classes com ~25% cada. Ver
+`experiments/07_topologia/SHEARED_TORUS_README.md`.
 
 ## Família híbrida toro→plano
 

@@ -1,3 +1,57 @@
+# Toro cisalhado: correção de 24/12/2026
+
+**O relatório abaixo (em inglês, de antes da auditoria) chega a uma conclusão
+errada e fica como registro.** A previsão "Q > 0 sse s = n/2; gcd(s, n) = 1 dá
+Q = 0" não vale, e o "100% de validação" vem de um bug.
+
+**O que vale (prova).** Gluing `(x, y) ~ (x + n, y + s)`, `(x, y) ~ (x, y + m)`,
+como em `sheared_shared/knight_tours_sheared.py`. Pinte `(x + y) mod 2` na
+região fundamental. Um passo de cavalo troca a cor; cruzar a costura de x soma
+`n + s` à coordenada `x + y`, cruzar a de y soma `m`. Com n e m pares, um
+passeio de `V = nm` passos (par) volta à cor inicial se e só se `s·w_x` é par.
+Logo:
+
+- **s ímpar**: todo passeio tem `w_x` par, no máximo 2 classes mod 2;
+- **s par**: o argumento não restringe nada.
+
+Quem decide é a paridade de s, não `s = n/2` nem `gcd(s, n)`. É o mesmo
+argumento de cor da garrafa de Klein (`klein_winding.py`, docstring:
+"n+m par implica Q=1").
+
+**O que foi medido** (`classes_flips.py`, cadeia de flips de
+`10_cadeia_flips/cadeia_numba.py` com o grafo do toro cisalhado montado aqui;
+2 cadeias × 10⁸ propostas, 10⁵ amostras por s; erro por lotes;
+`resultados_auditoria/cisalhado_8x8.jsonl`):
+
+| 8×8, s | classes realizadas | (w_x, w_y) mod 2: 00 / 01 / 10 / 11 |
+|---|---|---|
+| 0 (toro comum) | 4 | 0,2501 / 0,2504 / 0,2528 / 0,2467 (±0,0013) |
+| 1 | 2 | 0,4999 / 0,5001 / 0 / 0 |
+| 2 | 4 | 0,2483 / 0,2506 / 0,2511 / 0,2500 (±0,0015) |
+| 3 | 2 | 0,5026 / 0,4974 / 0 / 0 |
+| 4 | 4 | 0,2507 / 0,2500 / 0,2494 / 0,2499 (±0,0014) |
+| 5 | 2 | 0,5016 / 0,4984 / 0 / 0 |
+
+s ímpar: 2 classes (w_x par, como a prova exige); s par: 4 classes, perto de
+25% cada. A uniformidade depende da conexidade do grafo de flips, que não está
+provada; a contagem de classes realizadas não depende disso (basta achar os
+passeios), e a ausência das classes com w_x ímpar é a prova acima.
+
+**O bug.** `sheared_shared/sheared_winding.py::get_winding_parity` calcula
+`dx = x2 - x1` com as coordenadas já reduzidas à região fundamental, então
+`raw_x = x2` fica sempre em `[0, N)` e `wrap_x = 0`; o mesmo para y. A função
+devolve `(0, 0)` para todo passeio, e é dela que saem os "100/100 tours com
+paridade par" da tabela abaixo (via `bias_check_6x6.py`). Também está errada a
+seção "Closure is Non-Trivial": todo ciclo do grafo quociente é uma curva
+fechada, não existe "ciclo hamiltoniano não fechado topologicamente". Falha de
+fechamento indica erro na decodificação dos passos, não fato topológico. (O
+`sheared_winding.py` da raiz desta pasta e `core/knight_tours_sheared.py`
+fazem a conta certa, com o termo `s·w_x`.)
+
+---
+
+## Versão anterior (incorreta), mantida como registro
+
 # Knight Tours on Sheared Torus - Implementation Report
 
 ## Overview
