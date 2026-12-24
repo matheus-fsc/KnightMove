@@ -1,0 +1,4 @@
+timeout: o comando monitorado despejou núcleo
+timeout: o comando monitorado despejou núcleo
+timeout: o comando monitorado despejou núcleo
+5x10 beta 69 rank 60 deficit 9 estados 57839

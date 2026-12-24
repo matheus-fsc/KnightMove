@@ -1,0 +1,16 @@
+bloco (6, 6) True 0.0
+bloco (8, 6) True 0.0
+bloco (10, 6) True 0.0
+16 L ok True
+18 L ok True
+20 L ok True
+22 L ok True
+24 L ok True
+26 L ok True
+28 L ok True
+30 L ok True
+32 L ok True
+34 L ok True
+36 L ok True
+38 L ok True
+40 L ok True

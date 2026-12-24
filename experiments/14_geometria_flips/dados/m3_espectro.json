@@ -1,0 +1,56 @@
+{
+ "laplaciano_normalizado": {
+  "menores_autovalores": [
+   0.0,
+   0.043566665840577445,
+   0.058234219974723,
+   0.07961117994610101,
+   0.07961117994610412,
+   0.09912805209810249,
+   0.10090244433870443,
+   0.11925487720265338
+  ],
+  "lambda_2": 0.043566665840577445,
+  "lambda_max": 1.6166502579748543,
+  "bipartido": false,
+  "caminhada_preguicosa": {
+   "lacuna": 0.021783332920288723,
+   "t_rel_passos": 45.9066573356464,
+   "cota_tmix_1_4_passos": 574.3095358629066,
+   "cota_inferior_tmix_1_4_passos": 31.126922920574888,
+   "pi_min": 1.4752744010385932e-05
+  },
+  "cheeger_intervalo": [
+   0.021783332920288723,
+   0.29518355591251166
+  ]
+ },
+ "metropolis_668": {
+  "menores_autovalores_D_menos_A": [
+   5.926465915240264e-15,
+   0.5961534145293959,
+   0.8230582333252152,
+   1.037362295799617
+  ],
+  "mu_2": 0.5961534145293959,
+  "lacuna_por_proposta": 0.000892445231331431,
+  "t_rel_propostas": 1120.5169403035625,
+  "tau_int_max_teorico_propostas": 2240.033880607125,
+  "cota_tmix_1_4_propostas": 11858.137907371269,
+  "aceitacao_media_exata": 0.02057859539489263
+ },
+ "tau_int_exato_propostas": {
+  "arestas_nao_constantes": 72,
+  "arestas_max": 1054.7042186622705,
+  "arestas_mediana": 498.72343985844316,
+  "arestas_min": 260.76190450399946,
+  "hamming_ate_tour_0": 776.6345291513227,
+  "vetor_fiedler": 2240.033880607149,
+  "taxa_aceitacao_note": "tau_int em propostas; dividir por aceitacao media para flips aceitos"
+ },
+ "fiedler_aresta_mais_correlacionada": {
+  "aresta_idx": 4,
+  "abs_corr": 0.41173231339517474
+ },
+ "tempo_s": 40.90891742706299
+}

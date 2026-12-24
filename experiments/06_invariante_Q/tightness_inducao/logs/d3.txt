@@ -1,0 +1,4 @@
+3x10 beta 21 rank 5 deficit 16 estados 120
+3x12 beta 27 rank 16 deficit 11 estados 132
+3x14 beta 33 rank 22 deficit 11 estados 132
+3x16 beta 39 rank 28 deficit 11 estados 132

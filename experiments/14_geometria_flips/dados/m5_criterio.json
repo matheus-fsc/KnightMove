@@ -1,0 +1,76 @@
+{
+ "estrutura_validos": {
+  "losango_par_antipodal": 104,
+  "hexagono_bola_raio1_e_antipoda": 1232
+ },
+ "criterio_assinatura": {
+  "acertos": 643456,
+  "erros": 0,
+  "pares_ordenados": 643456
+ },
+ "cruzamento": {
+  "m1=2 m2=2 cortes=1+1": {
+   "comuta": 0,
+   "nao_comuta": 11024
+  },
+  "m1=2 m2=2 cortes=2": {
+   "comuta": 50176,
+   "nao_comuta": 0
+  },
+  "m1=2 m2=3 cortes=2+1": {
+   "comuta": 18272,
+   "nao_comuta": 25944
+  },
+  "m1=2 m2=3 cortes=3": {
+   "comuta": 96096,
+   "nao_comuta": 0
+  },
+  "m1=3 m2=2 cortes=1+1": {
+   "comuta": 18272,
+   "nao_comuta": 25944
+  },
+  "m1=3 m2=2 cortes=2": {
+   "comuta": 96096,
+   "nao_comuta": 0
+  },
+  "m1=3 m2=3 cortes=1+1+1": {
+   "comuta": 3264,
+   "nao_comuta": 9024
+  },
+  "m1=3 m2=3 cortes=2+1": {
+   "comuta": 113152,
+   "nao_comuta": 39424
+  },
+  "m1=3 m2=3 cortes=3": {
+   "comuta": 136768,
+   "nao_comuta": 0
+  }
+ },
+ "distancia_orientacao": {
+  "m2=2 d=0": {
+   "comuta": 164544,
+   "nao_comuta": 0
+  },
+  "m2=2 d=1": {
+   "comuta": 0,
+   "nao_comuta": 36968
+  },
+  "m2=3 d=0": {
+   "comuta": 315584,
+   "nao_comuta": 0
+  },
+  "m2=3 d=1": {
+   "comuta": 48704,
+   "nao_comuta": 65368
+  },
+  "m2=3 d=2": {
+   "comuta": 3264,
+   "nao_comuta": 5576
+  },
+  "m2=3 d=3": {
+   "comuta": 0,
+   "nao_comuta": 3448
+  }
+ },
+ "segundos": 5.064251184463501
+}

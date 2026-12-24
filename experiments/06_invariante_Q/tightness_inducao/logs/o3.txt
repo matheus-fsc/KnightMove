@@ -1,0 +1,2 @@
+colados hamiltonianos True diferencas preservadas True
+rank diferencas 17 dim Z_bulk(6)=41

@@ -1,0 +1,4 @@
+n 14 rank soma 404 dim Z_bulk 425
+n 16 rank soma 581 dim Z_bulk 581
+n 18 rank soma 761 dim Z_bulk 761
+n 20 rank soma 965 dim Z_bulk 965
