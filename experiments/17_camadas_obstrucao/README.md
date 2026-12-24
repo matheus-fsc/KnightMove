@@ -180,7 +180,9 @@ se aparece um tabuleiro maior que exija 10.
 - Os 3 invariantes extras de 4×n não foram identificados por completo.
 - A afirmação "(H+, V+) é o invariante completo" está provada para os
   funcionais (losangos são paralelogramos; #H e #V são pares em ciclos). Que a
-  codimensão seja 2 para todo lado ≥ 5 é só medido, até 20×20, não provado.
+  codimensão seja 2 para todo lado ≥ 5 foi medida até 20×20 e depois **provada**
+  (indução por Mayer–Vietoris, base 5×5, 5×6, 6×6): ver `prova_codim2/`.
+  A prova ainda não tem revisão externa nem Lean.
 
 ## Veredito
 
