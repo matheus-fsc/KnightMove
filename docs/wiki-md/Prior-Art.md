@@ -87,9 +87,19 @@ foi construída no vácuo, embora tenha sido derivada sem conhecer a literatura:
 **A diferença que sobrevive:** esses trabalhos respondem uma pergunta de
 **existência** ("existe tour na classe X?"). As medições deste projeto
 respondem uma pergunta de **distribuição** ("que fração dos tours cai em cada
-classe?"): 4 classes com ~25% cada no toro em 20k tours, winding 50/50 no
-cilindro em 18k tours. **Equidistribuição é estritamente mais forte que
+classe?"): 4 classes com ~25% cada no toro, winding 50/50 no cilindro.
+**Equidistribuição é estritamente mais forte que
 existência**, e não aparece nesses papers.
+
+Números remedidos em 24/12/2026 com amostrador uniforme (cadeia de flips,
+`experiments/07_topologia/classes_flips.py`, 4 cadeias × 5·10⁸ propostas,
+4·10⁵ amostras por tabuleiro): toro 6×6, 8×8 e 10×10 com 0,2488 a 0,2506 por
+classe (erro ~0,0007); cilindro 6×6, 8×8 e 10×10 com 0,4995 a 0,5005 (erro
+~0,0008). A uniformidade da cadeia depende da conexidade do grafo de flips, que
+não está provada nessas superfícies. Versão anterior: "4 classes com ~25% cada
+no toro em 20k tours, winding 50/50 no cilindro em 18k tours"; esses tours
+vinham de busca por backtracking, não de amostrador uniforme, e não servem
+para medir frações.
 
 ---
 

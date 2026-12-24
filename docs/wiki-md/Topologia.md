@@ -39,15 +39,20 @@ Isso reposiciona a hierarquia abaixo: ela não é uma lista de medições soltas
 `beta_1 = 1`. Grafo 6×6: `V=36`, `E=108`, sem vértices de grau 2. A ancoragem
 usa `C_m` em `x = 0`.
 
-`Q_cilindro = 0`: a paridade do winding number se distribui 50/50 em 18k tours
-únicos. Custo ~5 nós por tour.
+`Q_cilindro = 0`: a paridade do winding number se distribui 50/50. Remedido
+em 24/12/2026 com a cadeia de flips (uniforme se o grafo de flips for conexo,
+o que não está provado): 0,4995 a 0,5005 no 6×6, 8×8 e 10×10, erro ~0,0008
+(`experiments/07_topologia/classes_flips.py`). A versão anterior citava "18k
+tours únicos" de backtracking, que não é amostra uniforme.
 
 ## Toro
 
 `beta_1 = 2`. Grau uniforme 8 em todo vértice: não há canto, não há borda.
 
 `Q_toro = 0` confirmado: as 4 classes `(paridade_y, paridade_x)` aparecem com
-~25% cada em 20k tours no 6×6. O rank é **cheio** (`rank = beta_1`) em `n ∈
+~25% cada. Remedido em 24/12/2026 com a cadeia de flips: 0,2488 a 0,2506 por
+classe no 6×6, 8×8 e 10×10, erro ~0,0007. A versão anterior citava "20k tours"
+de backtracking, que não é amostra uniforme. O rank é **cheio** (`rank = beta_1`) em `n ∈
 {4, 6, 8, 10}`.
 
 Isso refutou uma conjectura levantada durante o projeto, de que `rank = número
