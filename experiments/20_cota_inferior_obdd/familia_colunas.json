@@ -1,0 +1,281 @@
+[
+ {
+  "h": 5,
+  "L": 10,
+  "alturas": [
+   5
+  ],
+  "L1": 0,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 2098,
+  "membros_conferidos": 2098,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 5,
+  "L": 16,
+  "alturas": [
+   5
+  ],
+  "L1": 6,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 11,
+  "camada_exp18_j": 12,
+  "tamanho_teorico_familia": 2098,
+  "membros_conferidos": 2098,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 5,
+  "L": 26,
+  "alturas": [
+   5
+  ],
+  "L1": 8,
+  "L2": 8,
+  "W": 10,
+  "corte_c": 13,
+  "camada_exp18_j": 14,
+  "tamanho_teorico_familia": 2098,
+  "membros_conferidos": 2098,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 10,
+  "L": 16,
+  "alturas": [
+   5,
+   5
+  ],
+  "L1": 6,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 11,
+  "camada_exp18_j": 12,
+  "tamanho_teorico_familia": 4401604,
+  "membros_conferidos": 3099,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 15,
+  "L": 16,
+  "alturas": [
+   5,
+   5,
+   5
+  ],
+  "L1": 0,
+  "L2": 6,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 9234565192,
+  "membros_conferidos": 3148,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 6,
+  "L": 10,
+  "alturas": [
+   6
+  ],
+  "L1": 0,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 12954,
+  "membros_conferidos": 12954,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 6,
+  "L": 16,
+  "alturas": [
+   6
+  ],
+  "L1": 6,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 11,
+  "camada_exp18_j": 12,
+  "tamanho_teorico_familia": 12954,
+  "membros_conferidos": 12954,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 7,
+  "L": 10,
+  "alturas": [
+   7
+  ],
+  "L1": 0,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 35502,
+  "membros_conferidos": 35502,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 7,
+  "L": 16,
+  "alturas": [
+   7
+  ],
+  "L1": 0,
+  "L2": 6,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 35502,
+  "membros_conferidos": 35502,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 13,
+  "L": 16,
+  "alturas": [
+   6,
+   7
+  ],
+  "L1": 6,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 11,
+  "camada_exp18_j": 12,
+  "tamanho_teorico_familia": 459892908,
+  "membros_conferidos": 3099,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 21,
+  "L": 18,
+  "alturas": [
+   6,
+   6,
+   9
+  ],
+  "L1": 0,
+  "L2": 8,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 10895818917996,
+  "membros_conferidos": 3148,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 8,
+  "L": 10,
+  "alturas": [
+   8
+  ],
+  "L1": 0,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 59239,
+  "membros_conferidos": 59239,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 9,
+  "L": 10,
+  "alturas": [
+   9
+  ],
+  "L1": 0,
+  "L2": 0,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 64931,
+  "membros_conferidos": 64931,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 13,
+  "L": 16,
+  "alturas": [
+   5,
+   8
+  ],
+  "L1": 0,
+  "L2": 6,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 124283422,
+  "membros_conferidos": 3099,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ },
+ {
+  "h": 23,
+  "L": 18,
+  "alturas": [
+   6,
+   6,
+   11
+  ],
+  "L1": 0,
+  "L2": 8,
+  "W": 10,
+  "corte_c": 5,
+  "camada_exp18_j": 6,
+  "tamanho_teorico_familia": 167806116,
+  "membros_conferidos": 3099,
+  "todos_tours": true,
+  "vetores_graus_esq_distintos": true,
+  "pares_cruzados_amostrados": 3000,
+  "cruzados_que_sao_tour": 0
+ }
+]

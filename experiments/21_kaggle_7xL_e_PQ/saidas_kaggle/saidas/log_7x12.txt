@@ -1,0 +1,12 @@
+tras R=7 L=12 col 11: alc 12182118 poda 275778 red 1323 t=151.3s rss=5705MB
+tras R=7 L=12 col 10: alc 16126880 poda 2682094 red 783172 t=326.7s rss=6324MB
+tras R=7 L=12 col 9: alc 12182118 poda 4347799 red 2601789 t=171.9s rss=5779MB
+tras R=7 L=12 col 8: alc 16126880 poda 10112012 red 10008720 t=389.0s rss=6374MB
+tras R=7 L=12 col 7: alc 12180558 poda 8877668 red 8855797 t=240.0s rss=5919MB
+tras R=7 L=12 col 6: alc 15734534 poda 9776659 red 9690069 t=483.4s rss=6371MB
+tras R=7 L=12 col 5: alc 7993906 poda 5569804 red 5562505 t=186.0s rss=4805MB
+tras R=7 L=12 col 4: alc 629295 poda 478709 red 478709 t=216.1s rss=4805MB
+tras R=7 L=12 col 3: alc 41205 poda 25121 red 25121 t=1.4s rss=132MB
+tras R=7 L=12 col 2: alc 1024 poda 220 red 220 t=1.4s rss=132MB
+tras R=7 L=12 col 1: alc 1 poda 1 red 1 t=0.0s rss=24MB
+tras R=7 L=12 col 0: alc 1 poda 1 red 1 t=0.0s rss=24MB

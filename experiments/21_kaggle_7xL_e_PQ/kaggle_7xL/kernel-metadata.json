@@ -1,0 +1,16 @@
+{
+  "id": "matheusfsc/knight-dag-7xl",
+  "title": "knight-dag-7xl",
+  "code_file": "knight-dag-7xl.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

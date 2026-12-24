@@ -1,0 +1,62 @@
+[       0s] nucleos 4 | MemTotal:       32869168 kB MemAvailable:   31763844 kB | disco livre GB 19
+[       1s] compilado /kaggle/working/ck/dag sha256 dag.c ok
+frente R=7 L=16 col 1: fronteira 1 t=0.0s rss=24MB
+[       1s] frente col 1: frente R=7 L=16 col 1: fronteira 1 t=0.0s rss=24MB  (0s)
+frente R=7 L=16 col 2: fronteira 1024 t=0.0s rss=24MB
+[       1s] frente col 2: frente R=7 L=16 col 2: fronteira 1024 t=0.0s rss=24MB  (0s)
+frente R=7 L=16 col 3: fronteira 41205 t=0.0s rss=24MB
+[       1s] frente col 3: frente R=7 L=16 col 3: fronteira 41205 t=0.0s rss=24MB  (0s)
+frente R=7 L=16 col 4: fronteira 629295 t=1.0s rss=71MB
+[       2s] frente col 4: frente R=7 L=16 col 4: fronteira 629295 t=1.0s rss=71MB  (1s)
+frente R=7 L=16 col 5: fronteira 7993906 t=17.2s rss=612MB
+[      19s] frente col 5: frente R=7 L=16 col 5: fronteira 7993906 t=17.2s rss=612MB  (17s)
+frente R=7 L=16 col 6: fronteira 15734534 t=96.9s rss=2044MB
+[     116s] frente col 6: frente R=7 L=16 col 6: fronteira 15734534 t=96.9s rss=2044MB  (97s)
+frente R=7 L=16 col 7: fronteira 12180558 t=136.0s rss=3878MB
+[     252s] frente col 7: frente R=7 L=16 col 7: fronteira 12180558 t=136.0s rss=3878MB  (136s)
+frente R=7 L=16 col 8: fronteira 16126880 t=128.0s rss=3689MB
+[     380s] frente col 8: frente R=7 L=16 col 8: fronteira 16126880 t=128.0s rss=3689MB  (128s)
+frente R=7 L=16 col 9: fronteira 12182118 t=138.9s rss=3914MB
+[     519s] frente col 9: frente R=7 L=16 col 9: fronteira 12182118 t=138.9s rss=3914MB  (139s)
+frente R=7 L=16 col 10: fronteira 16126880 t=129.7s rss=3689MB
+[     649s] frente col 10: frente R=7 L=16 col 10: fronteira 16126880 t=129.7s rss=3689MB  (130s)
+frente R=7 L=16 col 11: fronteira 12182118 t=138.1s rss=3914MB
+[     787s] frente col 11: frente R=7 L=16 col 11: fronteira 12182118 t=138.1s rss=3914MB  (138s)
+frente R=7 L=16 col 12: fronteira 16126880 t=129.0s rss=3689MB
+[     916s] frente col 12: frente R=7 L=16 col 12: fronteira 16126880 t=129.0s rss=3689MB  (129s)
+frente R=7 L=16 col 13: fronteira 12182118 t=139.1s rss=3914MB
+[    1055s] frente col 13: frente R=7 L=16 col 13: fronteira 12182118 t=139.1s rss=3914MB  (139s)
+frente R=7 L=16 col 14: fronteira 16126880 t=130.9s rss=3689MB
+[    1186s] frente col 14: frente R=7 L=16 col 14: fronteira 16126880 t=130.9s rss=3689MB  (131s)
+frente R=7 L=16 col 15: fronteira 12182118 t=138.4s rss=3914MB
+[    1324s] frente col 15: frente R=7 L=16 col 15: fronteira 12182118 t=138.4s rss=3914MB  (138s)
+frente R=7 L=16 col 16: fronteira 16126880 t=129.3s rss=3689MB
+[    1454s] frente col 16: frente R=7 L=16 col 16: fronteira 16126880 t=129.3s rss=3689MB  (129s)
+[    1780s] 7x12: pedaco 12->10 ok (327s) tras R=7 L=12 col 10: alc 16126880 poda 2682094 red 783172 t=326.7s rss=6324MB
+[    1781s] 7x16: pedaco 16->14 ok (327s) tras R=7 L=16 col 14: alc 16126880 poda 2682094 red 783172 t=327.1s rss=6324MB
+[    2166s] 7x16: pedaco 14->12 ok (386s) tras R=7 L=16 col 12: alc 16126880 poda 10112012 red 10008720 t=385.6s rss=6374MB
+[    2169s] 7x12: pedaco 10->8 ok (389s) tras R=7 L=12 col 8: alc 16126880 poda 10112012 red 10008720 t=389.0s rss=6374MB
+[    2653s] 7x12: pedaco 8->6 ok (483s) tras R=7 L=12 col 6: alc 15734534 poda 9776659 red 9690069 t=483.4s rss=6371MB
+[    2655s] 7x16: pedaco 12->10 ok (489s) tras R=7 L=16 col 10: alc 16126880 poda 10122611 red 10032450 t=488.9s rss=6469MB
+[    2869s] 7x12: pedaco 6->4 ok (216s) tras R=7 L=12 col 4: alc 629295 poda 478709 red 478709 t=216.1s rss=4805MB
+[    2870s] 7x12: pedaco 4->2 ok (1s) tras R=7 L=12 col 2: alc 1024 poda 220 red 220 t=1.4s rss=132MB
+[    2870s] 7x12: pedaco 2->0 ok (0s) tras R=7 L=12 col 0: alc 1 poda 1 red 1 t=0.0s rss=24MB
+[    3163s] 7x16: pedaco 10->8 ok (508s) tras R=7 L=16 col 8: alc 16126880 poda 10122611 red 10032450 t=507.7s rss=6469MB
+[    3304s] 7x10: pedaco 10->8 ok (433s) tras R=7 L=10 col 8: alc 16126880 poda 2682094 red 783172 t=433.3s rss=6323MB
+[    3673s] 7x16: pedaco 8->6 ok (510s) tras R=7 L=16 col 6: alc 15734534 poda 9776659 red 9690069 t=510.2s rss=6371MB
+[    3783s] 7x10: pedaco 8->6 ok (479s) tras R=7 L=10 col 6: alc 15734534 poda 9766096 red 9666363 t=479.3s rss=6275MB
+[    3888s] 7x16: pedaco 6->4 ok (214s) tras R=7 L=16 col 4: alc 629295 poda 478709 red 478709 t=214.2s rss=4805MB
+[    3889s] 7x16: pedaco 4->2 ok (1s) tras R=7 L=16 col 2: alc 1024 poda 220 red 220 t=1.4s rss=132MB
+[    3889s] 7x16: pedaco 2->0 ok (0s) tras R=7 L=16 col 0: alc 1 poda 1 red 1 t=0.0s rss=24MB
+[    4003s] 7x10: pedaco 6->4 ok (220s) tras R=7 L=10 col 4: alc 629295 poda 478709 red 478709 t=219.5s rss=4805MB
+[    4005s] 7x10: pedaco 4->2 ok (2s) tras R=7 L=10 col 2: alc 1024 poda 220 red 220 t=1.8s rss=132MB
+[    4005s] 7x10: pedaco 2->0 ok (0s) tras R=7 L=10 col 0: alc 1 poda 1 red 1 t=0.0s rss=24MB
+[    4315s] 7x8: pedaco 8->6 ok (426s) tras R=7 L=8 col 6: alc 15734534 poda 2496527 red 740965 t=426.2s rss=6225MB
+[    4496s] 7x8: pedaco 6->4 ok (181s) tras R=7 L=8 col 4: alc 629295 poda 478661 red 478622 t=180.5s rss=4669MB
+[    4497s] 7x8: pedaco 4->2 ok (1s) tras R=7 L=8 col 2: alc 1024 poda 220 red 220 t=1.3s rss=132MB
+[    4497s] 7x8: pedaco 2->0 ok (0s) tras R=7 L=8 col 0: alc 1 poda 1 red 1 t=0.0s rss=24MB
+[    4497s] 7x16: N = 40157773188600794694366079616 confere = True
+[    4497s] 7x12: N = 38350427205194670084 confere = True
+[    4497s] 7x10: N = 1250063279938854 confere = True
+[    4497s] 7x8: N = 34524432316 confere = True
+[    4497s] fim; falhou = []
