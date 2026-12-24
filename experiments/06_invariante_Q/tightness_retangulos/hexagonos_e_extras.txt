@@ -1,0 +1,12 @@
+ 6x6  beta1=45  cota_inf=42  cota_sup=42  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=228 sementes=1 0.0s so hexagonos)
+ 8x8  beta1=105  cota_inf=102  cota_sup=102  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=238 sementes=1 0.0s so hexagonos)
+10x10 beta1=189  cota_inf=186  cota_sup=186  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=1224 sementes=1 0.0s so hexagonos)
+12x12 beta1=297  cota_inf=294  cota_sup=294  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=1047 sementes=1 0.0s so hexagonos)
+14x14 beta1=429  cota_inf=426  cota_sup=426  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=1425 sementes=1 0.0s so hexagonos)
+ 5x6  beta1=33  cota_inf=1  cota_sup=24  deficit=[9,32]  forcadas=8 proibidas=8  diferente  (aceitos=0 sementes=1475 30.0s so hexagonos)
+ 5x24 beta1=195  cota_inf=186  cota_sup=186  deficit=[9,9]  forcadas=8 proibidas=8  IGUAL  (aceitos=1000 sementes=1 0.0s)
+ 5x30 beta1=249  cota_inf=240  cota_sup=240  deficit=[9,9]  forcadas=8 proibidas=8  IGUAL  (aceitos=803 sementes=1 0.0s)
+18x20 beta1=861  cota_inf=858  cota_sup=858  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=3774 sementes=1 0.0s)
+ 7x30 beta1=417  cota_inf=414  cota_sup=414  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=1900 sementes=1 0.0s)
+ 6x25 beta1=273  cota_inf=270  cota_sup=270  deficit=[3,3]  forcadas=8 proibidas=0  IGUAL  (aceitos=644 sementes=1 0.0s)
+19x19 sem semente

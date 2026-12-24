@@ -139,7 +139,7 @@ citações e trechos dos originais, está em `docs/prior-art.md`.
   o colapso `4 -> 3` via o núcleo do funcional soma é onde está a matemática;
 - a **localidade**: `Q(G_T \ S) = 3 <=> W_corners ⊆ S`, `Q = max(0, k_deg2 - 1)`;
 - a **conexidade do bulk** para `n >= 6` (indução `n -> n+2`);
-- **tightness** provada por certificados auditados em 7 tabuleiros, incluindo o `6×8` **sem conhecer o conjunto de tours**;
+- **tightness** provada por certificados auditados em 7 tabuleiros, incluindo o `6×8` **sem conhecer o conjunto de tours**; e, por colagem e Mayer-Vietoris (prova escrita, sem revisão externa), em todo retângulo com lados `>= 6` e área par (deficit 3) e em todo `5×L` com `L` par `>= 8` (deficit 9, explicado pelo vizinho comum dos cantos em altura 5);
 - a formalização em **Lean 4** de `Q(n)=3` e `Q(n,m)=3`, sem `sorry`;
 - **equidistribuição** por classe de homologia nas superfícies: a literatura
   responde *existência*, estas medições respondem *distribuição*, que é
@@ -177,7 +177,7 @@ não concorrente.
 | solver mais rápido | backtracking + espaço de ciclos + union-find incremental: ~25x sobre Z3 no 10×10; custo por tour constante em `n ∈ {6..14}` | `solvers/incremental_subtour/` |
 | teorema do deficit | `Q(n) = 3` provado para `n >= 6`; verificado em `n = 8` (rank 102) e `n = 12` (rank 294) | `experiments/06_invariante_Q/deficit_theorem/` |
 | localidade de Q | `Q(G_T \ S) = 3 <=> W_corners ⊆ S`; `Q = max(0, k_deg2 - 1)` | `experiments/06_invariante_Q/Q_locality_theorem.py` |
-| tightness | provada por certificados auditados, sem amostragem, em `n ∈ {6,8,10,12,14}` e nos retângulos `6×7`, `6×8`. Para todo `n` par `>= 6`, por indução (aguarda revisão) | `experiments/06_invariante_Q/tightness_witnesses/`; `tightness_inducao/` no branch `experimento/dnc-blocos` |
+| tightness | provada por certificados auditados, sem amostragem, em `n ∈ {6,8,10,12,14}` e nos retângulos `6×7`, `6×8`. Para todo `n` par `>= 6`, por indução (aguarda revisão). Retângulos: deficit 3 em todo `a×b` com lados `>= 6` e área par, deficit 9 em todo `5×L` (`L` par `>= 8`); fora: `5×6` (27) e `3×L` (11, com os 2 funcionais extras identificados) | `experiments/06_invariante_Q/tightness_witnesses/`; `tightness_inducao/` no branch `experimento/dnc-blocos`; `06_invariante_Q/tightness_retangulos/` |
 | pipeline GF(2) 10×10 | `V=100, E=288, beta_1=189`, rank 186, 8 arestas obrigatórias | `experiments/04_espaco_ciclos/board_10x10/` |
 | ciclos proibidos | 3 ciclos proibidos no 6×6; detector dual mínimo de 2 termos | `experiments/04_espaco_ciclos/forbidden_cycles_6x6/` |
 | topologia | plano `Q=3`, cilindro `Q=0`, toro `Q=0`. O deficit nulo no toro é corolário de Alspach-Locke-Witte (1990): o cavalo toroidal é um grafo de Cayley, e é a **transitividade por vértices** que mata o deficit, não a topologia | `experiments/07_topologia/` |
@@ -311,9 +311,13 @@ certificados, nos branches `nota-colagem` e `nota-release`.
 Em aberto, em ordem de importância:
 
 1. **Revisão da tightness geral**: a indução `n-6 -> n` fecha a antiga
-   conjectura de geração por hexágonos, mas ainda precisa de revisão humana e
-   de Lean. A codimensão 2 dos losangos é a candidata mais curta para começar
-   a formalização.
+   conjectura de geração por hexágonos, e a mesma colagem dá todos os
+   retângulos: deficit 3 em todo `a×b` com lados `>= 6` e área par, deficit 9
+   em todo `5×L` com `L` par `>= 8` (`06_invariante_Q/tightness_retangulos/`,
+   relida como adversário na auditoria de 24/12/2026, partes finitas refeitas
+   com código independente). Ainda precisa de revisão humana e de Lean. A
+   codimensão 2 dos losangos é a candidata mais curta para começar a
+   formalização.
 2. **Existência do limite** `lim N(n)^(1/n^2)` sobre `n` par. As casas de
    canto têm grau 2, então suas arestas estão em todo tour e servem de porta
    de colagem de graça. Falta o lema da moldura (em andamento, `22_limite_moldura/`).

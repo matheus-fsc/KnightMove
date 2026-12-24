@@ -1,0 +1,20 @@
+blocos achados: B_r (r = 6..11) com q e e_bot; M com e_top e e_bot
+faixa a x 6 com q, a = 6..200, falhas: []
+5 x 8 com q: True
+5 x 6 com q: True
+Lema 1 ponta a ponta 6x18 (w=6): True
+Lema 1 ponta a ponta 7x18 (w=6): True
+Lema 1 ponta a ponta 8x18 (w=6): True
+Lema 1 ponta a ponta 6x21 (w=6): True
+Lema 1 ponta a ponta 5x22 (w=8): True
+Lema 1 ponta a ponta 5x26 (w=8): True
+passo a x b, w = 6, a = 6..30, b = 18..60, falhas: []
+passo a x b, w = 6, b = 17 (abaixo do limiar): []
+passo 5 x b, w = 8, b = 22..80, falhas: []
+passo 5 x b, w = 8, b = 20, 21 (abaixo do limiar): [(20, (True, True, True)), (21, (True, True, True))]
+núcleos conexos, bases {6,7}x{6,7}: True
+núcleos conexos, bases 5x6, 5x7: [True, True]
+núcleos conexos a,k em 6..30: True
+núcleos conexos 5 x k, k = 6..60: True
+divisão por colunas cobre (a = 5..30, k = 8..40): True
+divisão por colunas em k = 7 (deve falhar para a = 5?): [5]

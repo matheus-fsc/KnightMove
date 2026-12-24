@@ -61,6 +61,13 @@ bastou certificar hexágonos até o rank atingir `dim Z_bulk = 65`.
 
 > Para todo `n >= 8` par, os hexágonos certificados do bulk geram `Z_bulk(n)`.
 
+**Atualização de 24/12/2026:** a conjectura segue da indução `n-6 -> n`
+(`tightness_inducao/`, branch `experimento/dnc-blocos`): a colagem leva um
+hexágono que é diferença de passeios do sub-tabuleiro num hexágono que é
+diferença de passeios do tabuleiro maior, e as bases 8, 10, 12 e 14 fecham só
+com hexágonos (conferido de novo na auditoria, também em `n = 6`). Prova
+escrita, sem revisão externa. Ver `experiments/06_invariante_Q/tightness_retangulos/`.
+
 Pelos lemas de dimensão e redução, isso implica **tightness para todo `n`
 par**.
 
