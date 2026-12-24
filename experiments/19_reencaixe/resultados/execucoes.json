@@ -1,0 +1,44 @@
+{
+ "nota": "Saidas JSON dos programas C e de flips_ret.py, copiadas dos terminais (1 thread, i7-13620H, outros agentes rodando; load average entre 1,3 e 7). Binarios e mascaras no scratchpad.",
+ "reencaixe_busca": [
+  {"R": 6, "L": 6, "k": 6, "c": 1, "movimentos": 20000, "us_por_movimento": 1.42, "log_preenchimentos_medio": 0.156, "verificado": 1},
+  {"R": 6, "L": 6, "k": 6, "c": 2, "movimentos": 4800000, "us_por_movimento": 49.0, "us_por_movimento_faixa": [49.0, 54.9], "nos_por_movimento": 592, "log_preenchimentos_medio": 2.123, "max_preenchimentos": 250, "arestas_trocadas_por_movimento": 3.46, "nota": "4 cadeias de 1,2M (validacao)"},
+  {"R": 6, "L": 6, "k": 6, "c": 3, "movimentos": 20000, "us_por_movimento": 794.2, "nos_por_movimento": 8439, "log_preenchimentos_medio": 4.48, "max_preenchimentos": 1200, "arestas_trocadas_por_movimento": 6.44, "verificado": 1},
+  {"R": 6, "L": 6, "k": 6, "c": 4, "nota": "20000 movimentos nao terminaram em 50 s: > 2,5 ms por movimento"},
+  {"R": 6, "L": 6, "k": 3, "c": 3, "movimentos": 100000, "us_por_movimento": 13.98, "log_preenchimentos_medio": 0.804, "arestas_trocadas_por_movimento": 1.50},
+  {"R": 6, "L": 6, "k": 4, "c": 4, "movimentos": 100000, "us_por_movimento": 504.8, "log_preenchimentos_medio": 3.85, "arestas_trocadas_por_movimento": 6.01},
+  {"R": 6, "L": 20, "k": 6, "c": 2, "movimentos": 240000, "us_por_movimento": 411.6, "nos_por_movimento": 5808, "log_preenchimentos_medio": 4.40, "max_preenchimentos": 16490, "arestas_trocadas_por_movimento": 6.39},
+  {"R": 6, "L": 20, "k": 6, "c": 3, "movimentos": 5500, "us_por_movimento": 22700, "nos_por_movimento": 298000, "log_preenchimentos_medio": 8.19, "max_preenchimentos": 579282, "arestas_trocadas_por_movimento": 10.1},
+  {"R": 6, "L": 20, "k": 6, "c": 4, "movimentos": 15, "us_por_movimento": 933525, "nos_por_movimento": 12165979, "log_preenchimentos_medio": 12.20, "max_preenchimentos": 4317499, "arestas_trocadas_por_movimento": 13.9},
+  {"R": 6, "L": 40, "k": 6, "c": 2, "movimentos": 240000, "us_por_movimento": 484.0, "nos_por_movimento": 6814, "log_preenchimentos_medio": 4.77, "max_preenchimentos": 15365, "arestas_trocadas_por_movimento": 6.87},
+  {"R": 6, "L": 40, "k": 6, "c": 3, "movimentos": 4400, "us_por_movimento": 31700, "nos_por_movimento": 331000, "log_preenchimentos_medio": 8.67, "max_preenchimentos": 435513, "arestas_trocadas_por_movimento": 10.6},
+  {"R": 8, "L": 8, "k": 3, "c": 3, "movimentos": 2000000, "us_por_movimento": 24.5, "nos_por_movimento": 153, "log_preenchimentos_medio": 1.358, "max_preenchimentos": 170, "arestas_trocadas_por_movimento": 2.50},
+  {"R": 8, "L": 8, "k": 4, "c": 4, "movimentos": 36000, "us_por_movimento": 2913, "nos_por_movimento": 27380, "log_preenchimentos_medio": 6.04, "max_preenchimentos": 94031, "arestas_trocadas_por_movimento": 8.28},
+  {"R": 8, "L": 8, "k": 5, "c": 5, "nota": "40 movimentos nao terminaram em 100 s: > 2,5 s por movimento"},
+  {"R": 8, "L": 8, "k": 8, "c": 2, "movimentos": 2000, "us_por_movimento": 6272, "log_preenchimentos_medio": 5.89, "max_preenchimentos": 182509, "arestas_trocadas_por_movimento": 8.21, "verificado": 1},
+  {"R": 10, "L": 10, "k": 3, "c": 3, "movimentos": 3000000, "us_por_movimento": 28.7, "nos_por_movimento": 181, "log_preenchimentos_medio": 1.546, "max_preenchimentos": 272, "arestas_trocadas_por_movimento": 2.83}
+ ],
+ "reencaixe_matriz_transferencia (reencaixe.c)": [
+  {"R": 6, "L": 6, "c": 1, "movimentos": 100, "sem_poda_direita": true, "us_por_movimento": 27392, "estados_por_movimento": 140682},
+  {"R": 6, "L": 6, "c": 1, "movimentos": 200, "us_por_movimento": 659, "estados_por_movimento": 4580, "verificado": 1},
+  {"R": 6, "L": 6, "c": 2, "movimentos": 200, "us_por_movimento": 210002, "estados_por_movimento": 1057541, "verificado": 1},
+  {"R": 6, "L": 20, "c": 2, "movimentos": 3, "us_por_movimento": 293668, "estados_por_movimento": 2356402, "verificado": 1},
+  {"R": 6, "L": 20, "c": 4, "movimentos": 3, "us_por_movimento": 2416475, "estados_por_movimento": 18647603, "verificado": 1},
+  {"R": 6, "L": 20, "c": 6, "movimentos": 2, "us_por_movimento": [8378627, 5574046], "estados_por_movimento": [62241040, 42525954], "log_preenchimentos": [21.0, 21.1], "verificado": 1},
+  {"R": 6, "L": 20, "c": 8, "nota": "nao coube em 4 GB (todas as camadas guardadas)"}
+ ],
+ "flips_ret (cadeia_numba)": [
+  {"R": 6, "L": 20, "ciclos": 5092, "passos": 800000000, "us_por_proposta": 0.0329, "aceitacao": 0.02404},
+  {"R": 6, "L": 40, "ciclos": 11412, "passos": 1200000000, "us_por_proposta": 0.0432, "aceitacao": 0.02429},
+  {"R": 8, "L": 8, "ciclos": 2500, "passos": 600000000, "us_por_proposta": 0.0343, "aceitacao": 0.02067},
+  {"R": 10, "L": 10, "ciclos": 5468, "passos": 800000000, "us_por_proposta": 0.0375, "aceitacao": 0.02045}
+ ],
+ "amostrador_exato (15)": {
+  "6x20_S8": {"p1_s": 57.7, "p2_s": 60.9, "p3_s": 49.6},
+  "6x40_S8": {"p1_s": 152.5, "p2_s": 224.2, "p3_s": 175.7, "nota": "maquina carregada; o README do 15 mediu 107+102+87 s"},
+  "6x10_S8": {"p1_s": 13.07, "p2_s": 12.21, "p3_s": 5.95},
+  "6x10_S300000": {"p1_s": 13.30, "p2_s": 12.08, "p3_s": 7.76},
+  "custo_marginal_por_amostra_por_coluna_us": 0.60,
+  "nota": "custo marginal = (7,76 - 5,95) s / 300000 / 10 colunas"
+ }
+}

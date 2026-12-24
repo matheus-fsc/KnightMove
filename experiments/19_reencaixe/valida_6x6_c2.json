@@ -1,0 +1,22 @@
+{
+ "arquivos": [
+  "/tmp/claude-1000/s/148765434146/scratchpad/r19/v66_c2_0.bin",
+  "/tmp/claude-1000/s/148765434146/scratchpad/r19/v66_c2_1.bin",
+  "/tmp/claude-1000/s/148765434146/scratchpad/r19/v66_c2_2.bin",
+  "/tmp/claude-1000/s/148765434146/scratchpad/r19/v66_c2_3.bin"
+ ],
+ "amostras": 80000,
+ "fora_dos_9862": 0,
+ "tours_distintos": 9859,
+ "chi2_por_tour": 9945.63135,
+ "gl": 9861,
+ "p": 0.27236850244552774,
+ "TV": 0.14025368079497058,
+ "TV_iid_media": 0.13929758555566824,
+ "TV_iid_dp": 0.000933847633097665,
+ "marginais_max_abs_z": 2.9426473364676986,
+ "marginais_frac_abs_z_maior_2": 0.027777777777777776,
+ "X_media": 57.830125,
+ "X_exato": 57.82599878320828,
+ "X_z_ingenuo": 0.49983658182700536
+}

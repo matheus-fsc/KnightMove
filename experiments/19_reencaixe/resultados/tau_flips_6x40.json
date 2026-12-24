@@ -1,0 +1,51 @@
+{
+ "rotulo": "flips_6x40",
+ "R": 6,
+ "L": 40,
+ "segundos_por_passo": 4.32e-08,
+ "passos_por_registro": 1000.0,
+ "registros_por_cadeia": 600000,
+ "cadeias": 2,
+ "tau_passos": {
+  "deitadas": {
+   "mediana": 3996.508866242077,
+   "max": 4051.5244067081576
+  },
+  "cruzamentos": {
+   "mediana": 3059.118586734642,
+   "max": 3059.4940861886116
+  },
+  "aresta 5": {
+   "mediana": 7756.003897618189,
+   "max": 7798.635233318874
+  },
+  "aresta 120": {
+   "mediana": 4618.364573278712,
+   "max": 4625.323892018762
+  },
+  "aresta 235": {
+   "mediana": 4224.037356343905,
+   "max": 4250.394810211498
+  },
+  "aresta 351": {
+   "mediana": 3469.525544723824,
+   "max": 3490.602248376904
+  },
+  "aresta 581": {
+   "mediana": 4621.212588672419,
+   "max": 4684.568403280623
+  }
+ },
+ "media_obs": {
+  "deitadas": 136.7368925925926,
+  "cruzamentos": 339.93653703703706,
+  "aresta 5": 0.5597101851851851,
+  "aresta 120": 0.41876574074074074,
+  "aresta 235": 0.21031018518518518,
+  "aresta 351": 0.2108898148148148,
+  "aresta 581": 0.42180277777777775
+ },
+ "pior_tau_passos": 7798.635233318874,
+ "registros_por_pior_tau": 69242.8846643455,
+ "segundos_por_amostra_independente": 0.0003369010420793754
+}

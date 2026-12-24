@@ -1,0 +1,29 @@
+{
+ "R": 6,
+ "L": 20,
+ "arquivos": [
+  "/tmp/claude-1000/s/148765434146/scratchpad/r19/r620_c2_0.bin",
+  "/tmp/claude-1000/s/148765434146/scratchpad/r19/r620_c2_1.bin"
+ ],
+ "lotes": 40,
+ "marginais": {
+  "arestas": 324,
+  "max_abs_z": 4.012845076686319,
+  "frac_abs_z_maior_2": 0.037037037037037035,
+  "frac_abs_z_maior_3": 0.009259259259259259,
+  "chi2_sobre_gl": 0.9043415910527892
+ },
+ "deitadas": {
+  "media": 67.06631481481483,
+  "erro": 0.03621714519872019,
+  "exato": 67.11960290526677,
+  "z": -1.4713498305721262
+ },
+ "cruzamentos": {
+  "media": 173.89148148148143,
+  "erro": 0.05234928101799982,
+  "ref_amostrador": 173.72,
+  "erro_ref": 0.19,
+  "z": 0.8701119152896023
+ }
+}

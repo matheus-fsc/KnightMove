@@ -1,0 +1,75 @@
+{
+ "tours": 9862,
+ "observaveis": [
+  "deitadas",
+  "cruzamentos",
+  "aresta 5",
+  "aresta 18",
+  "aresta 31",
+  "aresta 45",
+  "aresta 58",
+  "aresta 71"
+ ],
+ "janelas_kxk": {
+  "k=2": {
+   "posicoes": 25,
+   "componentes": 5957,
+   "maior_componente": 32,
+   "preenchimentos_medio_por_movimento": 1.037655647941594
+  },
+  "k=3": {
+   "posicoes": 16,
+   "componentes": 1,
+   "maior_componente": 9862,
+   "preenchimentos_medio_por_movimento": 2.973788278239708,
+   "t_rel": 40.85059650941475,
+   "tau_int": {
+    "deitadas": 13.540086878583075,
+    "cruzamentos": 17.067977016869524,
+    "aresta 5": 28.667541258807912,
+    "aresta 18": 34.45356644240798,
+    "aresta 31": 20.305821627148287,
+    "aresta 45": 16.553060350629565,
+    "aresta 58": NaN,
+    "aresta 71": 25.0684314749715
+   },
+   "pior_tau": 34.45356644240798
+  },
+  "k=4": {
+   "posicoes": 9,
+   "componentes": 1,
+   "maior_componente": 9862,
+   "preenchimentos_medio_por_movimento": 183.3238693976881,
+   "t_rel": 3.491809563795189,
+   "tau_int": {
+    "deitadas": 1.8127141893424898,
+    "cruzamentos": 2.2536180542025837,
+    "aresta 5": 3.923779858828626,
+    "aresta 18": 3.3389382541913952,
+    "aresta 31": 2.4013398671221844,
+    "aresta 45": 2.5017963529928027,
+    "aresta 58": NaN,
+    "aresta 71": 4.190555978649016
+   },
+   "pior_tau": 4.190555978649016
+  },
+  "k=5": {
+   "posicoes": 4,
+   "componentes": 1,
+   "maior_componente": 9862,
+   "preenchimentos_medio_por_movimento": 5927.723585479619,
+   "t_rel": 1.3930301108884848,
+   "tau_int": {
+    "deitadas": 1.0037198998777992,
+    "cruzamentos": 1.0586092352407888,
+    "aresta 5": 1.0253554860310456,
+    "aresta 18": 1.128717665009163,
+    "aresta 31": 1.0241508297443531,
+    "aresta 45": 1.0913200332647257,
+    "aresta 58": NaN,
+    "aresta 71": 1.676960191110624
+   },
+   "pior_tau": 1.676960191110624
+  }
+ }
+}
