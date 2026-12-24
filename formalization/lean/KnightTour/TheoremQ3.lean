@@ -11,7 +11,7 @@
     - Theorem 2.5: Q(n) = dim(ker(σ)) = 3
 
   For n=6, Q=3 is verified computationally in GF2Space.lean via
-  Gaussian elimination. The general proof is sketched with sorry's.
+  Gaussian elimination. The general proof is `Q_abstract_eq_three` (no sorry).
 -/
 import KnightTour.GF2Space
 import KnightTour.Lemma1
@@ -83,10 +83,12 @@ theorem num_xor_vectors_n6 :
 -- only as the decidable shadow; closing it for symbolic n is the rejected
 -- verified-Gaussian-elimination bridge. The mathematics it asserts (paper Def 2.4)
 -- is proved sorry-free as `Q_eq_three_general_proved` above.
-theorem Q_eq_three_general (n : Nat) (hn : 4 ≤ n) :
-    computeQ n hn = 3 := by
-  sorry
-  -- Proof sketch:
+-- REMOVED 2026-12-18: the former `theorem Q_eq_three_general (n) (hn : 4 ≤ n) :
+-- computeQ n hn = 3 := sorry` restated, for the imperative `computeQ`, what
+-- `Q_abstract_eq_three` proves for the quotient dimension. Closing it would need a
+-- verified `gf2Rank`, plus separate n = 4, 5 cases; the concrete cases
+-- n ∈ {4,...,10} remain as `native_decide` theorems.
+  -- Proof sketch (of the abstract theorem):
   -- By Lemma 2.6, each corner c has degree 2, with edges e₁(c), e₂(c).
   -- By Lemma 2.7, e₁(c) + e₂(c) = ∂₁(δ_c) ∈ R(n), so [e₁(c)] = [e₂(c)] =: r_c.
   -- By Lemma 2.9, the 4 representatives r_{c₁},...,r_{c₄} are LI in F₂^E/R(n).

@@ -1,0 +1,99 @@
+KnightTour/GF2Path.lean:8:  Proved here (no sorry):
+KnightTour/GF2Path.lean:68:      True)  -- abstract: kept opaque; real def in companion experiment
+KnightTour/GF2Path.lean:179:   - `face_contiguous_crossing` (axiom) guarantees contiguous overlap
+KnightTour/GF2Path.lean:194:   partially proved (degrees + contiguity from the axiom), with the
+KnightTour/GF2Path.lean:195:   connectivity step isolated as `sorry` (topological core / Jordan curve).
+KnightTour/Lemma1.lean:9:-- For specific board sizes, corner degree = 2 is closed by native_decide.
+KnightTour/Lemma1.lean:13:    knightDegree 4 (⟨0, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:17:    knightDegree 5 (⟨0, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:21:    knightDegree 6 (⟨0, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:24:    knightDegree 6 (⟨0, by omega⟩, ⟨5, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:27:    knightDegree 6 (⟨5, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:30:    knightDegree 6 (⟨5, by omega⟩, ⟨5, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:34:    knightDegree 8 (⟨0, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:37:    knightDegree 8 (⟨0, by omega⟩, ⟨7, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:40:    knightDegree 8 (⟨7, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:43:    knightDegree 8 (⟨7, by omega⟩, ⟨7, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:47:    knightDegree 10 (⟨0, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
+KnightTour/Lemma1.lean:52:-- sorry: closing this for general n requires unfolding filterMap over the
+KnightTour/Lemma1.lean:60:-- sorry: the dite/filterMap interaction is hard to reduce for symbolic n.
+KnightTour/Lemma1.lean:64:  sorry
+KnightTour/Connectivity.lean:10:-- BFS implemented as a bounded loop (not partial, no sorry)
+KnightTour/Connectivity.lean:56:    bulkReachableCount 6 (by omega) = 32 := by native_decide
+KnightTour/Connectivity.lean:59:    bulkReachableCount 8 (by omega) = 60 := by native_decide
+KnightTour/Connectivity.lean:62:theorem Q_eq_three_n4 : computeQ 4 (by omega) = 3 := by native_decide
+KnightTour/Connectivity.lean:63:theorem Q_eq_three_n5 : computeQ 5 (by omega) = 3 := by native_decide
+KnightTour/Connectivity.lean:65:theorem Q_eq_three_n7 : computeQ 7 (by omega) = 3 := by native_decide
+KnightTour/Connectivity.lean:67:theorem Q_eq_three_n8 : computeQ 8 (by omega) = 3 := by native_decide
+KnightTour/Connectivity.lean:68:theorem Q_eq_three_n9 : computeQ 9 (by omega) = 3 := by native_decide
+KnightTour/Connectivity.lean:69:theorem Q_eq_three_n10 : computeQ 10 (by omega) = 3 := by native_decide
+KnightTour/BulkConnectivity.lean:19:  theorem with no `sorry`.
+KnightTour/BulkConnectivity.lean:61:theorem bulk_conn_6 : (Bulk 6).Connected := by native_decide
+KnightTour/BulkConnectivity.lean:62:theorem bulk_conn_7 : (Bulk 7).Connected := by native_decide
+KnightTour/BulkConnectivity.lean:64:theorem bulk_conn_8 : (Bulk 8).Connected := by native_decide
+KnightTour/BulkConnectivity.lean:65:theorem bulk_conn_10 : (Bulk 10).Connected := by native_decide
+KnightTour/FaceCycles.lean:12:  contiguous segment) is stated as `face_contiguous_crossing` — an axiom, not
+KnightTour/FaceCycles.lean:54:    axiom's signature. -/
+KnightTour/FaceCycles.lean:61:axiom face_contiguous_crossing
+KnightTour/ConjectureXOR.lean:5:    • LEMMA 3 (overlap_zero_implies_invalid) — PROVED (no sorry).
+KnightTour/ConjectureXOR.lean:8:    • strong_xor_conjecture — OPEN; stated with `sorry`, documented with the
+KnightTour/ConjectureXOR.lean:83:    Left as `sorry` deliberately — this is open. -/
+KnightTour/ConjectureXOR.lean:90:  sorry
+KnightTour/ConjectureXOR.lean:94:/-- **PART 3 (proved, no sorry).**  Mac Lane local-perturbation bound: every
+KnightTour/ConjectureXOR.lean:96:    neighborhood.  Immediate from the `PlaneGraph` sparse-basis axiom. -/
+KnightTour/ConjectureXOR.lean:104:/-- **PART 2 corollary (proved, no sorry).**  A face XOR with overlap 0 is
+KnightTour/ConjectureXOR.lean:115:    is a valid path.  The `face_contiguous_crossing` axiom supplies contiguity
+KnightTour/ConjectureXOR.lean:118:    contiguous overlap — is the topological core and is left as `sorry`. -/
+KnightTour/ConjectureXOR.lean:133:  sorry  -- connectivity from contiguous overlap — topological core, requires
+KnightTour/TheoremQ3.lean:14:  Gaussian elimination. The general proof is sketched with sorry's.
+KnightTour/TheoremQ3.lean:23:-- GENERAL THEOREM Q(n) = 3, n ≥ 6 — PROVED (no sorry).
+KnightTour/TheoremQ3.lean:28:-- (the last from the native_decide bulk-connectivity base cases). No sorryAx.
+KnightTour/TheoremQ3.lean:32:-- elimination and is verified by `native_decide` for each concrete n ∈ {4..10}.
+KnightTour/TheoremQ3.lean:39:/-- Re-export: the paper's general Q(n)=3 (n ≥ 6), proved sorry-free. -/
+KnightTour/TheoremQ3.lean:44:-- This is a theorem (not just #eval) because native_decide can close it.
+KnightTour/TheoremQ3.lean:45:theorem Q_eq_three_n6 : computeQ 6 (by omega) = 3 := by native_decide
+KnightTour/TheoremQ3.lean:58:    (bv.filter (· == (1 : GF2))).length = 2 := by native_decide
+KnightTour/TheoremQ3.lean:62:    (allXorVectors 6 (by omega)).length = 28 := by native_decide
+KnightTour/TheoremQ3.lean:85:-- is proved sorry-free as `Q_eq_three_general_proved` above.
+KnightTour/TheoremQ3.lean:88:  sorry
+KnightTour/TheoremU.lean:115:-- General statement with sorry
+KnightTour/TheoremU.lean:119:  sorry
+KnightTour/RectBulkConnectivity.lean:56:theorem bulkR_conn_66 : (BulkR 6 6).Connected := by native_decide
+KnightTour/RectBulkConnectivity.lean:57:theorem bulkR_conn_67 : (BulkR 6 7).Connected := by native_decide
+KnightTour/RectBulkConnectivity.lean:58:theorem bulkR_conn_76 : (BulkR 7 6).Connected := by native_decide
+KnightTour/RectBulkConnectivity.lean:59:theorem bulkR_conn_77 : (BulkR 7 7).Connected := by native_decide
+KnightTour/Sorries.lean:2:  Inventory of all sorry's with justification.
+KnightTour/Sorries.lean:13:PROVED (no sorry, verified by type-checker):
+KnightTour/Sorries.lean:15:    (11 theorems via native_decide, all 4 corners for n=6,8)
+KnightTour/Sorries.lean:17:    (7 theorems via native_decide on computeQ — full GF(2)
+KnightTour/Sorries.lean:31:    (QAbstract.lean: Q_abstract_eq_three — NO sorry; paper Thm 2.5 / Def 2.4).
+KnightTour/Sorries.lean:39:    (BulkConnectivity.lean: bulk_connected_general — NO sorry).
+KnightTour/Sorries.lean:40:    SimpleGraph formulation; induction n→n+2, bases {6,7} (native_decide),
+KnightTour/Sorries.lean:43:    Classical.choice, Quot.sound, Lean.ofReduceBool (last from native_decide
+KnightTour/Sorries.lean:48:  WHY: filterMap with dite over 8 offsets is opaque for symbolic n
+KnightTour/Sorries.lean:49:  MITIGATION: proved for n ∈ {4,5,6,8,10} via native_decide
+KnightTour/Sorries.lean:53:  WHAT (this sorry): computeQ n = 3 for symbolic n (imperative GF(2) elim).
+KnightTour/Sorries.lean:54:  REAL GENERAL THEOREM (PROVED, no sorry): Q_abstract_eq_three (QAbstract.lean),
+KnightTour/Sorries.lean:59:    (Lean.ofReduceBool from the native_decide bulk-connectivity base cases).
+KnightTour/Sorries.lean:66:  WHY this sorry remains: (c) computeQ n = Q_abstract n (concrete Gaussian elim
+KnightTour/Sorries.lean:69:    cross-check, proved for n ∈ {4,5,6,7,8,9,10} via native_decide.
+KnightTour/Sorries.lean:77:  WHAT (this sorry): computeQRect n m = 3 for symbolic n,m (decidable shadow).
+KnightTour/Sorries.lean:78:  REAL GENERAL THEOREM (PROVED, no sorry): Q_abstract_rect_eq_three
+KnightTour/Sorries.lean:85:  WHY this sorry remains: same computeQRect = quotient-dim bridge as Sorry 2,
+KnightTour/Sorries.lean:86:    deliberately not built; computeQRect stays as native_decide cross-check.
+KnightTour/Reduction.lean:28:  STATUS: L0, L1, L3 complete. L2 and L4 carry documented `sorry`s — see the
+KnightTour/Reduction.lean:52:  `Basic.beta1` remains the computational one, used by the `native_decide`
+KnightTour/Reduction.lean:58:  The bridge is deliberately NOT stated as a `sorry`d theorem — an unproved
+KnightTour/Reduction.lean:137:      graph — **DONE, sorry-free**: `KnightTour.finrank_cycleSpace_general` in
+KnightTour/Reduction.lean:145:      — **DONE, sorry-free**: `cycleSpaceOn` / `finrank_cycleSpaceOn_eq` in
+KnightTour/Reduction.lean:161:      (b.3) IS DONE, sorry-free: `card_connectedComponent_punc` in
+KnightTour/Reduction.lean:273:    Hypothesis (iii) is `Q(n) = 3`, already proved sorry-free in this project
+KnightTour/Reduction.lean:322:  Deliberately NOT stated as a `sorry`d theorem here: writing
+KnightTour/Reduction.lean:323:  `theorem tightness : ... := sorry` would put an unproved headline claim in
+KnightTour/CornerFiber.lean:25:  already gives the same bound, sorry-free. What is gained is that the bound
+KnightTour/CornerFiber.lean:34:  Following project convention, no `theorem ... := sorry` appears here.
+KnightTour/RectangularQ3.lean:12:-- GENERAL THEOREM Q(n,m) = 3, n,m ≥ 6 — PROVED (no sorry).
+KnightTour/RectangularQ3.lean:16:-- (the last from the native_decide rectangular bulk-connectivity base cases).
+KnightTour/RectangularQ3.lean:22:/-- Re-export: the paper's general Q(n,m)=3 (n,m ≥ 6), proved sorry-free. -/
+KnightTour/RectangularQ3.lean:102:-- Kept only as the decidable computeQRect shadow (verified by native_decide for
+KnightTour/RectangularQ3.lean:106:  sorry

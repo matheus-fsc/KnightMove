@@ -21,3 +21,4 @@ import KnightTour.PuncGraph
 import KnightTour.Reduction
 import KnightTour.CornerFiber
 import KnightTour.Sorries
+import KnightTour.Gluing

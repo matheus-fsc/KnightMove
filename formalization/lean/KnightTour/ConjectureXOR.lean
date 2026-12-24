@@ -5,8 +5,14 @@
     • LEMMA 3 (overlap_zero_implies_invalid) — PROVED (no sorry).
     • weak_xor_monotone — REFUTED computationally; stated as the corrected
       threshold fact (overlap = 0 ⇒ never valid), not as monotonicity.
-    • strong_xor_conjecture — OPEN; stated with `sorry`, documented with the
-      experimental evidence.
+    • strong_xor_conjecture and face_xor_valid_iff_overlap_pos — REFUTED
+      (2026-12-18). Both were stated with `sorry`; as written they were false.
+      `contiguousOverlap` is a placeholder that is always `True`, so they
+      claimed "overlap ≥ 1 ⇒ P XOR C is a valid path". They are replaced by
+      the formal counterexample `xor_counterexample` (on `Fin 4`, standard
+      axioms only) and `strong_xor_conjecture_false`. Even with a real
+      contiguity predicate, the "↔" is contradicted by the data below
+      (P(valid | contiguous) = 81.8% < 100%).
 
   Experimental support (pathfinding_xor_experiment/results/):
     - P(valid | C∩P contiguous)      = 81.8%
@@ -77,17 +83,64 @@ theorem weak_xor_threshold
     ¬ isValidPath (edgeXor P C) s t :=
   overlap_zero_implies_invalid hP hC hdis
 
-/-- STRONG conjecture (OPEN).  Conditioned on `overlap ≥ 1`, validity of
-    `edgeXor P C` is equivalent to `C ∩ P` forming a single contiguous segment
-    of `P`.  Experimental support: P(valid|contiguous)=81.8% vs 2.6%, AUC 0.969.
-    Left as `sorry` deliberately — this is open. -/
-theorem strong_xor_conjecture
-    {P C : Finset (Sym2 V)} {s t : V}
-    (hP : isValidPath P s t) (hC : isCycle C)
-    (path_order : List V)
-    (h_overlap : 1 ≤ overlap C P) :
-    isValidPath (edgeXor P C) s t ↔ contiguousOverlap C P path_order := by
-  sorry
+/-! ### Counterexample to the former strong conjecture (2026-12-18)
+
+  P = 0–1–2 (path from 0 to 2), C = 0–1–3–2–0 (4-cycle).
+  C ∩ P = {01}: overlap 1, alternating. P XOR C = {12, 13, 32, 20}: vertex 2
+  gets degree 3, so the XOR is not a path. In the plane graph P ∪ C
+  (a 4-cycle with chord 12), C is the outer face, so the same example also
+  refutes the face version `face_xor_valid_iff_overlap_pos` that used to be
+  here. -/
+
+/-- A graph with at most 2 edges is acyclic: a cycle has ≥ 3 distinct edges. -/
+theorem isAcyclic_of_card_le_two {W : Type*} [DecidableEq W] (E : Finset (Sym2 W))
+    (hE : E.card ≤ 2) : (fromEdgeSet (E : Set (Sym2 W))).IsAcyclic := by
+  intro v c hc
+  have h3 := hc.three_le_length
+  have hnd : c.edges.Nodup := hc.edges_nodup
+  have hsub : c.edges.toFinset ⊆ E := by
+    intro e he
+    have := c.edges_subset_edgeSet (List.mem_toFinset.mp he)
+    rw [edgeSet_fromEdgeSet] at this
+    exact this.1
+  have := Finset.card_le_card hsub
+  rw [List.toFinset_card_of_nodup hnd, Walk.length_edges] at this
+  omega
+
+/-- Counterexample path P = 0–1–2. -/
+def cexP : Finset (Sym2 (Fin 4)) := {s(0,1), s(1,2)}
+/-- Counterexample cycle C = 0–1–3–2–0. -/
+def cexC : Finset (Sym2 (Fin 4)) := {s(0,1), s(1,3), s(3,2), s(2,0)}
+
+theorem cexP_valid : isValidPath cexP 0 2 :=
+  ⟨by decide, by decide, by decide, isAcyclic_of_card_le_two _ (by decide)⟩
+
+theorem cexC_cycle : isCycle cexC := by
+  refine ⟨by decide, 0, ?_⟩
+  have a01 : (fromEdgeSet (cexC : Set (Sym2 (Fin 4)))).Adj 0 1 := by simp [cexC]
+  have a13 : (fromEdgeSet (cexC : Set (Sym2 (Fin 4)))).Adj 1 3 := by simp [cexC]
+  have a32 : (fromEdgeSet (cexC : Set (Sym2 (Fin 4)))).Adj 3 2 := by simp [cexC]
+  have a20 : (fromEdgeSet (cexC : Set (Sym2 (Fin 4)))).Adj 2 0 := by simp [cexC]
+  refine ⟨.cons a01 (.cons a13 (.cons a32 (.cons a20 .nil))), ?_⟩
+  rw [Walk.cons_isCycle_iff]
+  exact ⟨by simp [Walk.cons_isPath_iff], by simp⟩
+
+/-- **Counterexample.** A valid path and a cycle with overlap 1, alternating,
+    whose XOR is not a valid path. -/
+theorem xor_counterexample :
+    isValidPath cexP 0 2 ∧ isCycle cexC ∧ 1 ≤ overlap cexC cexP ∧
+      alternating cexC cexP ∧ ¬ isValidPath (edgeXor cexP cexC) 0 2 := by
+  refine ⟨cexP_valid, cexC_cycle, by decide, by unfold alternating; decide, ?_⟩
+  intro h; have := h.2.1; revert this; decide
+
+/-- The former `strong_xor_conjecture`, as it was stated, is false. -/
+theorem strong_xor_conjecture_false :
+    ¬ (∀ (P C : Finset (Sym2 (Fin 4))) (s t : Fin 4) (path_order : List (Fin 4)),
+        isValidPath P s t → isCycle C → 1 ≤ overlap C P →
+        (isValidPath (edgeXor P C) s t ↔ contiguousOverlap C P path_order)) := by
+  intro h
+  obtain ⟨hP, hC, hov, -, hbad⟩ := xor_counterexample
+  exact hbad ((h cexP cexC 0 2 [] hP hC hov).mpr (fun _ _ _ _ _ _ _ _ _ => trivial))
 
 /-! ### Face-cycle specialization (Mac Lane basis) — PART 2 & PART 3 -/
 
@@ -111,26 +164,8 @@ theorem face_xor_invalid_iff_disjoint
     ¬ isValidPath (edgeXor P C) s t :=
   overlap_zero_implies_invalid hP (isFaceCycle_isCycle hC) h_disjoint
 
-/-- **PART 2 main theorem.**  For a FACE cycle with overlap ≥ 1, `edgeXor P C`
-    is a valid path.  The `face_contiguous_crossing` axiom supplies contiguity
-    and `xor_path_cycle_degrees` (LEMMA 2b) supplies exact interior degrees;
-    the remaining step — deriving global connectivity / acyclicity from
-    contiguous overlap — is the topological core and is left as `sorry`. -/
-theorem face_xor_valid_iff_overlap_pos
-    {V : Type*} [DecidableEq V] [Fintype V]
-    (pg : PlaneGraph V) (P C : Finset (Sym2 V)) (s t : V)
-    (hP : isValidPath P s t) (hC : isFaceCycle pg C)
-    (hAlt : alternating C P) (h_overlap : 1 ≤ overlap C P) :
-    isValidPath (edgeXor P C) s t := by
-  -- Step 1: face cycles cross paths contiguously (combinatorial Jordan curve)
-  have _hCont := face_contiguous_crossing pg C P s t hC hP
-  -- Step 2: alternating + LEMMA 2b ⇒ exact degree 2 at interior overlap vertices
-  have _hCyc : isCycle C := isFaceCycle_isCycle hC
-  have _hDeg : ∀ v, vertexDegree P v = 2 → vertexDegree C v = 2 →
-      0 < vertexDegree (C ∩ P) v → vertexDegree (edgeXor P C) v = 2 :=
-    fun v hPv hCv hov => xor_path_cycle_degrees hP _hCyc hAlt v hPv hCv hov
-  -- Step 3: contiguous overlap + correct degrees ⇒ connected & acyclic.
-  sorry  -- connectivity from contiguous overlap — topological core, requires
-         -- Jordan curve theorem; open in this formalization.
+-- REMOVED 2026-12-18: `face_xor_valid_iff_overlap_pos` ("a face cycle,
+-- alternating, with overlap ≥ 1 yields a valid path") was false; see
+-- `xor_counterexample`, where C is the outer face of the plane graph P ∪ C.
 
 end KnightTour

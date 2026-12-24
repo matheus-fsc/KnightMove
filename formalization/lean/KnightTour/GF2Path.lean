@@ -176,7 +176,7 @@ theorem xor_path_cycle_degrees
    Face cycle basis (Mac Lane 2-basis, theoretically justified):
    - Each face cycle is geometrically local (each edge in ≤ 2 faces:
      `PlaneGraph.sparse_basis`)
-   - `face_contiguous_crossing` (axiom) guarantees contiguous overlap
+   - (the former axiom `face_contiguous_crossing` was removed: false)
    - Predicted compatibility: significantly higher than 18%
    - This is the CORRECT basis for XOR path enumeration in planar graphs
    - Tested empirically in src/paths/face_basis_experiment.py
@@ -187,12 +187,9 @@ theorem xor_path_cycle_degrees
 
    Open conjecture (experimental AUC = 0.969, ratio = 31.8×):
        valid(P XOR C)  ↔  contiguousOverlap(C, P)
-   For face cycles specifically, contiguousOverlap is guaranteed by
-   `face_contiguous_crossing`, reducing the conjecture to
-       valid(P XOR C)  ↔  overlap ≥ 1        (for face cycles)
-   This form is `face_xor_valid_iff_overlap_pos` in ConjectureXOR.lean:
-   partially proved (degrees + contiguity from the axiom), with the
-   connectivity step isolated as `sorry` (topological core / Jordan curve).
+   UPDATE 2026-12-18: the face form "valid(P XOR C) ↔ overlap ≥ 1" is FALSE;
+   see `xor_counterexample` in ConjectureXOR.lean (a 4-vertex plane graph,
+   C its outer face, overlap 1, alternating, and the XOR has a degree-3 vertex).
 -/
 
 end KnightTour

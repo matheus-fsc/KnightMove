@@ -101,10 +101,11 @@ def computeQRect (n m : Nat) : Nat :=
 -- Proposition 2.18 — SUPERSEDED by `Q_abstract_rect_eq_three` (see header).
 -- Kept only as the decidable computeQRect shadow (verified by native_decide for
 -- small rectangles); closing it for symbolic n,m is the rejected bridge.
-theorem Q_rect_eq_three (n m : Nat) (hn : 4 ≤ n) (hm : 4 ≤ m) :
-    computeQRect n m = 3 := by
-  sorry
-  -- Proof: identical to Q(n)=3.
+-- REMOVED 2026-12-18: the former `theorem Q_rect_eq_three (n m) (hn : 4 ≤ n)
+-- (hm : 4 ≤ m) : computeQRect n m = 3 := sorry`. Its mathematical content for
+-- n, m ≥ 6 is `Q_rect_eq_three_proved`; for min(n,m) ∈ {4,5} there is no general
+-- proof, only the `#eval` checks above.
+  -- Proof idea (abstract version): identical to Q(n)=3.
   -- The 4 corners of the rectangle have degree 2 when min(n,m) ≥ 4.
   -- Their neighborhoods are disjoint.
   -- Lemmas 2.6-2.10 generalize trivially.
