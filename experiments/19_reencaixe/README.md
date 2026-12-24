@@ -6,7 +6,7 @@ movimentos maiores. Um movimento de **reencaixe** mistura mais barato, em segund
 efetivamente independente? Nele se congela o tour fora de uma janela W e se reamostra
 **uniformemente**, entre todos os preenchimentos de W que dão um tour só, um preenchimento novo.
 
-**Resposta: não, em nenhum dos tamanhos medidos.** O reencaixe está correto: ele bate com a
+**Resposta: não, em nenhum dos tamanhos medidos; entre as rotas testadas, os flips seguem como a melhor navegação local.** O reencaixe está correto: ele bate com a
 uniforme exata no 6×6 e com as marginais exatas no 6×40. Mas fica **20 a 150 vezes mais lento
 que os flips** na melhor janela, e mais lento ainda nas janelas maiores. No 6×L, para muitas
 amostras, o sorteador exato do 15 é melhor que as duas cadeias.
@@ -251,7 +251,11 @@ python mede_tau.py 6 40 rotulo 4.84e-4 2 saida.bin
 
 ## Veredito
 
-**Negativo.**
+**Negativo.** Os flips seguem como **a melhor navegação local entre as
+testadas** (flips, reencaixe por matriz de transferência local e reencaixe por
+busca). Isso não quer dizer que sejam a melhor possível: três rotas falharem
+não prova que não há outra. (Redação ajustada em 24/12/2026, por sugestão da
+auditoria externa.)
 
 - O reencaixe (Gibbs por bloco) está correto: χ² por tour com p = 0,27 e TV igual à do i.i.d. no
   6×6, e marginais exatas no 6×20 e no 6×40.
