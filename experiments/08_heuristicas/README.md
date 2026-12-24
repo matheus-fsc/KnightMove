@@ -35,9 +35,18 @@ rejeições.
 ## Estimador de contagem
 
 Estimador de Knuth (`tour_count_estimator.py`): `n=6` e `n=8` batem o ground
-truth e a literatura dentro do intervalo de confiança. `N(10) ≈ 2.4e22`
-(`log10` em `[20.75, 22.83]`), `N(12) ≈ 1.3e33`. Coeficiente de variação ~150
-em `n=10`.
+truth e a literatura dentro do intervalo de confiança. **Em `n = 10` e
+`n = 12` ele erra feio (correção de 24/12/2026):** o exato é
+`N(10) = 1,071 × 10^26` (OEIS A001230), 4 ordens de grandeza acima do que ele
+dava. Com a cauda pesada da árvore, a média amostral fica quase sempre muito
+abaixo de N, e rodadas independentes discordam em 2 décadas
+(`10_cadeia_flips/`, branch `experimento/cadeia-flips-numba`). Para o 12×12 não
+há valor exato; a auditoria externa informou ~3,7 × 10^42 por integração
+termodinâmica, cálculo não versionado nem conferido aqui.
+
+> Versão anterior (incorreta): "`N(10) ≈ 2.4e22` (`log10` em
+> `[20.75, 22.83]`), `N(12) ≈ 1.3e33`. Coeficiente de variação ~150 em
+> `n=10`."
 
 ## Patch LUT
 

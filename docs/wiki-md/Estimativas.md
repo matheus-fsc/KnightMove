@@ -8,15 +8,37 @@ O estimador de Knuth para o tamanho de uma árvore de backtracking: percorre um
 caminho aleatório da raiz até uma folha, multiplicando o número de opções em
 cada nó, e usa a média dessas estimativas.
 
-| `n` | estimativa | conferência |
+| `n` | valor | fonte |
 |---|---|---|
-| 6 | 9862 | exato, bate |
-| 8 | bate a literatura | dentro do intervalo de confiança |
-| 10 | **≈ 2,4 × 10^22** | `log10` em `[20,75 ; 22,83]` |
-| 12 | **≈ 1,3 × 10^33** | n/d |
+| 6 | 9862 | exato (enumeração; regressão do repositório) |
+| 8 | 13.267.364.410.532 | exato (McKay, OEIS A001230) |
+| 10 | **107.102.835.356.258.748.693.851.520 ≈ 1,071 × 10^26** | exato, OEIS A001230 (a(5), Lawrence Li, 03/12/2026) |
+| 12 | não há valor exato publicado | ver abaixo |
 
-O coeficiente de variação é ~150 em `n = 10`, o que explica a largura do
-intervalo: a árvore é muito desbalanceada.
+**Correção de 24/12/2026.** As estimativas de Knuth para `n = 10` e `n = 12`
+estavam erradas e saíram da tabela. A cadeia de flips com interpolação
+termodinâmica (`10_cadeia_flips/`, branch `experimento/cadeia-flips-numba`)
+estimou `N(10) = (1,068 ± 0,004) × 10^26`, 0,28% abaixo do exato, e mostrou
+que o estimador de Knuth, com `10^4` a `10^5` amostras, fica 3 a 5 décadas
+abaixo e nem é consistente entre rodadas (cauda pesada). O mesmo vale para o
+`n = 12`: a estimativa antiga `≈ 1,3 × 10^33` não é confiável. A auditoria
+externa de 24/12/2026 informou uma estimativa por integração termodinâmica de
+**~3,7 × 10^42** para o 12×12; o cálculo não está versionado neste repositório
+e não foi conferido aqui. É estimativa, não valor exato.
+
+> Versão anterior (incorreta), mantida como registro:
+>
+> | `n` | estimativa | conferência |
+> |---|---|---|
+> | 6 | 9862 | exato, bate |
+> | 8 | bate a literatura | dentro do intervalo de confiança |
+> | 10 | ≈ 2,4 × 10^22 | `log10` em `[20,75 ; 22,83]` |
+> | 12 | ≈ 1,3 × 10^33 | n/d |
+>
+> "O coeficiente de variação é ~150 em `n = 10`, o que explica a largura do
+> intervalo: a árvore é muito desbalanceada." O intervalo era largo, mas não
+> continha o valor certo: o problema é a cauda pesada, que faz a média amostral
+> ficar quase sempre muito abaixo de N.
 
 ## Contagem exata por matriz de transferência
 

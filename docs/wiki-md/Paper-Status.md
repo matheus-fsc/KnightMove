@@ -67,7 +67,8 @@ par**.
 O ganho em relação à formulação anterior ("requer um argumento de deformação
 local não coberto") é de precisão: agora é uma afirmação sobre um subespaço
 **fixo e explicitamente descrito**, de dimensão `beta_1 - 4`, e não sobre o
-rank de uma matriz com `~10^22` linhas.
+rank de uma matriz com `~10^26` linhas (os passeios do 10×10; a versão
+anterior dizia `~10^22`, valor do estimador de Knuth, errado).
 
 Duas propriedades favorecem indução `n -> n+2`: o gadget que produz os
 certificados tem tamanho **constante** (`|V(W)| = 8`, em caixa `5×5`), e no
