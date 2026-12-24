@@ -1,0 +1,22 @@
+{
+  "tabuleiro": "6x6",
+  "tours_enumerados": 9862,
+  "amostras": 1000000,
+  "tours_distintos_sorteados": 9862,
+  "freq_min": 61,
+  "freq_max": 139,
+  "freq_esperada": 101.3993104846887,
+  "chi2": 10140.20224,
+  "gl": 9861,
+  "chi2_por_gl": 1.0283137856201197,
+  "p_valor_chi2": 0.024168137588165536,
+  "TV_observada": 0.04013276414520381,
+  "TV_iid_media": 0.039616648494220245,
+  "TV_iid_dp": 0.0002853939651067585,
+  "TV_quantil_entre_200_simulacoes": 0.945,
+  "marginais_C_vs_enumeracao_dif_max": 1.2212453270876722e-14,
+  "arestas": 80,
+  "z_marginais_max_abs": 2.1575462392888802,
+  "z_marginais_soma_quadrados": 55.5534624756052,
+  "nota_z": "as 80 marginais nao sao independentes (cada tour tem 36 arestas); soma de z^2 so indicativa"
+}

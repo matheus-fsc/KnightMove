@@ -1,0 +1,97 @@
+{
+ "6": {
+  "n_ordens": 119,
+  "janela": "6x9[0.45,0.6]",
+  "spearman_largmax_estmax": 0.4779703713736194,
+  "spearman_soma3w_estmax": 0.46348288204518173,
+  "spearman_soma3w_estsoma": 0.4853367444118795,
+  "estados_max_min_max": [
+   546932,
+   7874833
+  ],
+  "larguras_vistas": [
+   13,
+   14,
+   15
+  ],
+  "variacao_por_largura": {
+   "13": [
+    546932,
+    2611686
+   ],
+   "14": [
+    549522,
+    7874833
+   ],
+   "15": [
+    1220363,
+    6052583
+   ]
+  }
+ },
+ "7": {
+  "n_ordens": 112,
+  "janela": "7x8[0.3,0.45]",
+  "spearman_largmax_estmax": 0.5336398571008354,
+  "spearman_soma3w_estmax": 0.6807319960240931,
+  "spearman_soma3w_estsoma": 0.8578797377163194,
+  "estados_max_min_max": [
+   675219,
+   1839324
+  ],
+  "larguras_vistas": [
+   15,
+   16,
+   17
+  ],
+  "variacao_por_largura": {
+   "15": [
+    675219,
+    1290498
+   ],
+   "16": [
+    779604,
+    1514682
+   ],
+   "17": [
+    1030813,
+    1839324
+   ]
+  }
+ },
+ "8": {
+  "n_ordens": 273,
+  "janela": "8x8[0.22,0.31]",
+  "spearman_largmax_estmax": 0.13778705368726918,
+  "spearman_soma3w_estmax": 0.1632460569085963,
+  "spearman_soma3w_estsoma": 0.6286637804935561,
+  "estados_max_min_max": [
+   1027090,
+   1952998
+  ],
+  "larguras_vistas": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "variacao_por_largura": {
+   "17": [
+    1027090,
+    1952998
+   ],
+   "18": [
+    1027090,
+    1952998
+   ],
+   "19": [
+    1027090,
+    1952998
+   ],
+   "20": [
+    1027090,
+    1445311
+   ]
+  }
+ }
+}

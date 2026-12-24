@@ -1,0 +1,7 @@
+{"tab": "4x5", "V": 20, "E": 34, "beta1": 15, "n_losangos": 10, "n_hexagonos": 57, "dim_span_losangos": 10, "dim_span_los_hex": 15, "codim_losangos": 5, "codim_los_hex": 0, "losangos_anulam_Hp_Vp": 1, "hex_mudam_Hp": 23, "hex_mudam_Vp": 24, "n_2fatores": 1, "n_tours": 0, "t_enum": 0.0}
+{"tab": "4x5", "conj": "2fatores", "classes": [{"n": 1, "Hp": 0, "Vp": 0}], "n_classes": 1, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 1, "10": 0, "01": 0, "11": 0}}
+{"tab": "4x5", "conj": "2fatores", "movs": "4", "estados": 1, "componentes": 1, "maior": 1, "isolados": 1, "trocas_validas_media": 0.0, "grau_zero": 1}
+{"tab": "4x5", "conj": "2fatores", "comp_losango_por_classe": [[1, 1]]}
+{"tab": "4x5", "conj": "2fatores", "movs": "4+6", "estados": 1, "componentes": 1, "maior": 1, "isolados": 1, "trocas_validas_media": 0.0, "grau_zero": 1}
+{"tab": "4x5", "conj": "tours", "classes": [], "n_classes": 0, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 0, "10": 0, "01": 0, "11": 0}}
+{"tab": "4x5", "conj": "tours", "estados": 0}

@@ -1,0 +1,7 @@
+{"tab": "3x8", "V": 24, "E": 38, "beta1": 15, "n_losangos": 4, "n_hexagonos": 38, "dim_span_losangos": 4, "dim_span_los_hex": 15, "codim_losangos": 11, "codim_los_hex": 0, "losangos_anulam_Hp_Vp": 1, "hex_mudam_Hp": 8, "hex_mudam_Vp": 24, "n_2fatores": 11, "n_tours": 0, "t_enum": 0.0}
+{"tab": "3x8", "conj": "2fatores", "classes": [{"n": 1, "Hp": 0, "Vp": 0}, {"n": 1, "Hp": 1, "Vp": 0}, {"n": 1, "Hp": 1, "Vp": 0}, {"n": 1, "Hp": 0, "Vp": 0}, {"n": 1, "Hp": 0, "Vp": 1}, {"n": 1, "Hp": 0, "Vp": 0}, {"n": 1, "Hp": 1, "Vp": 0}, {"n": 1, "Hp": 0, "Vp": 0}, {"n": 1, "Hp": 0, "Vp": 1}, {"n": 1, "Hp": 1, "Vp": 0}, {"n": 1, "Hp": 0, "Vp": 0}], "n_classes": 11, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 5, "10": 4, "01": 2, "11": 0}}
+{"tab": "3x8", "conj": "2fatores", "movs": "4", "estados": 11, "componentes": 11, "maior": 1, "isolados": 11, "trocas_validas_media": 0.0, "grau_zero": 11, "tamanhos": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"tab": "3x8", "conj": "2fatores", "comp_losango_por_classe": [[1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1]]}
+{"tab": "3x8", "conj": "2fatores", "movs": "4+6", "estados": 11, "componentes": 1, "maior": 11, "isolados": 0, "trocas_validas_media": 4.7273, "grau_zero": 0}
+{"tab": "3x8", "conj": "tours", "classes": [], "n_classes": 0, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 0, "10": 0, "01": 0, "11": 0}}
+{"tab": "3x8", "conj": "tours", "estados": 0}

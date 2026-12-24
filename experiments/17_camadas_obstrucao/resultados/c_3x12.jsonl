@@ -1,0 +1,9 @@
+{"tab": "3x12", "V": 36, "E": 62, "beta1": 27, "n_losangos": 8, "n_hexagonos": 78, "dim_span_losangos": 8, "dim_span_los_hex": 27, "codim_losangos": 19, "codim_los_hex": 0, "losangos_anulam_Hp_Vp": 1, "hex_mudam_Hp": 16, "hex_mudam_Vp": 48, "n_2fatores": 754, "n_tours": 176, "t_enum": 0.0}
+{"tab": "3x12", "conj": "2fatores", "classes": "490 classes (lista omitida)", "n_classes": 490, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 242, "10": 184, "01": 188, "11": 140}}
+{"tab": "3x12", "conj": "2fatores", "movs": "4", "estados": 754, "componentes": 490, "maior": 4, "isolados": 314, "trocas_validas_media": 0.817, "grau_zero": 314}
+{"tab": "3x12", "conj": "2fatores", "comp_losango_por_classe": "490 classes (lista omitida)", "hist_componentes_por_classe": {"1": 490}, "classes_com_1_componente": 490}
+{"tab": "3x12", "conj": "2fatores", "movs": "4+6", "estados": 754, "componentes": 1, "maior": 754, "isolados": 0, "trocas_validas_media": 10.6419, "grau_zero": 0}
+{"tab": "3x12", "conj": "tours", "classes": "96 classes (lista omitida)", "n_classes": 96, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 40, "10": 48, "01": 40, "11": 48}}
+{"tab": "3x12", "conj": "tours", "movs": "4", "estados": 176, "componentes": 128, "maior": 2, "isolados": 80, "trocas_validas_media": 0.5455, "grau_zero": 80}
+{"tab": "3x12", "conj": "tours", "comp_losango_por_classe": "96 classes (lista omitida)", "hist_componentes_por_classe": {"1": 64, "2": 32}, "classes_com_1_componente": 64}
+{"tab": "3x12", "conj": "tours", "movs": "4+6", "estados": 176, "componentes": 1, "maior": 176, "isolados": 0, "trocas_validas_media": 5.2727, "grau_zero": 0}

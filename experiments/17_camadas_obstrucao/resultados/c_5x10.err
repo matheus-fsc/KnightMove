@@ -1,0 +1,4 @@
+enumeracao 5x10: 41471560 guardados, 13311268 tours, 351.5s
+(execução completa morta pelo timeout de 500 s depois de 'movs 4' dos 2-fatores; tours refeitos em 8 partes:)
+enumeracao 5x10: 13311268 guardados, 13311268 tours, 0.4s
+[tours] 4 e 4+6: 75.0s

@@ -1,0 +1,140 @@
+{
+ "maquina": "16 nucleos (1 usado), 15 GB RAM, outro processo rodando; gcc -O3 -march=native",
+ "rodadas_completas": {
+  "6x6": {
+   "S": 1000000,
+   "p1_s": 2.47,
+   "p2_s": 2.1,
+   "p3_s": 0.78,
+   "pico_MB": 319,
+   "soma_fronteiras": 1164642,
+   "apos_poda": 6713,
+   "max_camada": 955674,
+   "max_estados_coluna": 11901964,
+   "N": "9862"
+  },
+  "6x8": {
+   "S": 1000000,
+   "p1_s": 7.8,
+   "p2_s": 7.08,
+   "p3_s": 5.46,
+   "pico_MB": 525,
+   "soma_fronteiras": 2735454,
+   "apos_poda": 253728,
+   "max_camada": 1704309,
+   "max_estados_coluna": 19328653,
+   "N": "55488142"
+  },
+  "6x10": {
+   "S": 1000,
+   "p1_s": 19.7,
+   "p2_s": 13.7,
+   "p3_s": 7.8,
+   "pico_MB": 579,
+   "soma_fronteiras": 4311880,
+   "apos_poda": 1083900,
+   "max_camada": 1718042,
+   "max_estados_coluna": 19451304,
+   "N": "239187240144"
+  },
+  "6x20": {
+   "S": 1000,
+   "p1_s": 47.3,
+   "p2_s": 45.6,
+   "p3_s": 30.6,
+   "pico_MB": 854,
+   "soma_fronteiras": 12194080,
+   "apos_poda": 6121079,
+   "max_camada": 1718077,
+   "max_estados_coluna": 19451577,
+   "log10_N": 29.441622
+  },
+  "6x40": {
+   "S": 5000,
+   "p1_s": 107.3,
+   "p2_s": 101.6,
+   "p3_s": 86.6,
+   "pico_MB": 1129,
+   "soma_fronteiras": 27958480,
+   "apos_poda": 16199799,
+   "max_camada": 1718077,
+   "max_estados_coluna": 19451577,
+   "log10_N": 65.576378,
+   "N_mod_2^64": "7996448126494056680"
+  },
+  "6x40_semente4040": {
+   "S": 20000,
+   "p1_s": 115.3,
+   "p2_s": 98.9,
+   "p3_s": 89.5,
+   "pico_MB": 1178
+  }
+ },
+ "so_passada1_colunas_iniciais": {
+  "7": [
+   [
+    1,
+    1,
+    23
+   ],
+   [
+    2,
+    1024,
+    2059
+   ],
+   [
+    3,
+    41205,
+    200976
+   ],
+   [
+    4,
+    629295,
+    5070210
+   ],
+   [
+    5,
+    7993906,
+    61861268
+   ],
+   [
+    6,
+    15734534,
+    332431272
+   ]
+  ],
+  "7_tempo_acumulado_s": {
+   "col5": 16.8,
+   "col6": 141.2
+  },
+  "7_pico_MB_col6": 3242,
+  "8": [
+   [
+    1,
+    1,
+    27
+   ],
+   [
+    2,
+    4096,
+    8205
+   ],
+   [
+    3,
+    442184,
+    2091955
+   ],
+   [
+    4,
+    10266793,
+    90226324
+   ]
+  ],
+  "8_tempo_acumulado_s": {
+   "col4": 58.6
+  },
+  "8_pico_MB_col4": 1221,
+  "formato": "[coluna, estados na fronteira, estados somados nas camadas da coluna]",
+  "7_regime_tmE": "fronteira 12,2M / 16,1M alternando, max camada 39,2M, ~60 s por coluna no tmE (faixas_R7/tabela_g7.md)"
+ }
+}

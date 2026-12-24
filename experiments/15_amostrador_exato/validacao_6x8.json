@@ -1,0 +1,25 @@
+{
+  "tabuleiro": "6x8",
+  "amostras": 1000000,
+  "arestas_do_grafo": 116,
+  "arestas_por_amostra": [
+    48
+  ],
+  "soma_marginais": 47.99999999999994,
+  "defeito_simetria_marginais": {
+    "reflexao_horizontal": 3.774758283725532e-14,
+    "reflexao_vertical": 6.938893903907228e-14,
+    "rotacao_180": 4.75175454539567e-14
+  },
+  "marginais_min_max": [
+    0.061030481071071535,
+    1.0
+  ],
+  "arestas_nunca_usadas": 0,
+  "arestas_sempre_usadas": 8,
+  "z_max_abs": 2.6241789700727236,
+  "z_media": 0.01074574147737132,
+  "z_soma_quadrados": 96.06189523652434,
+  "fracao_abs_z_maior_2": 0.04310344827586207,
+  "nota": "z dependentes entre si; sob a hipotese, |z|>2 em ~4,6% das arestas e max|z| tipico ~3 para ~200 arestas"
+}

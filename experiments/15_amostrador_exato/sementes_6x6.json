@@ -1,0 +1,10 @@
+{
+ "descricao": "valor-p do chi^2 por tour (gl = 9861) e quantil da TV entre 200 simulacoes i.i.d., 6x6, 10^6 amostras por semente; modo inteiro_exato e modo double (FORCA_DOUBLE=1)",
+ "semente_20261224_exato": {"p_chi2": 0.8546, "quantil_TV": 0.115},
+ "semente_777_double": {"p_chi2": 0.0242, "quantil_TV": 0.945},
+ "11": {"exato": {"p_chi2": 0.2635, "quantil_TV": 0.715}, "double": {"p_chi2": 0.5316, "quantil_TV": 0.46}},
+ "12": {"exato": {"p_chi2": 0.7198, "quantil_TV": 0.365}, "double": {"p_chi2": 0.6679, "quantil_TV": 0.565}},
+ "13": {"exato": {"p_chi2": 0.6535, "quantil_TV": 0.235}, "double": {"p_chi2": 0.5604, "quantil_TV": 0.365}},
+ "14": {"exato": {"p_chi2": 0.4040, "quantil_TV": 0.545}, "double": {"p_chi2": 0.4996, "quantil_TV": 0.315}},
+ "15": {"exato": {"p_chi2": 0.2633, "quantil_TV": 0.635}, "double": {"p_chi2": 0.8252, "quantil_TV": 0.15}}
+}

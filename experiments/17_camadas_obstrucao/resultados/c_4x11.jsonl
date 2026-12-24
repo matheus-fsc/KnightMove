@@ -1,0 +1,7 @@
+{"tab": "4x11", "V": 44, "E": 94, "beta1": 51, "n_losangos": 46, "n_hexagonos": 421, "dim_span_losangos": 46, "dim_span_los_hex": 51, "codim_losangos": 5, "codim_los_hex": 0, "losangos_anulam_Hp_Vp": 1, "hex_mudam_Hp": 101, "hex_mudam_Vp": 168, "n_2fatores": 142129, "n_tours": 0, "t_enum": 1.4}
+{"tab": "4x11", "conj": "2fatores", "classes": [{"n": 19600, "Hp": 0, "Vp": 0}, {"n": 33180, "Hp": 1, "Vp": 0}, {"n": 33180, "Hp": 1, "Vp": 0}, {"n": 56169, "Hp": 0, "Vp": 0}], "n_classes": 4, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 75769, "10": 66360, "01": 0, "11": 0}}
+{"tab": "4x11", "conj": "2fatores", "movs": "4", "estados": 142129, "componentes": 25, "maior": 55225, "isolados": 4, "trocas_validas_media": 10.8647, "grau_zero": 4, "tamanhos": [55225, 16450, 16450, 16450, 4900, 4900, 16450, 4900, 4900, 235, 70, 70, 235, 70, 70, 235, 70, 70, 1, 1, 235, 70, 70, 1, 1]}
+{"tab": "4x11", "conj": "2fatores", "comp_losango_por_classe": [[19600, 4], [33180, 6], [33180, 6], [56169, 9]]}
+{"tab": "4x11", "conj": "2fatores", "movs": "4+6", "estados": 142129, "componentes": 1, "maior": 142129, "isolados": 0, "trocas_validas_media": 28.7958, "grau_zero": 0}
+{"tab": "4x11", "conj": "tours", "classes": [], "n_classes": 0, "HpVp_constante_na_classe": 1, "por_HpVp": {"00": 0, "10": 0, "01": 0, "11": 0}}
+{"tab": "4x11", "conj": "tours", "estados": 0}
