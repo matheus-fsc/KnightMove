@@ -60,14 +60,29 @@ implementação em C ou numba.
 
 Relacionado, e importante para entender o limite do método:
 
+Remedida em 24/12/2026 (`experiments/08_heuristicas/razao_2fatores/`): exata
+em faixas `h×L` (contador do sorteador exato e DP de 2-fatores) e por cadeia
+de flips sobre 2-fatores nos quadrados, validada contra 4 valores exatos.
+
 | `n` | `r(n)` |
 |---|---|
-| 6 | 0,272 |
-| 12 | 0,10 |
+| 6 | 0,27216 (exato) |
+| 8 | 0,2335 ± 0,0011 |
+| 10 | 0,1574 ± 0,0006 |
+| 12 | 0,0925 ± 0,0007 |
+| 14 | 0,0527 ± 0,0004 |
+| 16 | 0,0287 ± 0,0003 |
 
-Ajuste `r ≈ 0.84 · e^(-0.17n)`; `log2(1/r)` cresce de 1,88 para 3,31. O
-decaimento é exponencial, o que refuta a leitura de que "o deficit 3 explica a
-conectividade", 3 é constante, o gap não é.
+A razão cai por **casa**: nas faixas o fator por casa converge para 0,9848
+(h = 5) e 0,9843 (h = 6); nos quadrados o ajuste em `n²` é muito melhor que em
+`n` (`c ≈ 0,010` a `0,016` em `e^(−c·n²)`). A conclusão qualitativa fica (3 é
+constante, o gap não é), mas a lei `r ≈ 0.84 · e^(-0.17n)` é só um **ajuste em
+n ≤ 14** com amostras não uniformes e erra por um fator 2 no 16×16.
+
+> Versão anterior (rebaixada), mantida como registro: tabela com `r(6) = 0,272`
+> e `r(12) = 0,10`; "Ajuste `r ≈ 0.84 · e^(-0.17n)`; `log2(1/r)` cresce de 1,88
+> para 3,31. O decaimento é exponencial, o que refuta a leitura de que "o
+> deficit 3 explica a conectividade", 3 é constante, o gap não é."
 
 **Código:** `experiments/08_heuristicas/tour_count_estimator.py`,
 `solvers/transfer_matrix/`

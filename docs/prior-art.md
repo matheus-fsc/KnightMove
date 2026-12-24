@@ -34,8 +34,10 @@ method**, de Welch (1966) e Mateti-Deo (1976).
 
 Mais duro: **o resultado negativo já era teorema em 1976.** Mateti e Deo
 provaram que a razão tours / 2-fatores tende a zero e que enumerar por uniões
-de circuitos é desperdício assintótico. A medição independente feita aqui (`r
-≈ 0.84 · e^(-0.17n)`) confirma um teorema de 49 anos atrás.
+de circuitos é desperdício assintótico. A medição independente feita aqui
+confirma um teorema de 49 anos atrás. (A lei `r ≈ 0.84 · e^(-0.17n)` citada
+antes era ajuste em `n ≤ 14`; remedida em 24/12/2026, a queda é por casa,
+compatível com `e^(−c·n²)`: `experiments/08_heuristicas/razao_2fatores/`.)
 
 E ambos os métodos **já foram aplicados ao grafo do cavalo especificamente**.
 O 6×6 com 9862 tours é linha de tabela publicada.

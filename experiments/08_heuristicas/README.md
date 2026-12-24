@@ -20,9 +20,17 @@ chi-quadrado rejeita homogeneidade. A versão fraca se sustenta: `mu_min >=
 
 ## Razão tours / 2-fatores
 
-`r(n)` decai exponencialmente: 0,272 em `n=6` para 0,10 em `n=12`, com ajuste
-`r ≈ 0.84 · e^(-0.17n)`. Isso refuta a leitura de que "o deficit 3 explica a
-conectividade", `log2(1/r)` cresce de 1,88 para 3,31.
+`r(n)` vai a zero, o que refuta a leitura de que "o deficit 3 explica a
+conectividade". **Correção de 24/12/2026:** a lei `r ≈ 0.84 · e^(-0.17n)` é só
+um ajuste em `n ≤ 14` com amostras não uniformes. Remedido em
+`razao_2fatores/` (exato em faixas, cadeia sobre 2-fatores validada nos
+quadrados): a queda é por casa, ~1,5% (fator 0,9848 em h = 5 e 0,9843 em
+h = 6), e nos quadrados `r` = 0,272, 0,234, 0,157, 0,092, 0,053, 0,029 para
+`n` = 6 a 16, compatível com `e^(−c·n²)`, `c ≈ 0,01` a `0,016`.
+
+> Versão anterior: "`r(n)` decai exponencialmente: 0,272 em `n=6` para 0,10 em
+> `n=12`, com ajuste `r ≈ 0.84 · e^(-0.17n)`. Isso refuta a leitura de que "o
+> deficit 3 explica a conectividade", `log2(1/r)` cresce de 1,88 para 3,31."
 
 ## Divide-and-conquer
 

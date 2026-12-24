@@ -1,0 +1,10 @@
+6x8 r=0.323085 +- 0.000894  (amostras=200000, lotes=20, ciclos medios por 2-fator=2.013, ciclos de flip=1300)
+5x10 r=0.320870 +- 0.001139  (amostras=200000, lotes=20, ciclos medios por 2-fator=2.023, ciclos de flip=1062)
+7x8 r=0.265525 +- 0.000958  (amostras=200000, lotes=20, ciclos medios por 2-fator=2.199, ciclos de flip=1900)
+6x6 r=0.273305 +- 0.000916  (amostras=200000, lotes=20, ciclos medios por 2-fator=2.074, ciclos de flip=668)
+8x8 r=0.233530 +- 0.001088  (amostras=200000, lotes=20, ciclos medios por 2-fator=2.329, ciclos de flip=2500)
+10x10 r=0.157425 +- 0.000563  (amostras=200000, lotes=20, ciclos medios por 2-fator=2.705, ciclos de flip=5468)
+12x12 r=0.092450 +- 0.000710  (amostras=200000, lotes=20, ciclos medios por 2-fator=3.219, ciclos de flip=9572)
+14x14 r=0.052655 +- 0.000422  (amostras=200000, lotes=20, ciclos medios por 2-fator=3.781, ciclos de flip=14812)
+16x16 r=0.028740 +- 0.000317  (amostras=200000, lotes=20, ciclos medios por 2-fator=4.396, ciclos de flip=21188)
+16x16 r=0.027965 +- 0.000348  (amostras=200000, lotes=20, ciclos medios por 2-fator=4.393, ciclos de flip=21188)  [semente 99, conferência]

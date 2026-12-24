@@ -89,11 +89,18 @@ são conexos cai exponencialmente:
 
 | `n` | razão tours / 2-fatores |
 |---|---|
-| 6 | 0,272 |
-| 10 | ~0,057 |
-| 12 | ~0,10 (multi-seed) |
+| 6 | 0,27216 (exato) |
+| 8 | 0,2335 |
+| 10 | 0,1574 |
+| 12 | 0,0925 |
+| 14 | 0,0527 |
+| 16 | 0,0287 |
 
-Ajuste: `r ≈ 0.84 · e^(-0.17n)`.
+Remedido em 24/12/2026 com amostra uniforme de 2-fatores (cadeia de flips
+validada contra valores exatos; `experiments/08_heuristicas/razao_2fatores/`).
+A queda é por casa (`e^(−c·n²)`, `c ≈ 0,01` a `0,016`), não por lado. A tabela
+anterior (`r(10) ≈ 0,057`, `r(12) ≈ 0,10`) e o ajuste `r ≈ 0.84 · e^(-0.17n)`
+eram de amostras não uniformes em `n ≤ 14` e ficam só como registro.
 
 Essa é a limitação estrutural do método, e é a mesma que aparece em todos os
 [[Resultados-Negativos]].
