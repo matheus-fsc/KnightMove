@@ -322,9 +322,15 @@ Em aberto, em ordem de importância:
    (em andamento, `20_cota_inferior_obdd/`). As medições já apontam nessa direção.
 4. **Ergodicidade da cadeia de flips em `n×n`**: vale em todos os tabuleiros
    medidos menos `5×6`. É a pergunta estrutural mais difícil que sobra.
-5. **O que governa o limiar**: `5×6` e `5×8` têm estrutura de cantos idêntica
-   e deficit 27 e 9. A obstrução some ao alongar o tabuleiro, o que descarta
-   explicação por gadget local. O fenômeno está delimitado, não entendido.
+5. **O que sobra do limiar**: o deficit 9 do `5×L` é local e vale para todo
+   `L` par `>= 8` (prova em `06_invariante_Q/tightness_retangulos/`). Faltam o `5×6`
+   (deficit 27, só 8 passeios) e uma prova para todo `L` do deficit 11 do
+   `3×L`, cujos 2 funcionais extras são eliminação de subciclo nas pontas
+   (`06_invariante_Q/tightness_retangulos/`).
+   *Versão anterior (incorreta), de antes de 24/12/2026:* "`5×6` e `5×8` têm
+   estrutura de cantos idêntica e deficit 27 e 9. A obstrução some ao alongar
+   o tabuleiro, o que descarta explicação por gadget local." O deficit é 9 em
+   todo `5×L` medido, e a causa é o vizinho comum `(2,1)` dos cantos.
 6. **A ponte Lean ↔ objeto combinatório**: a cadeia formalizada é a
    *equivalência*, não a tightness. Ver `docs/wiki-md/Formalizacao-Lean.md`.
 

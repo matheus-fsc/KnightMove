@@ -74,19 +74,41 @@ certificados tem tamanho **constante** (`|V(W)| = 8`, em caixa `5×5`), e no
 interior o grafo do cavalo é invariante por translação. O passo indutivo tem
 alvo numérico exato: `dim Z_1(n+2) - dim Z_1(n) = 12(n-1)`.
 
-### O que governa o limiar
+### O que governa o limiar (corrigido em 24/12/2026)
 
-Os cantos dão **só a cota superior**. Os tabuleiros `5×6` e `5×8` têm
-exatamente a mesma estrutura de cantos, quatro vértices de grau 2, bulk
-conexo, `Q = 3`, e deficit **27** e **9**.
+Os cantos dão a cota superior, e em altura 5 eles dão uma cota superior
+**mais forte** que em lados `>= 6`. No `5×L` os cantos `(0,0)` e `(4,0)` têm
+um vizinho comum, a casa `(2,1)`. As duas arestas forçadas a saturam, então
+as outras 4 arestas de `(2,1)` não aparecem em passeio nenhum; o mesmo vale
+em `(2,L-2)`. Toda diferença de passeios vive no espaço de ciclos do
+tabuleiro sem os 4 cantos e sem essas 2 casas, e isso dá `deficit >= 9`. Com
+lados `>= 6` os cantos não têm vizinho comum e só sai o 3.
 
-O que separa os casos *tight* é a cota **inferior**, `Z_bulk ⊆ Ham`. Qual
-parâmetro a governa permanece em aberto. A obstrução do `5×8` **desaparece ao
-alongar o tabuleiro**, o que é incompatível com qualquer explicação por gadget
-local.
+A cota inferior também fecha: `deficit(5×L) = 9` para todo `L` par `>= 8`, e
+`deficit(a×b) = 3` para todo `a, b >= 6` com `ab` par. Prova escrita (colagem
+por 2-troca e Mayer-Vietoris, como na indução quadrada), com as partes finitas
+refeitas por código independente na auditoria:
+`experiments/06_invariante_Q/tightness_retangulos/`. Sem revisão externa e sem
+Lean.
 
-Esta é, na minha leitura, a lacuna mais relevante: o fenômeno ainda não está
-entendido, só delimitado.
+O que continua fora: o `5×6` (deficit 27, só 8 passeios e grafo de flips
+desconexo) e o `3×L` (deficit 11). No `3×L` os 2 funcionais além dos 9 de grau
+também são locais, mas vêm de eliminação de subciclo, não de grau (ver o
+README da pasta acima).
+
+> **Versão anterior (incorreta), mantida como registro.** "Os tabuleiros
+> `5×6` e `5×8` têm exatamente a mesma estrutura de cantos, quatro vértices de
+> grau 2, bulk conexo, `Q = 3`, e deficit **27** e **9**. O que separa os casos
+> *tight* é a cota **inferior**, `Z_bulk ⊆ Ham`. Qual parâmetro a governa
+> permanece em aberto. A obstrução do `5×8` **desaparece ao alongar o
+> tabuleiro**, o que é incompatível com qualquer explicação por gadget local."
+>
+> Por que estava errado: o deficit é 9 em `5×8`, `5×10`, ..., `5×22` (medido;
+> `5×8` por enumeração exata dos 44.202 passeios), e a causa é local. A
+> leitura "some ao alongar" veio de comparar hexágonos do `5×8` e do `5×10` na
+> mesma posição sem notar que a casa bloqueada da ponta direita muda de lugar:
+> é `(2,6)` no `5×8` e `(2,8)` no `5×10`. `tightness_inducao/logs/ob8.txt`,
+> `ob10.txt` e `ob12.txt` já listavam as 8 arestas nunca usadas.
 
 ## Posicionamento
 

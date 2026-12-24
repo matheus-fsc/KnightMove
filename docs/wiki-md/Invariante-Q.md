@@ -111,11 +111,22 @@ determinam a cota **superior** (`dim Ham <= beta_1 - 3`); o que separa os
 casos
 *tight* é a cota **inferior**, `Z_bulk ⊆ Ham`.
 
-Qual parâmetro governa essa cota permanece **em aberto**. As duas hipóteses
-naturais (bounding box e comportamento de borda) foram ambas refutadas: as
-mesmas formas se realizam em 5×10, na mesma posição. A obstrução do `5×8`
-**desaparece ao alongar o tabuleiro**, o que é incompatível com qualquer
-explicação por gadget local.
+**Correção de 24/12/2026.** A diferença entre `5×8` e os tabuleiros com
+lados `>= 6` é local e está na cota **superior**. Em altura 5 os cantos
+`(0,0)` e `(4,0)` têm o vizinho comum `(2,1)`; as duas arestas forçadas o
+saturam e as outras 4 arestas dele nunca aparecem (idem em `(2,L-2)`). Isso dá
+`deficit >= 9`, e a cota inferior fecha: `deficit(5×L) = 9` para todo `L` par
+`>= 8` e `deficit(a×b) = 3` para lados `>= 6` (prova escrita, sem revisão
+externa: `experiments/06_invariante_Q/tightness_retangulos/`). O `5×6` (27) é
+outro caso: só tem 8 passeios.
+
+> Versão anterior (incorreta), mantida como registro: "Qual parâmetro governa
+> essa cota permanece **em aberto**. As duas hipóteses naturais (bounding box
+> e comportamento de borda) foram ambas refutadas: as mesmas formas se
+> realizam em 5×10, na mesma posição. A obstrução do `5×8` **desaparece ao
+> alongar o tabuleiro**, o que é incompatível com qualquer explicação por
+> gadget local." O deficit é 9 em todo `5×L` medido (`L = 8..30`), e "a
+> mesma posição" ignorava que a casa bloqueada da ponta direita muda de lugar.
 
 ## O que Q não é
 

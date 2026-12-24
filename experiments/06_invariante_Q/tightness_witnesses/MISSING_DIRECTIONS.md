@@ -11,10 +11,19 @@ Pergunta: por que o `5×8` perde exatamente 6 direções, e a hipótese
    **REFUTADA como mecanismo** (§6): 2 das 6 direções vêm de hexágonos
    inteiramente interiores, e a linha extra conserta esses tanto quanto os de
    borda. Contato com borda é **correlato**, não causa.
-3. **A largura 5 não é a obstrução** (§6b): as 6 formas realizam em `5×10`,
-   e duas delas na **posição idêntica** onde eram `no_match` provado em `5×8`.
-   A obstrução é **global**, efeito de tamanho finito do `5×8` — não local ao
-   hexágono nem devida ao número de linhas.
+3. **Corrigido em 24/12/2026: a obstrução é local, e é da altura 5.** As 6
+   direções são as do gadget dos cantos: em altura 5, `(0,0)` e `(4,0)` têm o
+   vizinho comum `(2,1)`, cujas 4 arestas restantes nunca aparecem em passeio
+   (idem `(2,6)` no `5×8`). Tirar 2 casas de grau 4 do bulk tira
+   `2·(4−1) = 6` dimensões. O deficit é 9 em todo `5×L` par `>= 8` (prova em
+   `../tightness_retangulos/`). A versão anterior deste item, abaixo, está
+   errada; o erro está explicado na §6b.
+
+   > Versão anterior (incorreta): "**A largura 5 não é a obstrução** (§6b):
+   > as 6 formas realizam em `5×10`, e duas delas na **posição idêntica** onde
+   > eram `no_match` provado em `5×8`. A obstrução é **global**, efeito de
+   > tamanho finito do `5×8` — não local ao hexágono nem devida ao número de
+   > linhas."
 4. **Fato estabelecido:** acrescentar uma linha (`5×8 → 6×8`) conserta as **6**
    direções, 12/12 colocações certificadas — mas acrescentar **colunas**
    também conserta, então isto é um caso de "aumentar o tabuleiro", não uma
@@ -225,6 +234,14 @@ arestas. Se `deficit(6×8) = 3` (§7, provado) e `deficit(5×10) > 3`, a diferen
 não pode ser tamanho, área, número de arestas nem dimensão do espaço de
 ciclos — só a proporção.
 
+> **Nota de 24/12/2026: as conclusões desta subseção estão erradas.** A
+> "posição idêntica" não é idêntica: no `5×8` a casa `(2,6)` está bloqueada
+> (vizinho comum dos cantos `(0,7)` e `(4,7)`), no `5×10` a bloqueada é
+> `(2,8)`. Os geradores 2 e 5 em `dc=0` usam a região de `(2,6)`, livre no
+> `5×10`. A obstrução é local e da altura 5; `deficit(5×N)` estabiliza em 9
+> (`5×8` a `5×30` medidos; prova em `../tightness_retangulos/`). O texto
+> abaixo fica como registro.
+
 ### Resultado: largura 5 NÃO é a obstrução
 
 `border_slack.py --embed 5x8 --into 5x10 --budget 20000000` — os 6 geradores,
@@ -293,6 +310,9 @@ desconexo, então os dois pontos não estão no mesmo regime.)
 
 Esta é hoje a pergunta em aberto mais direta do assunto:
 **`deficit(5×N)` estabiliza em algum valor > 3, ou converge para 3?**
+
+> Respondida em 24/12/2026: estabiliza em 9 para todo `N` par `>= 8`
+> (`../tightness_retangulos/`).
 
 ## 7. `deficit(6×8) = 3` — PROVADO sem enumerar tours
 
