@@ -1,0 +1,200 @@
+{
+ "agenda_lambda_passos": [
+  "6:20000",
+  "3:200000",
+  "10:100000",
+  "2:500000"
+ ],
+ "tabuleiros": {
+  "8x8": {
+   "alvo": "T0 (Warnsdorff, semente 999999)",
+   "origens": {
+    "dnc": {
+     "passeios": 1000,
+     "sucessos": 1000,
+     "por_tentativa": {
+      "0": 1000,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 24.0,
+     "flips_max": 130,
+     "falhas": [],
+     "tempo_s": 0.5
+    },
+    "wd": {
+     "passeios": 1000,
+     "sucessos": 1000,
+     "por_tentativa": {
+      "0": 1000,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 20.0,
+     "flips_max": 135,
+     "falhas": [],
+     "tempo_s": 0.4
+    }
+   },
+   "T0_segundo_chega_em_T0": "1 1 0 9 0 0.00"
+  },
+  "10x10": {
+   "alvo": "T0 (Warnsdorff, semente 999999)",
+   "origens": {
+    "dnc": {
+     "passeios": 667,
+     "sucessos": 667,
+     "por_tentativa": {
+      "0": 667,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 47,
+     "flips_max": 171,
+     "falhas": [],
+     "tempo_s": 1.3
+    },
+    "wd": {
+     "passeios": 667,
+     "sucessos": 667,
+     "por_tentativa": {
+      "0": 667,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 42,
+     "flips_max": 128,
+     "falhas": [],
+     "tempo_s": 1.2
+    },
+    "col": {
+     "passeios": 666,
+     "sucessos": 666,
+     "por_tentativa": {
+      "0": 666,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 42.0,
+     "flips_max": 127,
+     "falhas": [],
+     "tempo_s": 1.2
+    }
+   },
+   "T0_segundo_chega_em_T0": "1 1 0 48 0 0.00"
+  },
+  "12x12": {
+   "alvo": "F = T_L - q + {ax, by} (forma g(t))",
+   "origens": {
+    "dnc": {
+     "passeios": 167,
+     "sucessos": 167,
+     "por_tentativa": {
+      "0": 167,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 323,
+     "flips_max": 1559,
+     "falhas": [],
+     "tempo_s": 3.9
+    },
+    "wd": {
+     "passeios": 167,
+     "sucessos": 167,
+     "por_tentativa": {
+      "0": 167,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 290,
+     "flips_max": 1461,
+     "falhas": [],
+     "tempo_s": 3.7
+    },
+    "col": {
+     "passeios": 166,
+     "sucessos": 166,
+     "por_tentativa": {
+      "0": 166,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 288.0,
+     "flips_max": 1358,
+     "falhas": [],
+     "tempo_s": 3.4
+    }
+   }
+  },
+  "14x14": {
+   "alvo": "F = T_L - q + {ax, by} (forma g(t))",
+   "origens": {
+    "dnc": {
+     "passeios": 167,
+     "sucessos": 167,
+     "por_tentativa": {
+      "0": 167,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 750,
+     "flips_max": 4010,
+     "falhas": [],
+     "tempo_s": 14.6
+    },
+    "wd": {
+     "passeios": 167,
+     "sucessos": 167,
+     "por_tentativa": {
+      "0": 167,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 751,
+     "flips_max": 3217,
+     "falhas": [],
+     "tempo_s": 14.7
+    },
+    "col": {
+     "passeios": 166,
+     "sucessos": 166,
+     "por_tentativa": {
+      "0": 166,
+      "1": 0,
+      "2": 0,
+      "3": 0
+     },
+     "flips_mediana": 668.0,
+     "flips_max": 2944,
+     "falhas": [],
+     "tempo_s": 18.8
+    }
+   }
+  }
+ },
+ "controle_5x6": {
+  "sucessos": 4,
+  "falhas": 4,
+  "por_passeio": [
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1
+  ]
+ }
+}
