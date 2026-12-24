@@ -40,6 +40,14 @@ flowchart TD
     M["13. Topologias alternativas<br/>cilindro, toro, Klein, toro cisalhado"]
     N["14. Formalizacao em Lean 4"]
     O["15. Transferencia cross-domain<br/>TSP, pathfinding, proteinas"]
+    P["16. Otimizacao do motor<br/>MRV, H2, H4; Chalaturnyk 2008 ainda 2,6x a frente"]
+    Q["17. Cadeia de flips (MCMC)<br/>N(10x10) estimado a 0,28% do exato"]
+    R["18. Constante de crescimento<br/>2,0018 a 3,1333 por colagem e matriz de transferencia"]
+    S["19. Integrabilidade<br/>espectro caotico, sem evidencia"]
+    T["20. Tightness para todo n par<br/>inducao n-6 para n por Mayer-Vietoris"]
+    U["21. Geometria dos flips<br/>comutacao, camadas da obstrucao, codim 2"]
+    V["22. Descricoes compactas<br/>sorteador exato, ordens de varredura, DAG minimo"]
+    W["23. Em andamento<br/>limite por moldura, cota inferior OBDD, reencaixe"]
 
     A -->|dead ends dominam o custo| B
     B -->|ainda exponencial| C
@@ -56,6 +64,17 @@ flowchart TD
     K --> M
     K --> N
     K --> O
+    H -->|ainda prior art| P
+    K --> Q
+    K --> R
+    R -->|matriz de transferencia| S
+    L --> T
+    Q -->|flips sao a navegacao| U
+    T --> U
+    R -->|blocos maiores?| V
+    U --> W
+    V --> W
+    R --> W
 ```
 
 **Onde cada etapa mora no repositório**
@@ -74,6 +93,18 @@ flowchart TD
 | 13 | `experiments/07_topologia/` |
 | 14 | `formalization/lean/` |
 | 15 | `experiments/09_cross_domain/` |
+| 16 | `experiments/08_heuristicas/` (MRV, DnC em C) no branch `experimento/dnc-blocos`; `experiments/11_loop_otimizacao/` no branch local `loop/otimizacao` (não publicado) |
+| 17 | `experiments/10_cadeia_flips/` no branch `experimento/cadeia-flips-numba` |
+| 18 | `experiments/11_cota_colagem/`, `experiments/12_cota_superior/` nos branches `nota-colagem` e `nota-release` |
+| 19 | `experiments/13_integrabilidade/` no branch local `integrabilidade` (não publicado) |
+| 20 | `experiments/06_invariante_Q/tightness_inducao/` no branch `experimento/dnc-blocos` |
+| 21 | `experiments/14_geometria_flips/`, `experiments/17_camadas_obstrucao/` no branch `experimento/dnc-blocos` |
+| 22 | `experiments/15_amostrador_exato/`, `16_ordem_varredura/`, `18_dag_reduzido/` no branch `experimento/dnc-blocos` |
+| 23 | `experiments/19_reencaixe/` a `22_limite_moldura/`, ainda sem commit |
+
+As etapas 16 a 23 ainda não foram mescladas na `main`. A numeração das pastas
+segue a ordem das ideias, e o número 11 aparece em dois branches com
+experimentos diferentes (`11_loop_otimizacao` e `11_cota_colagem`).
 
 ---
 
@@ -114,7 +145,21 @@ citações e trechos dos originais, está em `docs/prior-art.md`.
   responde *existência*, estas medições respondem *distribuição*, que é
   estritamente mais forte;
 - a documentação sistemática dos **resultados negativos** e o diagnóstico de
-  que conectividade não é linear sobre `F_2^E`.
+  que conectividade não é linear sobre `F_2^E`;
+- **cotas para a constante de crescimento**:
+  `2,001846 <= limsup N(n)^(1/n^2) <= 3,133317`, com certificados exatos.
+  Melhoram 1,3535 (Kyek, Parberry e Wegener, 1997) e 3,5671 (Feder e Subi,
+  cota geral). Há uma tese de mestrado não pública (Otsuka e Ozeki, Yokohama)
+  que anuncia outra cota inferior para `m = n` e não foi acessada;
+- **tightness para todo `n` par `>= 6`** por indução `n-6 -> n` (colagem com
+  um L de blocos fixos e Mayer-Vietoris sobre `F_2`). Prova escrita, com as
+  partes finitas verificadas por computador; **aguarda revisão humana e Lean**;
+- **codimensão exatamente 2 dos losangos** em todo tabuleiro com os dois lados
+  `>= 5`: o invariante é `(#H+, #V+) mod 2`, a paridade das arestas de
+  inclinação `+1/2` e `+2`. Mesma ressalva: sem revisão externa.
+
+A originalidade das três últimas ainda não foi checada a fundo contra a
+literatura de Hamilton space e de matrizes de transferência.
 
 **Reposicionamento.** A literatura de Hamilton space opera no regime denso /
 pseudoaleatório, onde o deficit tipicamente é zero. O grafo do cavalo é
@@ -132,12 +177,16 @@ não concorrente.
 | solver mais rápido | backtracking + espaço de ciclos + union-find incremental: ~25x sobre Z3 no 10×10; custo por tour constante em `n ∈ {6..14}` | `solvers/incremental_subtour/` |
 | teorema do deficit | `Q(n) = 3` provado para `n >= 6`; verificado em `n = 8` (rank 102) e `n = 12` (rank 294) | `experiments/06_invariante_Q/deficit_theorem/` |
 | localidade de Q | `Q(G_T \ S) = 3 <=> W_corners ⊆ S`; `Q = max(0, k_deg2 - 1)` | `experiments/06_invariante_Q/Q_locality_theorem.py` |
-| tightness | provada por certificados auditados, sem amostragem, em `n ∈ {6,8,10,12,14}` e nos retângulos `6×7`, `6×8`; reduzida no caso geral a um enunciado sobre `Z_bulk` | `experiments/06_invariante_Q/tightness_witnesses/` |
+| tightness | provada por certificados auditados, sem amostragem, em `n ∈ {6,8,10,12,14}` e nos retângulos `6×7`, `6×8`. Para todo `n` par `>= 6`, por indução (aguarda revisão) | `experiments/06_invariante_Q/tightness_witnesses/`; `tightness_inducao/` no branch `experimento/dnc-blocos` |
 | pipeline GF(2) 10×10 | `V=100, E=288, beta_1=189`, rank 186, 8 arestas obrigatórias | `experiments/04_espaco_ciclos/board_10x10/` |
 | ciclos proibidos | 3 ciclos proibidos no 6×6; detector dual mínimo de 2 termos | `experiments/04_espaco_ciclos/forbidden_cycles_6x6/` |
 | topologia | plano `Q=3`, cilindro `Q=0`, toro `Q=0`. O deficit nulo no toro é corolário de Alspach-Locke-Witte (1990): o cavalo toroidal é um grafo de Cayley, e é a **transitividade por vértices** que mata o deficit, não a topologia | `experiments/07_topologia/` |
 | Lean 4 | `Q(n)=3` e `Q(n,m)=3` formalizados sem `sorry` | `formalization/lean/` |
-| estimador de contagem | `N(10) ≈ 2.4e22`, `N(12) ≈ 1.3e33` (estimador de Knuth) | `experiments/08_heuristicas/tour_count_estimator.py` |
+| estimador de contagem | o estimador de Knuth deu `N(10) ≈ 2.4e22`, **errado por 4 ordens de grandeza**. A cadeia de flips estimou `(1,068 ± 0,004)e26`, 0,28% abaixo do valor exato `1,071e26` citado da OEIS A001230 | `experiments/08_heuristicas/tour_count_estimator.py`; `10_cadeia_flips/` |
+| constante de crescimento | `2,001846 <= limsup N(n)^(1/n^2) <= 3,133317`; inferior por colagem de blocos `7×60` e `6×100`, superior por matriz de transferência certificada (`m = 9`) | `11_cota_colagem/`, `12_cota_superior/` (branch `nota-colagem`) |
+| invariante dos losangos | os 4-ciclos geram exatamente os ciclos com `(#H+, #V+) = (0,0)`; losangos e hexágonos geram todo o espaço de ciclos (lados `>= 5`) | `17_camadas_obstrucao/prova_codim2/` |
+| comutação de flips | como XOR sempre comutam; o que falha é a conexidade, decidida por cruzamento na ordem do tour e orientação (critério exato em 643.456 pares do 6×6) | `14_geometria_flips/` |
+| sorteador exato | tours exatamente uniformes em faixas `h×L` (`6×40` em 5 min); `8×8` não cabe | `15_amostrador_exato/` |
 | divide-and-conquer | catálogo de blocos 6×6 universal; 18×18 em 0.01s contra timeout de 60s do backtracking | `experiments/08_heuristicas/dnc_*.py` |
 
 ### Resultados negativos (documentados de propósito)
@@ -150,6 +199,12 @@ não concorrente.
 | XOR de ciclos enumera caminhos s→t | cobre 0,0086% dos caminhos no 6×6 | `experiments/09_cross_domain/path_decomposition_experiment/` |
 | XOR em GF(2) ajuda em TSP / pathfinding | ~15% pior que 2-opt; falha dominante é desconexão (90,8%) | `experiments/09_cross_domain/tsp_cycle_space/`, `.../pathfinding_xor_experiment/` |
 | método se aplica a sítios ativos de proteínas | inviável: soluções são k-cliques, não subgrafos pares (0 de 17.367 XORs válidos) | `experiments/09_cross_domain/protein_study/` |
+| o motor em C supera a literatura | não: a reconstrução do código de Chalaturnyk (2008) segue ~2,6x mais rápida | `experiments/08_heuristicas/` (branch `experimento/dnc-blocos`) |
+| propor só flips válidos acelera a cadeia | 3 a 12x **mais lento** por amostra independente: a validade de flips distantes muda quando eles se cruzam na ordem do tour | `10_cadeia_flips/VALIDOS.md` |
+| a matriz de transferência é integrável | espectro caótico, sem evidência de integrabilidade | `13_integrabilidade/` (branch local) |
+| o DAG mínimo comprime o conjunto de tours | só ~1,7x menor que a fronteira bruta; cada linha a mais multiplica o tamanho por 17 a 34 | `18_dag_reduzido/` |
+| uma ordem de varredura melhor viabiliza `8×L` | ganho constante de ~0,76x; `8×L` continua precisando de 50 a 100 GB | `16_ordem_varredura/` |
+| losangos e hexágonos conectam todos os tours | falso em geral: no `5×6` nenhum flip de ciclo simples, de qualquer tamanho, liga as 2 componentes; `3×16` e `3×20` exigem ciclos de 8 | `17_camadas_obstrucao/` |
 
 O fio condutor dos negativos: **conectividade é a obstrução global**, e ela
 não é capturada pelo espaço de ciclos sobre GF(2).
@@ -171,7 +226,18 @@ KnightMove/
 │   ├── 06_invariante_Q/   teorema do deficit, localidade de Q, tightness, busca residual
 │   ├── 07_topologia/      toro, cilindro, Klein, toro cisalhado, winding numbers
 │   ├── 08_heuristicas/    fase local f∞, martingale, razão tours/2-fatores, D&C, estimador
-│   └── 09_cross_domain/   TSP, pathfinding, decomposição de caminhos, proteínas
+│   ├── 09_cross_domain/   TSP, pathfinding, decomposição de caminhos, proteínas
+│   │                      (as pastas abaixo ainda vivem em outros branches)
+│   ├── 10_cadeia_flips/   cadeia de flips em Numba, N(8), N(10), flips válidos
+│   ├── 11_cota_colagem/   cota inferior por colagem de blocos exatos
+│   ├── 11_loop_otimizacao/ variantes do motor avaliadas por auditor (H2, H4, H7)
+│   ├── 12_cota_superior/  cota superior certificada por matriz de transferência
+│   ├── 13_integrabilidade/ testes de integrabilidade do modelo de laços
+│   ├── 14_geometria_flips/ geometria do grafo de flips e comutação
+│   ├── 15_amostrador_exato/ sorteio exatamente uniforme em faixas h×L
+│   ├── 16_ordem_varredura/ ordens de arestas para a busca de fronteira
+│   ├── 17_camadas_obstrucao/ invariante dos losangos, camadas, codim 2
+│   └── 18_dag_reduzido/   tamanho mínimo do DAG de fronteira
 ├── benchmarks/            comparações entre solvers
 ├── formalization/lean/    formalização em Lean 4
 ├── viz/                   geração de figuras e árvores de backtracking
@@ -239,14 +305,27 @@ O paper corrente é `knight_tour_tightness` v5 (15/08/2026), e não fica neste
 repositório, ver `docs/paper-status.md` para o que ele reivindica e
 `docs/prior-art.md` para o que é e o que não é contribuição.
 
+Há também uma nota sobre as cotas da constante de crescimento, com
+certificados, nos branches `nota-colagem` e `nota-release`.
+
 Em aberto, em ordem de importância:
 
-1. **Conjectura de geração por hexágonos**: se os hexágonos certificados do
-   bulk geram `Z_bulk(n)` para todo `n >= 8` par, a tightness vale em geral.
-2. **O que governa o limiar**: `5×6` e `5×8` têm estrutura de cantos idêntica
+1. **Revisão da tightness geral**: a indução `n-6 -> n` fecha a antiga
+   conjectura de geração por hexágonos, mas ainda precisa de revisão humana e
+   de Lean. A codimensão 2 dos losangos é a candidata mais curta para começar
+   a formalização.
+2. **Existência do limite** `lim N(n)^(1/n^2)` sobre `n` par. As casas de
+   canto têm grau 2, então suas arestas estão em todo tour e servem de porta
+   de colagem de graça. Falta o lema da moldura (em andamento, `22_limite_moldura/`).
+3. **Cota inferior para descrições por varredura**: provar que todo OBDD, ZDD
+   ou matriz de transferência em ordem fixa tem tamanho exponencial na largura
+   (em andamento, `20_cota_inferior_obdd/`). As medições já apontam nessa direção.
+4. **Ergodicidade da cadeia de flips em `n×n`**: vale em todos os tabuleiros
+   medidos menos `5×6`. É a pergunta estrutural mais difícil que sobra.
+5. **O que governa o limiar**: `5×6` e `5×8` têm estrutura de cantos idêntica
    e deficit 27 e 9. A obstrução some ao alongar o tabuleiro, o que descarta
    explicação por gadget local. O fenômeno está delimitado, não entendido.
-3. **A ponte Lean ↔ objeto combinatório**: a cadeia formalizada é a
+6. **A ponte Lean ↔ objeto combinatório**: a cadeia formalizada é a
    *equivalência*, não a tightness. Ver `docs/wiki-md/Formalizacao-Lean.md`.
 
 Comentários e referências são muito bem-vindos via issues.
