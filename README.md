@@ -93,10 +93,10 @@ flowchart TD
 | 13 | `experiments/07_topologia/` |
 | 14 | `formalization/lean/` |
 | 15 | `experiments/09_cross_domain/` |
-| 16 | `experiments/08_heuristicas/` (MRV, DnC em C) no branch `experimento/dnc-blocos`; `experiments/11_loop_otimizacao/` no branch local `loop/otimizacao` (não publicado) |
+| 16 | `experiments/08_heuristicas/` (MRV, DnC em C) no branch `experimento/dnc-blocos`; `experiments/11_loop_otimizacao/` no branch `loop/otimizacao` |
 | 17 | `experiments/10_cadeia_flips/` no branch `experimento/cadeia-flips-numba` |
 | 18 | `experiments/11_cota_colagem/`, `experiments/12_cota_superior/` nos branches `nota-colagem` e `nota-release` |
-| 19 | `experiments/13_integrabilidade/` no branch local `integrabilidade` (não publicado) |
+| 19 | `experiments/13_integrabilidade/` no branch `integrabilidade` |
 | 20 | `experiments/06_invariante_Q/tightness_inducao/` no branch `experimento/dnc-blocos` |
 | 21 | `experiments/14_geometria_flips/`, `experiments/17_camadas_obstrucao/` no branch `experimento/dnc-blocos` |
 | 22 | `experiments/15_amostrador_exato/`, `16_ordem_varredura/`, `18_dag_reduzido/` no branch `experimento/dnc-blocos` |
@@ -201,7 +201,7 @@ não concorrente.
 | método se aplica a sítios ativos de proteínas | inviável: soluções são k-cliques, não subgrafos pares (0 de 17.367 XORs válidos) | `experiments/09_cross_domain/protein_study/` |
 | o motor em C supera a literatura | não: a reconstrução do código de Chalaturnyk (2008) segue ~2,6x mais rápida | `experiments/08_heuristicas/` (branch `experimento/dnc-blocos`) |
 | propor só flips válidos acelera a cadeia | 3 a 12x **mais lento** por amostra independente: a validade de flips distantes muda quando eles se cruzam na ordem do tour | `10_cadeia_flips/VALIDOS.md` |
-| a matriz de transferência é integrável | espectro caótico, sem evidência de integrabilidade | `13_integrabilidade/` (branch local) |
+| a matriz de transferência é integrável | espectro caótico, sem evidência de integrabilidade | `13_integrabilidade/` (branch `integrabilidade`) |
 | o DAG mínimo comprime o conjunto de tours | só ~1,7x menor que a fronteira bruta; cada linha a mais multiplica o tamanho por 17 a 34 | `18_dag_reduzido/` |
 | uma ordem de varredura melhor viabiliza `8×L` | ganho constante de ~0,76x; `8×L` continua precisando de 50 a 100 GB | `16_ordem_varredura/` |
 | losangos e hexágonos conectam todos os tours | falso em geral: no `5×6` nenhum flip de ciclo simples, de qualquer tamanho, liga as 2 componentes; `3×16` e `3×20` exigem ciclos de 8 | `17_camadas_obstrucao/` |
