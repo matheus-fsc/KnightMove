@@ -1,0 +1,142 @@
+{
+ "n": 10,
+ "threads_mt": 16,
+ "observaveis": [
+  "#H+",
+  "#V+",
+  "aresta 5",
+  "aresta 33",
+  "aresta 61",
+  "aresta 89",
+  "aresta 117",
+  "aresta 145",
+  "aresta 173",
+  "aresta 201",
+  "aresta 229",
+  "aresta 257"
+ ],
+ "antiga": {
+  "propostas_por_cadeia": 50000000,
+  "a_cada": 100,
+  "cadeias": 4,
+  "segundos": 6.645862340927124,
+  "tempo_por_proposta_s": 3.322931170463562e-08,
+  "propostas_por_s": 30093912.533869788,
+  "aceitacao": 0.020448105,
+  "pior_tau_propostas": 3635.9046680839974,
+  "pior_tau_segundos": 0.00012081860954410286,
+  "obs": {
+   "#H+": {
+    "tau_mediana": 2300.526798588622,
+    "tau_max": 2326.3779460834885
+   },
+   "#V+": {
+    "tau_mediana": 2219.817934042381,
+    "tau_max": 2283.0377081862803
+   },
+   "aresta 5": {
+    "tau_mediana": 2553.4543781630023,
+    "tau_max": 2630.002031696643
+   },
+   "aresta 61": {
+    "tau_mediana": 2002.0175243611977,
+    "tau_max": 2188.8213230745905
+   },
+   "aresta 89": {
+    "tau_mediana": 1428.7217351527602,
+    "tau_max": 1482.2377632036869
+   },
+   "aresta 117": {
+    "tau_mediana": 1485.384843288272,
+    "tau_max": 1536.3958264571725
+   },
+   "aresta 145": {
+    "tau_mediana": 1695.6792235285502,
+    "tau_max": 1776.458311595651
+   },
+   "aresta 173": {
+    "tau_mediana": 3488.3535033386834,
+    "tau_max": 3635.9046680839974
+   },
+   "aresta 201": {
+    "tau_mediana": 3442.507493202273,
+    "tau_max": 3483.3278455687414
+   },
+   "aresta 229": {
+    "tau_mediana": 1314.1709748430271,
+    "tau_max": 1411.1815121012298
+   },
+   "aresta 257": {
+    "tau_mediana": 2604.0706870230706,
+    "tau_max": 2692.5991470469808
+   }
+  },
+  "registros_por_tau_min": 6875.867846440039
+ },
+ "validos": {
+  "propostas_por_cadeia": 400000,
+  "a_cada": 1,
+  "cadeias": 4,
+  "segundos": 29.48993158340454,
+  "tempo_por_proposta_s": 1.843120723962784e-05,
+  "propostas_por_s": 54255.805764581695,
+  "aceitacao": 0.973315625,
+  "pior_tau_propostas": 76.25133947524502,
+  "pior_tau_segundos": 0.001405404240167456,
+  "obs": {
+   "#H+": {
+    "tau_mediana": 44.566814009888304,
+    "tau_max": 47.76870384953264
+   },
+   "#V+": {
+    "tau_mediana": 45.28900698931133,
+    "tau_max": 45.66819642360848
+   },
+   "aresta 5": {
+    "tau_mediana": 54.70050876814919,
+    "tau_max": 57.172617369335676
+   },
+   "aresta 61": {
+    "tau_mediana": 42.37227412299076,
+    "tau_max": 45.793067544560806
+   },
+   "aresta 89": {
+    "tau_mediana": 28.707254572739235,
+    "tau_max": 29.245882926404697
+   },
+   "aresta 117": {
+    "tau_mediana": 31.410965788435497,
+    "tau_max": 32.19801714822994
+   },
+   "aresta 145": {
+    "tau_mediana": 34.1596345874776,
+    "tau_max": 34.397003830841605
+   },
+   "aresta 173": {
+    "tau_mediana": 72.08720633164832,
+    "tau_max": 75.84345465200744
+   },
+   "aresta 201": {
+    "tau_mediana": 71.86885268495101,
+    "tau_max": 76.25133947524502
+   },
+   "aresta 229": {
+    "tau_mediana": 27.48013649480483,
+    "tau_max": 28.06294517543509
+   },
+   "aresta 257": {
+    "tau_mediana": 50.8459028647401,
+    "tau_max": 54.15855667133145
+   }
+  },
+  "registros_por_tau_min": 2622.9047433970645
+ },
+ "razao_segundos_por_amostra_validos_sobre_antiga": 11.632349068331532,
+ "razao_tau_em_flips_aceitos_validos_sobre_antiga": 0.9982414939307508,
+ "mt": {
+  "antiga_prop_s": 201455463.0597193,
+  "validos_prop_s": 361564.21652971784,
+  "escala_antiga": 6.69422637661312,
+  "escala_validos": 6.664065005292903
+ }
+}
