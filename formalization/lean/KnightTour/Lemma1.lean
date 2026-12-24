@@ -47,21 +47,15 @@ theorem corner_00_degree_n10 :
     knightDegree 10 (⟨0, by omega⟩, ⟨0, by omega⟩) = 2 := by native_decide
 
 -- General statement: for arbitrary n ≥ 4, corner (0,0) has degree 2.
--- Proof idea: of the 8 knight offsets from (0,0), only (1,2) and (2,1)
--- yield coordinates in [0,n). The other 6 have at least one negative component.
--- sorry: closing this for general n requires unfolding filterMap over the
--- 8 offsets and showing 6 of them fail the positivity check. This is
--- straightforward but tedious without Mathlib's `decide` for general Fin.
--- General statement for arbitrary n ≥ 4.
--- Proof sketch: of the 8 offsets from (0,0), only (1,2) and (2,1) produce
--- coordinates in [0,n). The other 6 have r' < 0 or c' < 0.
--- Closing this requires unfolding filterMap with dite over 8 cases and
--- showing the resulting list has length 2 (no duplicates since (1,2)≠(2,1)).
--- sorry: the dite/filterMap interaction is hard to reduce for symbolic n.
--- Verified computationally for n ∈ {4,5,6,7,8,9,10} above.
+-- Of the 8 offsets from (0,0) only (1,2) and (2,1) stay on the board; `simp`
+-- discharges the other 6 dite branches once it knows 1 < n and 2 < n.
+-- (Closed 2026-12-18; previously a `sorry`.)
 theorem corner_degree_eq_two_general (n : ℕ) (hn : 4 ≤ n) :
     knightDegree n (⟨0, by omega⟩, ⟨0, by omega⟩) = 2 := by
-  sorry
+  have h1 : (1 : ℤ) < n := by omega
+  have h2 : (2 : ℤ) < n := by omega
+  simp [knightDegree, knightNeighbors, knightNeighborsList, knightOffsets, h1, h2,
+    List.filterMap]
 
 -- |Mand| = 4 corners × 2 edges = 8 mandatory edges
 def numMandatoryEdges (n : Nat) (hn : 4 ≤ n) : Nat :=

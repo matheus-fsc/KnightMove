@@ -8,9 +8,8 @@
   2-basis in which each edge lies in ≤ 2 basis vectors.  The bounded faces of
   a planar embedding are exactly such a basis.
 
-  The combinatorial Jordan-curve fact (a face cycle meets any path in a single
-  contiguous segment) is stated as `face_contiguous_crossing` — an axiom, not
-  proved here.  Proving it would require a full planarity library.
+  The former axiom `face_contiguous_crossing` was removed on 2026-12-18 (false
+  as intended, vacuous as written); see the note at its old location.
 -/
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Path
@@ -54,16 +53,16 @@ theorem isFaceCycle_isCycle {pg : PlaneGraph V} {C : Finset (Sym2 V)}
     axiom's signature. -/
 def pathVertexOrder (_P : Finset (Sym2 V)) (_s _t : V) : List V := []
 
-/-- **AXIOM (combinatorial Jordan curve).**  A bounded face cycle meets any
-    simple path in a single contiguous segment.  This is the topological core
-    of the strong conjecture; out of scope to prove without a planarity
-    library, so we axiomatize it (per task spec). -/
-axiom face_contiguous_crossing
-    {V : Type*} [DecidableEq V] [Fintype V]
-    (pg : PlaneGraph V)
-    (C P : Finset (Sym2 V)) (s t : V)
-    (hC : isFaceCycle pg C)
-    (hP : isValidPath P s t) :
-    contiguousOverlap C P (pathVertexOrder P s t)
+-- REMOVED 2026-12-18: `axiom face_contiguous_crossing`. As written it was
+-- vacuous (`contiguousOverlap` is the placeholder `True`). As intended ("a face
+-- cycle meets any simple path in one contiguous segment") it is false: in
+-- `xor_counterexample` the outer face 0–1–3–2 of the plane graph meets the path
+-- 0–1–2 in a single edge but the XOR fails; a face can also meet a path in
+-- several segments. The project now declares no axioms of its own.
+--
+-- Caveat on `PlaneGraph`: `face_generating` quantifies over ALL edge sets of
+-- `Sym2 V` (not just edges of `graph`), so instances exist only when the faces
+-- generate the cycle space of the complete graph on V; the `graph` field is
+-- never constrained.
 
 end KnightTour

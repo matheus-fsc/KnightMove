@@ -111,13 +111,38 @@ def computeQHybrid (n : Nat) (H : List (Square n)) : Nat :=
   [(⟨0, by omega⟩, ⟨0, by omega⟩), (⟨0, by omega⟩, ⟨5, by omega⟩),
    (⟨5, by omega⟩, ⟨0, by omega⟩), (⟨5, by omega⟩, ⟨5, by omega⟩)]  -- expect 3
 
--- Theorem U: Q(G(H)) = max(0, k(H) - 1)
--- General statement with sorry
-theorem theorem_U_general (n : Nat) (hn : 6 ≤ n) (H : List (Square n))
-    (hH : H.length ≤ 4) :
-    computeQHybrid n H = Nat.sub H.length 1 := by
-  sorry
-  -- Proof sketch:
+-- Theorem U: Q(G(H)) = max(0, k(H) - 1), for H a set of corners.
+--
+-- CORRECTED 2026-12-18. The former `theorem_U_general (n) (hn : 6 ≤ n)
+-- (H : List (Square n)) (hH : H.length ≤ 4) : computeQHybrid n H = H.length - 1`
+-- (proved by `sorry`) was FALSE: H was any list of squares. Counterexamples
+-- (`#eval`): H = [c00, c00] gives Q = 0 but RHS = 1; H = three copies of an
+-- interior square gives Q = 0 but RHS = 2. The right hypothesis is
+-- "H is a duplicate-free list of corners", i.e. H is a sublist of `cornersList`.
+--
+-- Proved below for n ∈ {6,7,8} and all 16 corner subsets (native_decide).
+-- The general-n statement is OPEN in this formalization; route: an abstract
+-- version as in `QAbstract.lean` with k corners instead of 4 (connectivity of
+-- the punctured graph follows from `bulk_connected_general`, since G(H) contains
+-- the planar bulk), plus the computeQ ↔ quotient bridge, or stated abstractly.
+/-- The former `theorem_U_general`, as it was stated, is FALSE (n = 6,
+    H = [c00, c00]). Kernel `decide` / `decide +kernel` cannot evaluate
+    `computeQHybrid` (stuck on the `Id.run` loop / > 3 GB), so this uses
+    `native_decide` (axiom `Lean.ofReduceBool`). -/
+theorem theorem_U_general_false :
+    ¬ (∀ (H : List (Square 6)), H.length ≤ 4 → computeQHybrid 6 H = H.length - 1) := by
+  intro h
+  have := h [(⟨0, by omega⟩, ⟨0, by omega⟩), (⟨0, by omega⟩, ⟨0, by omega⟩)] (by decide)
+  revert this
+  native_decide
+
+theorem theorem_U_n6 : ∀ H ∈ (cornersList 6 (by omega)).sublists,
+    computeQHybrid 6 H = H.length - 1 := by native_decide
+theorem theorem_U_n7 : ∀ H ∈ (cornersList 7 (by omega)).sublists,
+    computeQHybrid 7 H = H.length - 1 := by native_decide
+theorem theorem_U_n8 : ∀ H ∈ (cornersList 8 (by omega)).sublists,
+    computeQHybrid 8 H = H.length - 1 := by native_decide
+  -- Proof sketch (general n, open):
   -- Case k=0: no degree-2 vertices, Mand = ∅, Q = 0.
   -- Case k=1: one corner has degree 2 but only 1 rep r_c.
   --   Span{r_c + r_c} = {0}, so Q = 0.
