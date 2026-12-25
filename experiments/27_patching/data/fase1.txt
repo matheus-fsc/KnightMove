@@ -1,0 +1,11 @@
+arestas 80
+2-fatores 36236  passeios 9862  com varios ciclos 26374
+4-ciclos (losangos possiveis) 52  6-ciclos 616
+ciclos     2-fat   losangos     guloso      los+hex
+2          15968      65.4%      65.4%        90.0%
+3           8460      51.2%      39.7%       100.0%
+4           1754      45.0%      31.5%       100.0%
+5            180      43.3%      21.1%       100.0%
+6             12      33.3%      16.7%       100.0%
+total      26374      59.3%      54.6%        93.9%
+los+hex: 2 ciclos 90.0%  3 ou mais 100.0% (10406/10406)

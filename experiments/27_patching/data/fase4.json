@@ -1,0 +1,38 @@
+[
+  {
+    "arquivo": "f4_reinicio.txt",
+    "N_passeios": 3935949,
+    "distintos": 9862,
+    "tv_marginais_aresta": 0.01384028608242743,
+    "ruido_uniforme_marginais": 0.00015390435178377608,
+    "maior_desvio_aresta": 0.04079932910321382,
+    "tv_passeios": 0.2975058483942358,
+    "ruido_uniforme_tv_passeios": 0.019985664575352936,
+    "razao_max_min_frequencia_entre_vistos": 129.54545454545453,
+    "razao_p99_p1": 36.72727272727273
+  },
+  {
+    "arquivo": "f4_neutro.txt",
+    "N_passeios": 2648082,
+    "distintos": 9862,
+    "tv_marginais_aresta": 0.012722734141339183,
+    "ruido_uniforme_marginais": 0.00018763329994474296,
+    "maior_desvio_aresta": 0.0379543770843731,
+    "tv_passeios": 0.29738896998741987,
+    "ruido_uniforme_tv_passeios": 0.024513585036034995,
+    "razao_max_min_frequencia_entre_vistos": 231.25,
+    "razao_p99_p1": 40.77777777777778
+  },
+  {
+    "arquivo": "f4_cadeia.txt",
+    "N_passeios": 12791091,
+    "distintos": 9862,
+    "tv_marginais_aresta": 0.0065860642286763825,
+    "ruido_uniforme_marginais": 8.537325441171077e-05,
+    "maior_desvio_aresta": 0.019405350294256385,
+    "tv_passeios": 0.13591847179970173,
+    "ruido_uniforme_tv_passeios": 0.011122787509166104,
+    "razao_max_min_frequencia_entre_vistos": 13.593837535014005,
+    "razao_p99_p1": 5.855614973262032
+  }
+]
