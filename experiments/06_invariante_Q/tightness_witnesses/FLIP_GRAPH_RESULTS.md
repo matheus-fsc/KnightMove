@@ -348,6 +348,14 @@ todos vivem em Z_bulk:
 Combinado com `reduction` (Lean, sem `sorry`) e `prop:cota-Q` com Q(n)=3
 (provado), isso dá `rank(Ham(n)) = β₁(n) − 3` nesses cinco valores de n.
 
+> **Correção de 25/12/2026.** O `reduction` do Lean é a versão **abstrata**
+> (um submódulo H qualquer com as hipóteses da camada L3). A ponte com o `Ham`
+> combinatório (camada L4 de `Reduction.lean`) está marcada `[open]`; o Lean
+> também prova `Q(n) = 3` só na forma abstrata. Então a conclusão acima usa a
+> redução **no papel**, com os casos-base certificados **fora do Lean**
+> (certificados auditados desta pasta). Nada do caso base da tightness está
+> formalizado.
+
 Para n = 8, 10, 12 isso **reconfirma** o que a Fase 2/3 já havia obtido por
 construção; n = 6 e n = 14 são novos, e a rota inteira é ~3 ordens de grandeza
 mais barata.

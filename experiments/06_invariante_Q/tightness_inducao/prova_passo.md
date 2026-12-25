@@ -12,6 +12,12 @@ no repositório, segue a tightness `rank Ham(n) = β₁(n) − 3` para **todo n 
 ≥ 6**. O texto **não foi formalizado** em Lean nem revisado por terceiros. Até
 lá, trate-o como prova escrita, não como teorema estabelecido.
 
+> **Esclarecimento de 25/12/2026.** O "teorema já formalizado em Lean" acima é
+> só o `bulkR_connected` (conexidade da interseção, n ≥ 18). Os casos-base n ∈ {6, 8, 10, 12, 14} são
+> certificados **fora do Lean** (`tightness_witnesses/`). O Lean prova `Q(n) = 3`
+> e a redução na forma abstrata; a ponte com o `Ham` combinatório (camada L4 de
+> `Reduction.lean`) está aberta. O caso base da tightness **não** está em Lean.
+
 ---
 
 ## 0. Notação e reformulação

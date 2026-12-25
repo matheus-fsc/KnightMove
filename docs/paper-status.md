@@ -71,6 +71,11 @@ escrita, sem revisão externa. Ver `experiments/06_invariante_Q/tightness_retang
 Pelos lemas de dimensão e redução, isso implica **tightness para todo `n`
 par**.
 
+> **Correção de 25/12/2026.** Aqui a redução é usada no papel. Em Lean estão
+> `Q(n) = 3` e a redução na forma abstrata; a ponte com o `Ham` combinatório
+> (L4 de `Reduction.lean`) está **aberta**, e os casos-base da tightness são
+> certificados fora do Lean. O caso base da tightness não está em Lean.
+
 O ganho em relação à formulação anterior ("requer um argumento de deformação
 local não coberto") é de precisão: agora é uma afirmação sobre um subespaço
 **fixo e explicitamente descrito**, de dimensão `beta_1 - 4`, e não sobre o

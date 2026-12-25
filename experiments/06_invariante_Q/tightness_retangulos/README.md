@@ -186,3 +186,13 @@ par, deficit 9 em todo `5×L` com L par `>= 8`. No `3×L`, os 2 funcionais
 extras são locais (eliminação de subciclo nas pontas), com prova de que
 anulam todos os passeios; a igualdade deficit = 11 está medida, não provada
 para todo L.
+
+## Adendo de 25/12/2026: conexidade dos núcleos sem Lean
+
+A lacuna de redação do §5 (conexidade dos núcleos com `a >= 6`) está fechada
+por escrito em `conexidade_nucleos.md`: indução dupla em `(a, k)`, passo em k
+para `k >= 8` (divisão por colunas `[0,k−2)` e `[2,k)`), passo em a para
+`a >= 8` (transposição), base `{6,7}²`. A base já estava conferida em
+`verifica_passo.txt` e foi reconferida à parte. Com isso a prova dos
+retângulos não depende do `bulkR_connected` do Lean. O texto da auditoria
+(`prova_retangulos_auditoria.md`) e o veredito acima ficam como estavam.
