@@ -14,6 +14,10 @@ O prompt original está em `PROMPT.md`. O lema e a prova estão em `lema.md`.
 | `lbx.c` | `lb.c` + máximo de xT²/x impresso + 6º argumento que grava x e S1 em disco (diff pequeno) |
 | `checador.c` | checador inteiro **separado**, escrito do zero (ver abaixo) |
 | `arredonda.py` | x double → inteiros u64 (fabrica o certificado; o checador só lê inteiros) |
+| `teorema_A.md` | Teorema A (limsup ≥ 2,098698 sem hipótese): prova, conferências, leitura adversarial |
+| `portas.c` | inclui `checador.c` sem alterá-lo; modos `reflete`, `sigma`, `camadas`, `passeio` com arestas exigidas |
+| `testa_reflexao.py` | teste geométrico da reflexão de `portas.c` contra estados recalculados das arestas |
+| `resultados/teorema_A/` | logs e passeios das conferências do Teorema A |
 | `confere_passeio.py` | terceira implementação, em Python, que confere o passeio explícito da condição (c) e o estado de fronteira do prefixo |
 | `cota_decimal.py` | decimal certificado de (P/Q)^{1/(2h)}, conferido em inteiros exatos |
 | `kaggle/pipeline.py`, `kaggle/gera_kernel.py` | pipeline completo (medir, arredondar, certificar, passeio, alcançabilidade) e gerador de kernel Kaggle |
@@ -83,8 +87,9 @@ partir das arestas, de forma independente, e também bate.
 
 "Medido" = ponto flutuante do `lbx.c`, μ^{1/(2h)} com μ = mínimo de xT²/x. "Certificado" = o checador
 inteiro separado passou com μ = P/Q (Q = 10⁶) e `cota_decimal.py` conferiu o decimal em inteiros.
-As cotas para c dependem do Teorema B (exp. 22), que vale para h ≥ 6 e depende do Lema 6 da moldura,
-ainda sem revisão externa. h = 5 só valida o código.
+As cotas para c dependiam do Teorema B (exp. 22), que vale para h ≥ 6 e depende do Lema 6 da moldura,
+ainda sem revisão externa; para h = 7 completo isso deixou de ser necessário (Teorema A, `teorema_A.md`,
+dá o limsup sem hipótese). h = 5 só valida o código.
 
 | h | estados em S | corte (K, M) | cota medida | cota certificada (P/Q; decimal) | checador | onde |
 |---|---|---|---|---|---|---|
@@ -155,32 +160,49 @@ paralelismo para caber). h = 8 fica parado aqui.
 O tamanho do bloco do checador (variável BLOCO, padrão 2²⁰) não muda o resultado (a conta é linear),
 só tempo e memória; em h = 8 use BLOCO=16384.
 
-## Tarefa 6: enunciado proposto para a nota
+## Tarefa 6: enunciado proposto para a nota (revisto em 25/12/2026)
 
-> **Teorema (cota inferior por faixas).** Suponha o Teorema B (exp. 22), isto é, que
-> c = lim_{n par} N(n)^{1/n²} existe e é igual a sup_{h,L≥6} N(h×L)^{1/(hL)}; ele depende do Lema 6
-> da moldura, ainda sem revisão externa. Então c ≥ 2,098698.
+A versão anterior desta seção enunciava a cota condicionada ao Teorema B do exp. 22 (logo ao Lema 6 da
+moldura). Depois da revisão externa (`REVISAO_E_PROMPT.md`, §2) a cota não depende mais disso: basta a
+colagem por quatro portas do Lean e o certificado. Prova completa, conferências e leitura adversarial em
+**`teorema_A.md`**. Enunciado para a nota:
+
+> **Teorema A (cota inferior).** limsup_{n→∞} N(n)^{1/n²} ≥ μ^{1/14} ≥ 2,098698, μ = 32158956904/10⁶.
+> Sem hipótese.
 >
-> *Prova.* Lema da faixa (`lema.md`) com h = 7, S = os 16.126.879 estados de fronteira da faixa de
-> altura 7, x o vetor inteiro do certificado (sha256 9367fd6d...61433c, não comprimido) e μ = P/Q =
-> 32158956904/10⁶: (b) foi conferida em aritmética inteira exata por um checador escrito
-> independentemente do programa de medida; (a) vale por construção (S é a camada da coluna 30 a partir
-> do estado inicial) e foi conferida também pelo checador (S inteiro alcançado a partir de uma semente);
-> (c) é exibida por um passeio fechado explícito de 7×34, conferido em Python. Logo
-> c ≥ μ^{1/14} ≥ 2,098698, desigualdade decimal conferida em inteiros. ∎
+> *Prova (resumo).* (1) Lema da faixa (`lema.md`) com a porta esquerda forçada no prefixo e a direita no
+> completamento: LR(42+2k) ≥ 0,228·μ^k, onde LR(a) conta passeios de 7×a com as duas portas laterais.
+> Usa (b) do certificado (checador inteiro), (a') "todo s ∈ S é alcançável por prefixos com a porta
+> esquerda" (pela reflexão das linhas: σ(S) = S conferido nos 16.126.879 estados, mais a alcançabilidade
+> a partir da semente do passeio 7×34) e (c') um passeio 7×34 conferido cujo completamento, a partir do
+> mesmo estado s* ∈ S, contém a porta direita. (2) Bloco composto 7×a | 7×60 | 7×a com duas fusões:
+> D(7×(2a+60)) ≥ LR(a)²·D(7×60), com as portas de cima e de baixo do bloco do meio em κ = a+30, e
+> D(7×60) ≥ 1 por um passeio explícito conferido. (3) `knight_gluing_bound_square_H` (Lean):
+> N(n) ≥ D(7×L)^{n²/(7L)} para 7 ∣ n, L ∣ n. (4) k → ∞. ∎
+>
+> **Teorema B (existência do limite).** lim_{n par} N(n)^{1/n²} existe e é sup_{h,L≥6} N(h×L)^{1/(hL)}.
+> Prova pela moldura (exp. 22, Lema 6; adendo com três observações implícitas em
+> `../22_limite_moldura/adendo_lema6.md`). Sem revisão humana externa.
+>
+> **Teorema C (cota superior).** limsup N(n)^{1/n²} ≤ 3,133317 (exp. 12).
 
-Sem o Teorema B, o que fica provado (sem depender do Lema 6) é só o crescimento das faixas:
-N(7×(30+2k+4)) ≥ C·32158,956904^k, com C > 0 explícito, ou seja, liminf_L N(7×L)^{1/(7L)} ≥ 2,098698
-sobre L par.
+Com o Teorema B, o limsup do Teorema A vira limite sobre n par; o Teorema A não usa o B.
 
 ## O que é provado, medido e conjectura
 
+- **Provado, sem hipótese (texto + Lean + certificado):** Teorema A, limsup ≥ 2,098698. Partes:
+  colagem e fusão em Lean (main, sem sorry); lema da faixa com portas e bloco composto por escrito
+  (`teorema_A.md`, sem revisão externa); (b) e a alcançabilidade a partir de s* pelo checador inteiro
+  (Kaggle); σ(S) = S, a semântica de σ, o passeio com a porta direita e a testemunha de D(7×60) ≥ 1
+  conferidos localmente em 25/12/2026 (`portas.c`, `testa_reflexao.py`, `confere_passeio.py`, logs em
+  `resultados/teorema_A/`). Melhora 2,001846 (Corolário C do exp. 22) e 2,01466 (N(7×60), empírico).
 - **Provado (com certificado inteiro):** o lema da faixa; as desigualdades (b) dos certificados da
   tabela; as condições (a) e (c) de cada rodada certificada; portanto N(h×L) cresce pelo menos como
   μ^{L/2} nas faixas h = 6, 7, 8 com os μ da tabela.
-- **Provado condicionalmente (Teorema B, logo Lema 6):** c ≥ 2,098698 (h = 7 completo). Melhora
-  2,001846 (Corolário C do exp. 22, D(7×60)) e 2,01466 (N(7×60), que era empírico). O Kaggle do N(7×60)
-  exato deixou de ser necessário.
+- **Provado pela moldura (Teorema B, Lema 6, sem revisão humana):** o limite sobre n par existe; com ele
+  c = lim ≥ 2,098698.
+- **Não conferido localmente:** a alcançabilidade de S a partir de uma semente com a porta esquerda sem
+  passar pela reflexão (tentada: morta por memória no 3º passo duplo com 5 GB). Não é necessária.
 - **Medido (double, não certificado):** h = 7 com K = 8·10⁶ (2,0918); h = 8 com K = 10⁷ (≥ 2,0218).
 - **Conjectura/extrapolação:** h = 8 completo ≈ 2,189 (Knuth, 526,46 por coluna); não medido aqui.
 - **Prior art:** o método é a cota de Collatz–Wielandt para o raio espectral de uma matriz de
@@ -191,6 +213,10 @@ sobre L par.
 ## Veredito
 
 A faixa infinita funciona e é muito mais barata que a contagem exata: em h = 7, com todos os estados,
-o certificado inteiro passou e dá **c ≥ 2,098698**, condicionado ao Teorema B (Lema 6 da moldura sem
-revisão externa). A altura 8 cortada **não** passa disso com 10⁷ estados (2,022): é resultado negativo
-para esta máquina, e h = 8 pede máquina grande.
+o certificado inteiro passou e dá **limsup N(n)^{1/n²} ≥ 2,098698 sem hipótese** (Teorema A,
+`teorema_A.md`): a cota não depende mais do Lema 6 da moldura, só da colagem do Lean e do certificado,
+mais três conferências novas (reflexão de S, porta direita, D(7×60) ≥ 1), todas passaram. O Teorema B
+(limite, pela moldura) e o Teorema C (cota superior 3,133317) completam o enunciado. Falta revisão humana
+da redação de `teorema_A.md` (passos 1 e 2) e do modelo de T no `checador.c`. A altura 8 cortada **não**
+passa de 2,0987 com 10⁷ estados (2,022): é resultado negativo para esta máquina, e h = 8 pede máquina
+grande.

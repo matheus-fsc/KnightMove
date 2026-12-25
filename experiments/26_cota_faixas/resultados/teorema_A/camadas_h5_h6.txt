@@ -1,0 +1,36 @@
+# portas camadas 5 16 porta; depois portas camadas 6 16 porta
+coluna 1: 1 estados, 0 com sigma fora da camada
+coluna 2: 64 estados, 0 com sigma fora da camada; com a porta esquerda: 32 estados, faltam 32 da camada (sobram 0)
+coluna 3: 225 estados, 0 com sigma fora da camada; com a porta esquerda: 168 estados, faltam 57 da camada (sobram 0)
+coluna 4: 1548 estados, 0 com sigma fora da camada; com a porta esquerda: 1377 estados, faltam 171 da camada (sobram 0)
+coluna 5: 11572 estados, 0 com sigma fora da camada; com a porta esquerda: 11383 estados, faltam 189 da camada (sobram 0)
+coluna 6: 31691 estados, 0 com sigma fora da camada; com a porta esquerda: 31462 estados, faltam 229 da camada (sobram 0)
+coluna 7: 28026 estados, 0 com sigma fora da camada; com a porta esquerda: 28026 estados, faltam 0 da camada (sobram 0)
+coluna 8: 38819 estados, 0 com sigma fora da camada; com a porta esquerda: 38819 estados, faltam 0 da camada (sobram 0)
+coluna 9: 28128 estados, 0 com sigma fora da camada; com a porta esquerda: 28128 estados, faltam 0 da camada (sobram 0)
+coluna 10: 38819 estados, 0 com sigma fora da camada; com a porta esquerda: 38819 estados, faltam 0 da camada (sobram 0)
+coluna 11: 28128 estados, 0 com sigma fora da camada; com a porta esquerda: 28128 estados, faltam 0 da camada (sobram 0)
+coluna 12: 38819 estados, 0 com sigma fora da camada; com a porta esquerda: 38819 estados, faltam 0 da camada (sobram 0)
+coluna 13: 28128 estados, 0 com sigma fora da camada; com a porta esquerda: 28128 estados, faltam 0 da camada (sobram 0)
+coluna 14: 38819 estados, 0 com sigma fora da camada; com a porta esquerda: 38819 estados, faltam 0 da camada (sobram 0)
+coluna 15: 28128 estados, 0 com sigma fora da camada; com a porta esquerda: 28128 estados, faltam 0 da camada (sobram 0)
+coluna 16: 38819 estados, 0 com sigma fora da camada; com a porta esquerda: 38819 estados, faltam 0 da camada (sobram 0)
+RESULTADO: camadas invariantes por sigma
+coluna 1: 1 estados, 0 com sigma fora da camada
+coluna 2: 256 estados, 0 com sigma fora da camada; com a porta esquerda: 128 estados, faltam 128 da camada (sobram 0)
+coluna 3: 3190 estados, 0 com sigma fora da camada; com a porta esquerda: 1750 estados, faltam 1440 da camada (sobram 0)
+coluna 4: 31032 estados, 0 com sigma fora da camada; com a porta esquerda: 23535 estados, faltam 7497 da camada (sobram 0)
+coluna 5: 387192 estados, 0 com sigma fora da camada; com a porta esquerda: 325657 estados, faltam 61535 da camada (sobram 0)
+coluna 6: 742968 estados, 0 com sigma fora da camada; com a porta esquerda: 726205 estados, faltam 16763 da camada (sobram 0)
+coluna 7: 783098 estados, 0 com sigma fora da camada; com a porta esquerda: 782011 estados, faltam 1087 da camada (sobram 0)
+coluna 8: 787712 estados, 0 com sigma fora da camada; com a porta esquerda: 787602 estados, faltam 110 da camada (sobram 0)
+coluna 9: 788205 estados, 0 com sigma fora da camada; com a porta esquerda: 788197 estados, faltam 8 da camada (sobram 0)
+coluna 10: 788219 estados, 0 com sigma fora da camada; com a porta esquerda: 788219 estados, faltam 0 da camada (sobram 0)
+coluna 11: 788219 estados, 0 com sigma fora da camada; com a porta esquerda: 788219 estados, faltam 0 da camada (sobram 0)
+coluna 12: 788219 estados, 0 com sigma fora da camada; com a porta esquerda: 788219 estados, faltam 0 da camada (sobram 0)
+coluna 13: 788219 estados, 0 com sigma fora da camada; com a porta esquerda: 788219 estados, faltam 0 da camada (sobram 0)
+coluna 14: 788219 estados, 0 com sigma fora da camada; com a porta esquerda: 788219 estados, faltam 0 da camada (sobram 0)
+coluna 15: 788219 estados, 0 com sigma fora da camada; com a porta esquerda: 788219 estados, faltam 0 da camada (sobram 0)
+coluna 16: 788219 estados, 0 com sigma fora da camada; com a porta esquerda: 788219 estados, faltam 0 da camada (sobram 0)
+RESULTADO: camadas invariantes por sigma
+

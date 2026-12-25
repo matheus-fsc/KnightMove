@@ -1,0 +1,8 @@
+ok: ciclo hamiltoniano de saltos de cavalo em 7 x 60 (420 casas)
+ok: o prefixo de 56 colunas termina no estado 00000000000000000002340413111211
+(passo 3 pulado: sem certificado)
+ok: aresta exigida (col 1, linha 1)-(col 2, linha 3) presente, no prefixo
+ok: aresta exigida (col 59, linha 2)-(col 60, linha 4) presente, no completamento
+ok: aresta exigida (col 30, linha 0)-(col 32, linha 1) presente, no prefixo
+ok: aresta exigida (col 31, linha 5)-(col 33, linha 6) presente, no prefixo
+RESULTADO: PASSOU

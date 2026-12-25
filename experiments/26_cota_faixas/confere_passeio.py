@@ -1,6 +1,7 @@
 """Confere, de forma independente do C, o passeio explicito impresso por `checador passeio`.
 
-uso: python -I confere_passeio.py passeio.txt cert.bin
+uso: python -I confere_passeio.py passeio.txt cert.bin [c1,r1,c2,r2 ...]
+     python -I confere_passeio.py passeio.txt nenhum [c1,r1,c2,r2 ...]
 
 1. As arestas formam um ciclo hamiltoniano de saltos de cavalo no tabuleiro R x L.
 2. As arestas do prefixo (as duas pontas nas colunas 1..a) deixam as colunas 1..a-2 com grau 2,
@@ -9,6 +10,11 @@ uso: python -I confere_passeio.py passeio.txt cert.bin
    aparicao), e exatamente o estado anunciado.
 3. Esse estado esta no certificado (portanto em S, com peso > 0).
 Isso exibe a condicao (c) do lema: um estado de S que se completa em b colunas num passeio fechado.
+
+Extensao (Teorema A, teorema_A.md): com "nenhum" no lugar de cert.bin o passo 3 e pulado; cada
+argumento extra "c1,r1,c2,r2" (colunas a partir de 1, linhas a partir de 0, mesmo formato das arestas
+do arquivo) e uma aresta que tem de estar no passeio (4.), e o script diz se ela esta no prefixo
+(as duas pontas nas colunas 1..a) ou no completamento. Os passos 1 a 3 nao mudaram.
 """
 import sys
 import numpy as np
@@ -93,10 +99,22 @@ assert k == chave, (hex(k), hex(chave))
 print(f"ok: o prefixo de {a} colunas termina no estado {chave:032x}")
 
 # 3. estado no certificado
-with open(sys.argv[2], 'rb') as f:
-    nn = int(np.frombuffer(f.read(8), dtype=np.uint64)[0])
-    reg = np.frombuffer(f.read(24 * nn), dtype=np.dtype([('lo', '<u8'), ('hi', '<u8'), ('x', '<u8')]))
-achou = np.nonzero((reg['lo'] == np.uint64(chave & (2**64 - 1))) & (reg['hi'] == np.uint64(chave >> 64)))[0]
-assert len(achou) == 1, 'estado fora do certificado'
-print(f"ok: estado em S com peso x = {int(reg['x'][achou[0]])}; completamento em b = {b} colunas")
+if sys.argv[2] != 'nenhum':
+    with open(sys.argv[2], 'rb') as f:
+        nn = int(np.frombuffer(f.read(8), dtype=np.uint64)[0])
+        reg = np.frombuffer(f.read(24 * nn), dtype=np.dtype([('lo', '<u8'), ('hi', '<u8'), ('x', '<u8')]))
+    achou = np.nonzero((reg['lo'] == np.uint64(chave & (2**64 - 1))) & (reg['hi'] == np.uint64(chave >> 64)))[0]
+    assert len(achou) == 1, 'estado fora do certificado'
+    print(f"ok: estado em S com peso x = {int(reg['x'][achou[0]])}; completamento em b = {b} colunas")
+else:
+    print("(passo 3 pulado: sem certificado)")
+
+# 4. arestas exigidas (portas)
+for arg in sys.argv[3:]:
+    c1, r1, c2, r2 = map(int, arg.split(','))
+    e = frozenset(((c1, r1), (c2, r2)))
+    assert e in vistas, ('aresta exigida ausente do passeio', arg)
+    onde = 'prefixo' if max(c1, c2) <= a else ('completamento' if min(c1, c2) >= a - 1 else '???')
+    assert onde != '???'
+    print(f"ok: aresta exigida (col {c1}, linha {r1})-(col {c2}, linha {r2}) presente, no {onde}")
 print("RESULTADO: PASSOU")
