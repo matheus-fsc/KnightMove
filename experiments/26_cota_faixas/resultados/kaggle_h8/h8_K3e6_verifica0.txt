@@ -1,0 +1,7 @@
+S: 2990188 estados, max x = 1099511627776; S1: /kaggle/tmp_work/h8_K3e6_s1.bin (2966619 estados)
+passo 1: 2966619 estados em y (937.4 s)
+passo 2: feito (1864.2 s)
+P/Q = 35631275542/1000000
+estados com Q*z < P*x: 0 de 2990188
+minimo de z/x no estado 00000000000000000365416005423112: z = 102641400484406, x = 2698626161  (informativo: z/x = 38034.6866742)
+RESULTADO: PASSOU  (tempo 1864.3 s)

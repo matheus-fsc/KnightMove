@@ -1,0 +1,7 @@
+S: 99191 estados, max x = 1099511627776; S1: d6c/h6c_s1.bin (99305 estados)
+passo 1: 99305 estados em y (1.9 s)
+passo 2: feito (3.5 s)
+P/Q = 1859841850/1000000
+estados com Q*z < P*x: 0 de 99191
+minimo de z/x no estado 00000000000000000000101101021112: z = 15464455058883, x = 8314887695  (informativo: z/x = 1859.8513445)
+RESULTADO: PASSOU  (tempo 3.5 s)

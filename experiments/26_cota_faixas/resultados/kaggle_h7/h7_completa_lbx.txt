@@ -1,0 +1,15 @@
+R=7 K=20000000 M=0 n=32 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.0729 mu_max=32159.1661 (max-min)/min=2.9e-06
+R=7 K=20000000 M=0 n=34 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1054 mu_max=32159.1316 (max-min)/min=8.14e-07
+R=7 K=20000000 M=0 n=36 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1142 mu_max=32159.1227 (max-min)/min=2.66e-07
+R=7 K=20000000 M=0 n=38 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1163 mu_max=32159.1195 (max-min)/min=1.01e-07
+R=7 K=20000000 M=0 n=40 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1173 mu_max=32159.1183 (max-min)/min=3.15e-08
+R=7 K=20000000 M=0 n=42 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1176 mu_max=32159.118 (max-min)/min=1.24e-08
+R=7 K=20000000 M=0 n=44 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1178 (max-min)/min=4.22e-09
+R=7 K=20000000 M=0 n=46 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1178 (max-min)/min=1.57e-09
+R=7 K=20000000 M=0 n=48 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1178 (max-min)/min=5.88e-10
+R=7 K=20000000 M=0 n=50 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1177 (max-min)/min=2.08e-10
+R=7 K=20000000 M=0 n=52 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1177 (max-min)/min=8.03e-11
+R=7 K=20000000 M=0 n=54 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1177 (max-min)/min=2.82e-11
+R=7 K=20000000 M=0 n=56 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1177 (max-min)/min=1.08e-11
+R=7 K=20000000 M=0 n=58 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1177 (max-min)/min=3.87e-12
+R=7 K=20000000 M=0 n=60 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1177 (max-min)/min=1.44e-12

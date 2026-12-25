@@ -1,0 +1,4 @@
+passo duplo 1: camada com 6435 estados de S, faltam 287284 (0.2 s)
+passo duplo 2: camada com 288431 estados de S, faltam 5288 (16.4 s)
+passo duplo 3: camada com 293719 estados de S, faltam 0 (151.3 s)
+RESULTADO: PASSOU, S inteiro alcancado 6 colunas depois da semente

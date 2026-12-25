@@ -1,0 +1,8 @@
+R=6 K=100000 M=300000 n=16 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87238  CERT min=1.85263 zeros=0
+R=6 K=100000 M=300000 n=18 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87253  CERT min=1.86197 zeros=0
+R=6 K=100000 M=300000 n=20 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87249  CERT min=1.86264 zeros=0
+R=6 K=100000 M=300000 n=22 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87251  CERT min=1.86905 zeros=0
+R=6 K=100000 M=300000 n=24 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87251  CERT min=1.87232 zeros=0
+R=6 K=100000 M=300000 n=26 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87251  CERT min=1.87242 zeros=0
+R=6 K=100000 M=300000 n=28 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87251  CERT min=1.87251 zeros=0
+R=6 K=100000 M=300000 n=30 estados=99431 (meio max 387192) crescimento^(1/2R)=1.87251  CERT min=1.87251 zeros=0

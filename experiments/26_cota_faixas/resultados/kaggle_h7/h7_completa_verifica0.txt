@@ -1,0 +1,7 @@
+S: 16126879 estados, max x = 1099511627776; S1: sem restricao (0 estados)
+passo 1: 12182118 estados em y (2384.3 s)
+passo 2: feito (4251.9 s)
+P/Q = 32158956904/1000000
+estados com Q*z < P*x: 0 de 16126879
+minimo de z/x no estado 00000000000000000023470075665432: z = 1180689804, x = 36714  (informativo: z/x = 32159.1165223)
+RESULTADO: PASSOU  (tempo 4252.0 s)

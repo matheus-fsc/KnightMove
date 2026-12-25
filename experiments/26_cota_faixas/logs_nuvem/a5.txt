@@ -1,0 +1,12 @@
+R=5 K=1000000 M=0 n=22 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78492 zeros=0
+R=5 K=1000000 M=0 n=24 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78496 zeros=0
+R=5 K=1000000 M=0 n=26 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78497 zeros=0
+R=5 K=1000000 M=0 n=28 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=30 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=32 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=34 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=36 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=38 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=40 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=42 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0
+R=5 K=1000000 M=0 n=44 estados=38819 (meio max 69332) crescimento^(1/2R)=1.78498  CERT min=1.78498 zeros=0

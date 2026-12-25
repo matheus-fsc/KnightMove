@@ -1,0 +1,8 @@
+[       0s] maquina: 16 nucleos | MemTotal:       15973228 kB | MemAvailable:   10524196 kB
+[       0s] sha256 lbx.c 3838ffd79a8667ddeb6020b996e299a3b96bc1dc383b91b536c72d9ced865569
+[       0s] sha256 checador.c 4128910ffa54d6ca1613f6b8d4a686c515e137d8008f28672d005bb223c6542a
+[       0s] sha256 arredonda.py 7f5f6fac714c5d4f1b4720f251ea8c4ebb51548d33dc395fc5f0e18bd98cdea7
+[       0s] sha256 confere_passeio.py 44c58ea70e94f099eb6f50dd3288c49f30479bdfdb17ba52a85ff05bafd77215
+[       2s] ultima linha lbx: R=8 K=1000000 M=4500000 n=36 estados=986831 (meio max 7499367) crescimento^(1/2R)=1.84457  CERT min=1.84454 zeros=0  mu_min=17956.4848 mu_max=17964.1289 (max-min)/min=0.000426
+[       2s] faixa cortada | S1 = c8_1000000/x_s1.bin
+[       2s] rc=0 0s: /home/math/Dev/KnightMove/venv/bin/python -I src_t/arredonda.py c8_1000000/x_x.bin c8_1000000/x_cert.bin 40 c8_1000000/x_excl.txt -> x_arredonda0.txt

@@ -1,0 +1,25 @@
+[       0s] maquina: 4 nucleos | MemTotal:       32869168 kB | MemAvailable:   31925712 kB\n
+[       0s] sha256 lbx.c 3838ffd79a8667ddeb6020b996e299a3b96bc1dc383b91b536c72d9ced865569\n
+[       0s] sha256 checador.c 4128910ffa54d6ca1613f6b8d4a686c515e137d8008f28672d005bb223c6542a\n
+[       0s] sha256 arredonda.py 7f5f6fac714c5d4f1b4720f251ea8c4ebb51548d33dc395fc5f0e18bd98cdea7\n
+[       0s] sha256 confere_passeio.py 44c58ea70e94f099eb6f50dd3288c49f30479bdfdb17ba52a85ff05bafd77215\n
+[   10460s] rc=0 10457s: /kaggle/tmp_work/checador conta 7 8 -\u003e h7_completa_conta.txt\n
+[   20074s] rc=0 9614s: /kaggle/tmp_work/lbx 7 30 15 20000000 0 /kaggle/tmp_work/h7_completa -\u003e h7_completa_lbx.txt\n
+[   20074s] ultima linha lbx: R=7 K=20000000 M=0 n=60 estados=16126879 (meio max 36444187) crescimento^(1/2R)=2.09870  CERT min=2.09870 zeros=0  mu_min=32159.1177 mu_max=32159.1177 (max-min)/min=1.44e-12\n
+[   20074s] faixa completa | S1 = nenhum\n
+[   20076s] rc=0 2s: /usr/bin/python3 -I /kaggle/working/src/arredonda.py /kaggle/tmp_work/h7_completa_x.bin /kaggle/tmp_work/h7_completa_cert.bin 40 /kaggle/tmp_work/h7_completa_excl.txt -\u003e h7_completa_arredonda0.txt\n
+[   24328s] rc=0 4252s: /kaggle/tmp_work/checador verifica 7 /kaggle/tmp_work/h7_completa_cert.bin nenhum 32158956904 1000000 /kaggle/tmp_work/h7_completa_falhas0.txt -\u003e h7_completa_verifica0.txt\n
+[   24330s] certificado: PASSOU P/Q = 32158956904/1000000 sha256 cert 9367fd6d687f934ca4217a4c9f88cab19b56a3974ec4f63ac18f0a6e9661433c\n
+[   24340s] rc=0 10s: /kaggle/tmp_work/checador passeio 7 /kaggle/tmp_work/h7_completa_cert.bin 30 16 1 500 -\u003e h7_completa_passeio.txt\n
+[   24340s] rc=0 1s: /usr/bin/python3 -I /kaggle/working/src/confere_passeio.py /kaggle/working/saida/h7_completa_passeio.txt /kaggle/tmp_work/h7_completa_cert.bin -\u003e h7_completa_confere_passeio.txt\n
+[   37246s] rc=0 12905s: /kaggle/tmp_work/checador alcanca_semente 7 /kaggle/tmp_work/h7_completa_cert.bin nenhum 0000000000000000 0003132001111112 40 -\u003e h7_completa_alcanca.txt\n
+[   37287s] fim\n
+[       0s] maquina: 4 nucleos | MemTotal:       32869168 kB | MemAvailable:   31947440 kB\n
+[       0s] sha256 lbx.c 3838ffd79a8667ddeb6020b996e299a3b96bc1dc383b91b536c72d9ced865569\n
+[       0s] sha256 checador.c 4128910ffa54d6ca1613f6b8d4a686c515e137d8008f28672d005bb223c6542a\n
+[       0s] sha256 arredonda.py 7f5f6fac714c5d4f1b4720f251ea8c4ebb51548d33dc395fc5f0e18bd98cdea7\n
+[       0s] sha256 confere_passeio.py 44c58ea70e94f099eb6f50dd3288c49f30479bdfdb17ba52a85ff05bafd77215\n
+[    4301s] rc=0 4297s: /kaggle/tmp_work/lbx 7 20 10 8000000 36000000 /kaggle/tmp_work/h7_K8e6 -\u003e h7_K8e6_lbx.txt\n
+[    4301s] ultima linha lbx: R=7 K=8000000 M=36000000 n=40 estados=7968473 (meio max 21728590) crescimento^(1/2R)=2.09175  CERT min=2.09175 zeros=0  mu_min=30700.7378 mu_max=30700.7383 (max-min)/min=1.49e-08\n
+[    4301s] faixa cortada | S1 = /kaggle/tmp_work/h7_K8e6_s1.bin\n
+[    4302s] rc=0 1s: /usr/bin/python3 -I /kaggle/working/src/arredonda.py /kaggle/tmp_work/h7_K8e6_x.bin /kaggle/tmp_work/h7_K8e6_cert.bin 40 /kaggle/tmp_work/h7_K8e6_excl.txt -\u003e h7_K8e6_arredonda0.txt\n

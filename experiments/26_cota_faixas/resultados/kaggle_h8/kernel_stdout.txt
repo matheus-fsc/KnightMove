@@ -1,0 +1,33 @@
+[       0s] maquina: 4 nucleos | MemTotal:       32869168 kB | MemAvailable:   31910348 kB\n
+[       0s] sha256 lbx.c 3838ffd79a8667ddeb6020b996e299a3b96bc1dc383b91b536c72d9ced865569\n
+[       0s] sha256 checador.c 4128910ffa54d6ca1613f6b8d4a686c515e137d8008f28672d005bb223c6542a\n
+[       0s] sha256 arredonda.py 7f5f6fac714c5d4f1b4720f251ea8c4ebb51548d33dc395fc5f0e18bd98cdea7\n
+[       0s] sha256 confere_passeio.py 44c58ea70e94f099eb6f50dd3288c49f30479bdfdb17ba52a85ff05bafd77215\n
+[     588s] rc=-9 584s: /kaggle/tmp_work/checador conta 8 5 -\u003e h8_K1e7_conta.txt\n
+[   13326s] rc=0 12738s: /kaggle/tmp_work/lbx 8 20 8 10000000 45000000 /kaggle/tmp_work/h8_K1e7 -\u003e h8_K1e7_lbx.txt\n
+[   13326s] ultima linha lbx: R=8 K=10000000 M=45000000 n=36 estados=9957920 (meio max 61763934) crescimento^(1/2R)=2.02724  CERT min=2.02185 zeros=0  mu_min=77978.3727 mu_max=82906.2436 (max-min)/min=0.0632\n
+[   13326s] faixa cortada | S1 = /kaggle/tmp_work/h8_K1e7_s1.bin\n
+[   13328s] rc=0 2s: /usr/bin/python3 -I /kaggle/working/src/arredonda.py /kaggle/tmp_work/h8_K1e7_x.bin /kaggle/tmp_work/h8_K1e7_cert.bin 40 /kaggle/tmp_work/h8_K1e7_excl.txt -\u003e h8_K1e7_arredonda0.txt\n
+[   13716s] rc=-9 389s: /kaggle/tmp_work/checador verifica 8 /kaggle/tmp_work/h8_K1e7_cert.bin /kaggle/tmp_work/h8_K1e7_s1.bin 77977982808 1000000 /kaggle/tmp_work/h8_K1e7_falhas0.txt -\u003e h8_K1e7_verifica0.txt\n
+Traceback (most recent call last):\n
+  File \
+    f.write(open(fal).read())\n
+            ~~~~^^^^^\n
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/tmp_work/h8_K1e7_falhas0.txt'\n
+[       0s] maquina: 4 nucleos | MemTotal:       32869168 kB | MemAvailable:   31128244 kB\n
+[       0s] sha256 lbx.c 3838ffd79a8667ddeb6020b996e299a3b96bc1dc383b91b536c72d9ced865569\n
+[       0s] sha256 checador.c 4128910ffa54d6ca1613f6b8d4a686c515e137d8008f28672d005bb223c6542a\n
+[       0s] sha256 arredonda.py 7f5f6fac714c5d4f1b4720f251ea8c4ebb51548d33dc395fc5f0e18bd98cdea7\n
+[       0s] sha256 confere_passeio.py 44c58ea70e94f099eb6f50dd3288c49f30479bdfdb17ba52a85ff05bafd77215\n
+[    3903s] rc=0 3899s: /kaggle/tmp_work/lbx 8 20 8 3000000 13500000 /kaggle/tmp_work/h8_K3e6 -\u003e h8_K3e6_lbx.txt\n
+[    3903s] ultima linha lbx: R=8 K=3000000 M=13500000 n=36 estados=2990188 (meio max 20905986) crescimento^(1/2R)=1.93313  CERT min=1.92526 zeros=0  mu_min=35631.4537 mu_max=39208.421 (max-min)/min=0.1\n
+[    3903s] faixa cortada | S1 = /kaggle/tmp_work/h8_K3e6_s1.bin\n
+[    3904s] rc=0 1s: /usr/bin/python3 -I /kaggle/working/src/arredonda.py /kaggle/tmp_work/h8_K3e6_x.bin /kaggle/tmp_work/h8_K3e6_cert.bin 40 /kaggle/tmp_work/h8_K3e6_excl.txt -\u003e h8_K3e6_arredonda0.txt\n
+[    5769s] rc=0 1864s: /kaggle/tmp_work/checador verifica 8 /kaggle/tmp_work/h8_K3e6_cert.bin /kaggle/tmp_work/h8_K3e6_s1.bin 35631275542 1000000 /kaggle/tmp_work/h8_K3e6_falhas0.txt -\u003e h8_K3e6_verifica0.txt\n
+[    5769s] certificado: PASSOU P/Q = 35631275542/1000000 sha256 cert c09b181281a0734375e66ef2c0f826fdf9af3c63a63bfd12fb4e0e586a279daa\n
+[    5772s] rc=0 3s: /kaggle/tmp_work/checador passeio 8 /kaggle/tmp_work/h8_K3e6_cert.bin 20 16 1 500 -\u003e h8_K3e6_passeio.txt\n
+[    5772s] rc=0 0s: /usr/bin/python3 -I /kaggle/working/src/confere_passeio.py /kaggle/working/saida/h8_K3e6_passeio.txt /kaggle/tmp_work/h8_K3e6_cert.bin -\u003e h8_K3e6_confere_passeio.txt\n
+[    7707s] rc=0 1935s: /kaggle/tmp_work/checador alcanca_semente 8 /kaggle/tmp_work/h8_K3e6_cert.bin /kaggle/tmp_work/h8_K3e6_s1.bin 0000000000000000 4111211041113312 40 -\u003e h8_K3e6_alcanca.txt\n
+[    7715s] fim\n
+tudo feito\n
+  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n

@@ -1,0 +1,6 @@
+R=6 K=2000000 M=0 n=18 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=1.99810 zeros=0
+R=6 K=2000000 M=0 n=20 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=1.99926 zeros=0
+R=6 K=2000000 M=0 n=22 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00042  CERT min=2.00020 zeros=0
+R=6 K=2000000 M=0 n=24 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00033 zeros=0
+R=6 K=2000000 M=0 n=26 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00040 zeros=0
+R=6 K=2000000 M=0 n=28 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00042 zeros=0

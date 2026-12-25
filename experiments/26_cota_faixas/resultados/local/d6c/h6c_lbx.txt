@@ -1,0 +1,10 @@
+R=6 K=100000 M=300000 n=18 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87269  CERT min=1.86227 zeros=0  mu_min=1739.84143 mu_max=1996.60711 (max-min)/min=0.148
+R=6 K=100000 M=300000 n=20 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87261  CERT min=1.86402 zeros=0  mu_min=1759.5622 mu_max=1956.55093 (max-min)/min=0.112
+R=6 K=100000 M=300000 n=22 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.86268 zeros=0  mu_min=1744.44574 mu_max=1954.31908 (max-min)/min=0.12
+R=6 K=100000 M=300000 n=24 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87261 zeros=0  mu_min=1859.39988 mu_max=1878.44431 (max-min)/min=0.0102
+R=6 K=100000 M=300000 n=26 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87110 zeros=0  mu_min=1841.45211 mu_max=1860.12781 (max-min)/min=0.0101
+R=6 K=100000 M=300000 n=28 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87262 zeros=0  mu_min=1859.54096 mu_max=1859.8802 (max-min)/min=0.000182
+R=6 K=100000 M=300000 n=30 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87265 zeros=0  mu_min=1859.83822 mu_max=1859.85922 (max-min)/min=1.13e-05
+R=6 K=100000 M=300000 n=32 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87265 zeros=0  mu_min=1859.84816 mu_max=1859.85401 (max-min)/min=3.14e-06
+R=6 K=100000 M=300000 n=34 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87265 zeros=0  mu_min=1859.85042 mu_max=1859.85213 (max-min)/min=9.16e-07
+R=6 K=100000 M=300000 n=36 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87265 zeros=0  mu_min=1859.85115 mu_max=1859.85165 (max-min)/min=2.72e-07

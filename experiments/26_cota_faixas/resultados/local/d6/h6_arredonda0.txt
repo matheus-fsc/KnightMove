@@ -1,0 +1,1 @@
+estados: 788219, mantidos: 788219, zerados: 0, excluidos: 0, max = 2^40

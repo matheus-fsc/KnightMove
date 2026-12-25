@@ -1,0 +1,4 @@
+N(8x1) = 0   (estados entre colunas: 1)
+N(8x2) = 0   (estados entre colunas: 1)
+N(8x3) = 0   (estados entre colunas: 4096)
+N(8x4) = 0   (estados entre colunas: 442184)
