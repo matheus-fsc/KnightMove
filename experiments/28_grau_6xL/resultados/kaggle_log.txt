@@ -1,0 +1,97 @@
+2026-12-27 20:02:07 [0.00 h] $ nproc
+2026-12-27 20:02:07 [0.00 h]   4
+2026-12-27 20:02:07 [0.00 h] $ free -g
+2026-12-27 20:02:07 [0.00 h]   total        used        free      shared  buff/cache   available
+2026-12-27 20:02:07 [0.00 h]   Mem:              31           1          26           0           4          30
+2026-12-27 20:02:07 [0.00 h]   Swap:              0           0           0
+2026-12-27 20:02:07 [0.00 h] $ lscpu | grep -E 'Model name|Thread|L3'
+2026-12-27 20:02:07 [0.00 h]   Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+2026-12-27 20:02:07 [0.00 h]   Thread(s) per core:                      2
+2026-12-27 20:02:07 [0.00 h]   L3 cache:                                55 MiB (1 instance)
+2026-12-27 20:02:07 [0.00 h] $ gcc --version | head -1
+2026-12-27 20:02:07 [0.00 h]   gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-27 20:02:07 [0.00 h] onda.c e285360f8e361f3c2c577eec367abb8c903afb889576614278ad70369fb8d1dc
+2026-12-27 20:02:07 [0.00 h] bm62.c 33b52da0ac3cfb65ea07488abbb01a4ae9c8b99def7e9fb2e9f71ffa70c256e4
+2026-12-27 20:02:07 [0.00 h] primos.txt 6198cb5611f9dfc7188b4d40610ff3dd048a3c074aff04aa748b7ec821e5d578
+2026-12-27 20:02:07 [0.00 h] roda_kaggle.py ef836e000056eeb6119db991f60f5269371fd92d037963a7920c84ee86aa1614
+2026-12-27 20:02:08 [0.00 h] $ gcc -O3 -march=native -fopenmp -w -o onda onda.c -lm
+2026-12-27 20:02:09 [0.00 h] $ gcc -O3 -march=native -fopenmp -w -o bm62 bm62.c
+2026-12-27 20:02:09 [0.00 h] $ ./onda 3 6000 ctl3.txt
+2026-12-27 20:02:09 [0.00 h]   # vivos: fronteira=86 nos/coluna=218 arestas/coluna=312 | por camada: 86 56 76
+2026-12-27 20:02:09 [0.00 h]   # montagem: 0.0 s
+2026-12-27 20:02:09 [0.00 h]   # L=20  0.00002 s/coluna  total 0 s
+2026-12-27 20:02:09 [0.00 h]   # L=1000  0.00001 s/coluna  total 0 s
+2026-12-27 20:02:09 [0.00 h]   # L=2000  0.00001 s/coluna  total 0 s
+2026-12-27 20:02:09 [0.00 h]   # L=3000  0.00001 s/coluna  total 0 s
+2026-12-27 20:02:09 [0.00 h]   # L=4000  0.00001 s/coluna  total 0 s
+2026-12-27 20:02:09 [0.00 h]   # L=5000  0.00001 s/coluna  total 0 s
+2026-12-27 20:02:09 [0.00 h]   # L=6000  0.00002 s/coluna  total 0 s
+2026-12-27 20:02:09 [0.00 h] $ ./bm62 ctl3.txt ctlQ3 0
+2026-12-27 20:02:09 [0.00 h]   termos=1000 k= 45 45 45 45 ultima_mudanca= 88 88 88 88
+2026-12-27 20:02:09 [0.00 h]   termos=2000 k= 45 45 45 45 ultima_mudanca= 88 88 88 88
+2026-12-27 20:02:09 [0.00 h]   termos=3000 k= 45 45 45 45 ultima_mudanca= 88 88 88 88 ESTAVEL
+2026-12-27 20:02:09 [0.00 h]   FINAL p=4611686018427387847 k=45 grau_C=42 coef_impares_nao_nulos=0 C1=0 C2=-6 termos=3000 folga=2910
+2026-12-27 20:02:09 [0.00 h]   FINAL p=4611686018427387817 k=45 grau_C=42 coef_impares_nao_nulos=0 C1=0 C2=-6 termos=3000 folga=2910
+2026-12-27 20:02:09 [0.00 h]   FINAL p=4611686018427387787 k=45 grau_C=42 coef_impares_nao_nulos=0 C1=0 C2=-6 termos=3000 folga=2910
+2026-12-27 20:02:09 [0.00 h]   FINAL p=4611686018427387761 k=45 grau_C=42 coef_impares_nao_nulos=0 C1=0 C2=-6 termos=3000 folga=2910
+2026-12-27 20:02:09 [0.00 h] controle 3xL ok: grau 42 em x = 21 em x^2
+2026-12-27 20:02:20 [0.00 h] $ ./onda 5 20000 ctl5.txt
+2026-12-27 20:02:20 [0.00 h]   # L=12000  0.00055 s/coluna  total 7 s
+2026-12-27 20:02:20 [0.00 h]   # L=13000  0.00055 s/coluna  total 7 s
+2026-12-27 20:02:20 [0.00 h]   # L=14000  0.00055 s/coluna  total 8 s
+2026-12-27 20:02:20 [0.00 h]   # L=15000  0.00055 s/coluna  total 8 s
+2026-12-27 20:02:20 [0.00 h]   # L=16000  0.00055 s/coluna  total 9 s
+2026-12-27 20:02:20 [0.00 h]   # L=17000  0.00055 s/coluna  total 10 s
+2026-12-27 20:02:20 [0.00 h]   # L=18000  0.00055 s/coluna  total 10 s
+2026-12-27 20:02:20 [0.00 h]   # L=19000  0.00056 s/coluna  total 11 s
+2026-12-27 20:02:20 [0.00 h]   # L=20000  0.00056 s/coluna  total 11 s
+2026-12-27 20:02:21 [0.00 h] $ ./bm62 ctl5.txt ctlQ5 0
+2026-12-27 20:02:21 [0.00 h]   termos=15000 k= 7500 7500 7500 7500 ultima_mudanca= 14998 14998 14998 14998
+2026-12-27 20:02:21 [0.00 h]   termos=16000 k= 8000 8000 8000 8000 ultima_mudanca= 15998 15998 15998 15998
+2026-12-27 20:02:21 [0.00 h]   termos=17000 k= 8213 8213 8213 8213 ultima_mudanca= 16424 16424 16424 16424
+2026-12-27 20:02:21 [0.00 h]   termos=18000 k= 8213 8213 8213 8213 ultima_mudanca= 16424 16424 16424 16424
+2026-12-27 20:02:21 [0.00 h]   termos=19000 k= 8213 8213 8213 8213 ultima_mudanca= 16424 16424 16424 16424 ESTAVEL
+2026-12-27 20:02:21 [0.00 h]   FINAL p=4611686018427387847 k=8213 grau_C=8212 coef_impares_nao_nulos=0 C1=0 C2=-590 termos=19000 folga=2574
+2026-12-27 20:02:21 [0.00 h]   FINAL p=4611686018427387817 k=8213 grau_C=8212 coef_impares_nao_nulos=0 C1=0 C2=-590 termos=19000 folga=2574
+2026-12-27 20:02:21 [0.00 h]   FINAL p=4611686018427387787 k=8213 grau_C=8212 coef_impares_nao_nulos=0 C1=0 C2=-590 termos=19000 folga=2574
+2026-12-27 20:02:21 [0.00 h]   FINAL p=4611686018427387761 k=8213 grau_C=8212 coef_impares_nao_nulos=0 C1=0 C2=-590 termos=19000 folga=2574
+2026-12-27 20:02:21 [0.00 h] controle 5xL ok: grau 8212 em x = 4106 em x^2
+2026-12-27 20:02:33 [0.01 h] $ ./onda 6 300 tempo.txt
+2026-12-27 20:02:33 [0.01 h]   # R=6 SIM=1 pares=9 fronteira alcancavel=396381 nos/coluna alcancaveis=4957759 colunas ate saturar=11
+2026-12-27 20:02:33 [0.01 h]   # vivos: fronteira=253760 nos/coluna=3565704 arestas/coluna=6599527 | por camada: 253760 253759 630284 630284 556525 250568 364835 369296 256393
+2026-12-27 20:02:33 [0.01 h]   # montagem: 5.3 s
+2026-12-27 20:02:33 [0.01 h]   # L=20  0.02067 s/coluna  total 6 s
+2026-12-27 20:02:33 [0.01 h]   # L=300  0.02185 s/coluna  total 12 s
+2026-12-27 20:02:33 [0.01 h] tempo por coluna 0.02185 s; previsão para 2k+2000 colunas com k = 60 mil: 0.74 h
+2026-12-27 20:12:39 [0.18 h] # L=29000  0.02068 s/coluna  total 605 s | termos=29000 k= 14500 14500 14500 14500 ultima_mudanca= 28998 28998 28998 28998
+2026-12-27 20:22:39 [0.34 h] # L=57000  0.02078 s/coluna  total 1190 s | termos=57000 k= 28500 28500 28500 28500 ultima_mudanca= 56998 56998 56998 56998
+2026-12-27 20:32:39 [0.51 h] # L=86000  0.02088 s/coluna  total 1801 s | termos=86000 k= 43000 43000 43000 43000 ultima_mudanca= 85998 85998 85998 85998
+2026-12-27 20:42:39 [0.68 h] # L=114000  0.02099 s/coluna  total 2398 s | termos=114000 k= 57000 57000 57000 57000 ultima_mudanca= 113998 113998 113998 113998
+2026-12-27 20:52:39 [0.84 h] # L=142000  0.02108 s/coluna  total 2998 s | termos=142000 k= 71000 71000 71000 71000 ultima_mudanca= 141998 141998 141998 141998
+2026-12-27 21:02:39 [1.01 h] # L=169000  0.02119 s/coluna  total 3586 s | termos=169000 k= 84500 84500 84500 84500 ultima_mudanca= 168998 168998 168998 168998
+2026-12-27 21:12:39 [1.18 h] # L=197000  0.02129 s/coluna  total 4198 s | termos=197000 k= 98500 98500 98500 98500 ultima_mudanca= 196998 196998 196998 196998
+2026-12-27 21:22:39 [1.34 h] # L=224000  0.02138 s/coluna  total 4794 s | termos=224000 k= 112000 112000 112000 112000 ultima_mudanca= 223998 223998 223998 223998
+2026-12-27 21:28:24 [1.44 h] onda saiu com 0 bm62 com 0
+2026-12-27 21:28:24 [1.44 h] $ tail -n 8 bm.log
+2026-12-27 21:28:24 [1.44 h]   termos=237000 k= 118500 118500 118500 118500 ultima_mudanca= 236998 236998 236998 236998
+2026-12-27 21:28:24 [1.44 h]   termos=238000 k= 118653 118653 118653 118653 ultima_mudanca= 237304 237304 237304 237304
+2026-12-27 21:28:24 [1.44 h]   termos=239000 k= 118653 118653 118653 118653 ultima_mudanca= 237304 237304 237304 237304
+2026-12-27 21:28:24 [1.44 h]   termos=240000 k= 118653 118653 118653 118653 ultima_mudanca= 237304 237304 237304 237304 ESTAVEL
+2026-12-27 21:28:24 [1.44 h]   FINAL p=4611686018427387847 k=118653 grau_C=118652 coef_impares_nao_nulos=59326 C1=-99 C2=846 termos=240000 folga=2694
+2026-12-27 21:28:24 [1.44 h]   FINAL p=4611686018427387817 k=118653 grau_C=118652 coef_impares_nao_nulos=59326 C1=-99 C2=846 termos=240000 folga=2694
+2026-12-27 21:28:24 [1.44 h]   FINAL p=4611686018427387787 k=118653 grau_C=118652 coef_impares_nao_nulos=59326 C1=-99 C2=846 termos=240000 folga=2694
+2026-12-27 21:28:24 [1.44 h]   FINAL p=4611686018427387761 k=118653 grau_C=118652 coef_impares_nao_nulos=59326 C1=-99 C2=846 termos=240000 folga=2694
+2026-12-27 21:28:24 [1.44 h] $ tail -n 2 onda.log
+2026-12-27 21:28:24 [1.44 h]   # L=240000  0.02143 s/coluna  total 5149 s
+2026-12-27 21:28:24 [1.44 h]   # L=240050  0.02143 s/coluna  total 5150 s
+2026-12-27 21:28:24 [1.44 h] $ sha256sum termos.txt Q.*.txt; wc -l termos.txt; ls -la
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root    10505 Dec 27 21:28 onda.log
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root      240 Dec 27 20:02 primos.txt
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root  2344343 Dec 27 21:28 Q.0.txt
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root  2344267 Dec 27 21:28 Q.1.txt
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root  2344210 Dec 27 21:28 Q.2.txt
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root  2344546 Dec 27 21:28 Q.3.txt
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root     4051 Dec 27 20:02 roda_kaggle.py
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root 20540740 Dec 27 21:28 termos.txt
+2026-12-27 21:28:24 [1.44 h]   -rw-r--r-- 1 root root        0 Dec 27 21:28 termos.txt.PARE
+2026-12-27 21:28:24 [1.44 h] ESTAVEL
