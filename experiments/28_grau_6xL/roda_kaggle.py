@@ -36,7 +36,7 @@ if prev > 2 * 11.3: log('PARADO: passa de 2 sessões'); sys.exit(0)
 # --- varredura + BM ao mesmo tempo ---
 for a in ('termos.txt', 'ck.bin'):
     v = glob.glob(os.path.join(INP, '**', a), recursive=True)
-    if v and not os.path.exists(a): shutil.copy(v[0], a); log('retomada:', v[0])
+    if v and not os.path.exists(a): shutil.copyfile(v[0], a); log('retomada:', v[0])
 for a in ('termos.txt.PARE', 'FIM_TERMOS'):
     if os.path.exists(a): os.remove(a)
 env = {**os.environ, 'PRAZO_S': str(PRAZO - (time.time() - T0))}
@@ -52,4 +52,5 @@ while o.poll() is None:
 rc = o.wait(); open('FIM_TERMOS', 'w').close(); rb = b.wait(); log('onda saiu com', rc, 'bm62 com', rb)
 sh('tail -n 8 bm.log'); sh('tail -n 2 onda.log'); sh('sha256sum termos.txt Q.*.txt; wc -l termos.txt; ls -la')
 for a in ('onda', 'bm62', 'FIM_TERMOS'): os.remove(a)
+if os.environ.get('TUDO'): log('EXTENSAO', 'completa' if sum(1 for _ in open('termos.txt')) >= M else 'INCOMPLETA'); sys.exit(0)
 log('ESTAVEL' if os.path.exists('termos.txt.PARE') else 'INCOMPLETO: anexar a saída como entrada e rodar de novo')

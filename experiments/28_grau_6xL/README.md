@@ -7,8 +7,8 @@ rigoroso (assistido por computador). A igualdade é **conjectura**.
 
 ## O que é rigoroso e o que não é
 
-- **Rigoroso:** a complexidade linear de um prefixo mód p é ≤ a ordem da recorrência sobre Q. Logo a
-  **ordem mínima é ≥ 118 653**, dado que os termos estão certos (ver Controles).
+- **Teorema (assistido por computador): a ordem da recorrência de N(6×L) é ≥ 118 653.** A complexidade linear de
+  um prefixo mód p nunca passa da ordem sobre Q. Vale dado que os termos estão certos (ver Controles).
 - **Ordem não é grau de Q.** Ordem = max(gr Q, gr P + 1) = gr Q + (nº de termos transientes). No Q medido há 1
   transiente (gr P = gr Q = 118 652), igual ao 5×L (8213 contra 8212). O prefixo sozinho não limita o número de
   transientes, então "gr Q = 118 652" é medição, não teorema.
@@ -16,7 +16,8 @@ rigoroso (assistido por computador). A igualdade é **conjectura**.
   recorrência também vale nos 51 termos que o BM não leu.
 - **Para certificar mód p**, o teto útil não é 788 mil: é o número de órbitas vivas, 253 760, porque a matriz
   reduzida já gera a sequência. Bastam 507 520 termos (cerca de 3 h no total, retomando de `ck.bin`). Isso provaria k mód cada
-  um dos 4 primos. Sobre Q ainda faltaria excluir que os 4 primos dividam os menores de Hankel. **Não foi feito.**
+  um dos 4 primos. Sobre Q ainda faltaria excluir que os 4 primos dividam os menores de Hankel. **Ainda não foi
+  feito:** o kernel da extensão está pronto em `kaggle_ext/` (`gera_notebook.py ext`).
 
 ## Método
 
@@ -67,11 +68,13 @@ rigoroso (assistido por computador). A igualdade é **conjectura**.
 Para h ímpar Q só tem potências pares de x; para h = 6 não (59 326 coeficientes ímpares não nulos, e
 mdc(Q(x), Q(−x)) = 1). A comparação justa é na mesma variável, **x**:
 
-| h | grau de Q em x | fator por linha | vivos / grau | fronteira red (exp. 18, soma das paridades) / grau |
-|---|---|---|---|---|
-| 3 | 42 | | 3,8 | 3,3 |
-| 5 | 8 212 | 13,98 (√195,5) | 5,1 | 4,9 |
-| 6 | 118 652 | **14,45** | 4,2 | 4,2 (497 579) |
+| h | ordem k (cota inferior rigorosa) | grau de Q em x (medição) | razão por linha (grau) | vivos / grau | fronteira red (exp. 18, soma das paridades) / grau |
+|---|---|---|---|---|---|
+| 3 | 45 | 42 | | 3,8 | 3,3 |
+| 5 | 8 213 | 8 212 | 13,98 (√195,5; duas linhas) | 5,1 | 4,9 |
+| 6 | **118 653** | **118 652** | **14,45** | 4,2 | 4,2 (497 579) |
+
+No 3×L a ordem e o grau são exatos (exp. 21, em inteiros).
 
 A razão k₆/k₅ em x é 118 653 / 8 213 = **14,45**, contra ~14 previstos. Dividir 118 652 por 4106 daria 28,9, mas
 isso mistura x com x². O chute "dezenas de milhares" ficou baixo por esse mesmo fator 2.
