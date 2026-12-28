@@ -1,7 +1,7 @@
 # Passeios fechados do cavalo: cotas para a constante de crescimento
 
-Texto, código, dados e formalização da nota *The number of closed knight's tours* (Matheus Felipe Silva Coelho,
-UNIFEI, 28/12/2026). O PDF é `nota/nota.pdf`; o que mudou desde a v1.2-nota está em `nota/MUDANCAS_v2.md`.
+Texto, código, dados e formalização da nota *The Growth Constant of Closed Knight's Tours: Existence and
+Certified Bounds of 2.0986 and 3.1334* (Matheus Felipe Silva Coelho, UNIFEI, 28/12/2026). O PDF é `nota/nota.pdf`; o que mudou desde a v1.2-nota está em `nota/MUDANCAS_v2.md`.
 
 Este pacote contém só o que a nota usa. O projeto completo está no branch `main` de
 https://github.com/matheus-fsc/KnightMove.

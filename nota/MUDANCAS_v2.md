@@ -1,5 +1,7 @@
 # Nota v2 (28/12/2026): o que mudou em relação à versão de 22/12
 
+**Título novo:** *The Growth Constant of Closed Knight's Tours: Existence and Certified Bounds of 2.0986 and 3.1334*.
+
 **Resultados.** A nota passa a se organizar em três teoremas.
 
 - **Teorema A (cota inferior):** limsup N(n)^{1/n²} ≥ 2,098698, sem condições. A cota vem de blocos
