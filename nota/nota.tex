@@ -40,6 +40,9 @@
 %  v9.4 (2026-12-28) -- cotas explicitas com selo Computer-assisted e provadas em Lean dados D(7x60) e o Teorema C;
 %      N(n) <= c^{n^2} em Lean com c = sup do teoremaB; arquivos no branch nota-release-v2.
 %  v9.5 (2026-12-28) -- titulo novo, sugerido pelo orientador.
+%  v9.6 (2026-12-28) -- reorganizacao, sem mudar numeros: Teorema 1 = existencia (antigo B),
+%      Teorema 2 = cota inferior pela rota do Teorema 1, sem portas (antigo A via teoremaA),
+%      Teorema 3 = cota superior (antigo C); construcao direta com portas em secao propria.
 %
 %  Compile: pdflatex nota.tex (tres passadas). Dados: KnightMove, branch nota/v2,
 %  experiments/11_cota_colagem, 12_cota_superior, 22_limite_moldura e 26_cota_faixas.
@@ -85,10 +88,6 @@
 9 & $(41,44,41)/64$ & 29109.69194 & 29109.708079 & 3.133317 & 883\,196\,190\\}
 
 \newtheorem{theorem}{Theorem}
-\newtheorem*{thmA}{Theorem~A}
-\newtheorem*{thmB}{Theorem~B}
-\newtheorem*{thmC}{Theorem~C}
-\newtheorem*{corAB}{Corollary~AB}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -118,21 +117,22 @@ Let $N(n)$ be the number of closed knight's tours (undirected Hamiltonian cycles
 knight's graph) on the $n\times n$ board. Kyek, Parberry and Wegener proved in 1997 that
 $N(n)=\Omega(1.3535^{n^2})$ and observed that $N(n)\le4^{n^2}$; an unpublished master's thesis of
 Otsuka (2022) raises the lower constant to about $1.4524$ for $n$ divisible by $6$. We prove three
-results. (A) $\limsup_n N(n)^{1/n^2}\ge\LOWERBEST$. Long $7\times L$ blocks are glued into tours
-through four prescribed ``door'' edges, as in the 1997 proof, and the number of admissible cycles of a
-$7\times L$ block is bounded from below by a Collatz--Wielandt certificate for the transfer matrix of
-the strip of height $7$, checked in exact integer arithmetic on all $16\,126\,879$ boundary states.
-(B) The limit $c=\lim N(n)^{1/n^2}$ over even $n$ exists and equals
+results. (1) The limit $c=\lim N(n)^{1/n^2}$ over even $n$ exists and equals
 $\sup_{h,L\ge6}N(h\times L)^{1/(hL)}$. The proof uses the fact that the edges at the corners of a
 rectangle lie in every tour, and a frame of staggered rectangles that connects all the blocks; it is
-formalized in Lean~4. (C) $\limsup_n N(n)^{1/n^2}\le\UPPERBEST<\pi$, by a transfer-matrix
+formalized in Lean~4. (2) $c\ge\LOWERBEST$. The number of closed tours of a $7\times L$ board is
+bounded from below by a Collatz--Wielandt certificate for the transfer matrix of the strip of height
+$7$, checked in exact integer arithmetic on all $16\,126\,879$ boundary states, and (1) turns this into a
+bound for $c$. (3) $\limsup_n N(n)^{1/n^2}\le\UPPERBEST<\pi$, by a transfer-matrix
 argument on strips of height $9$, certified with directed rounding and checked again in exact
-integer arithmetic. Together, $\LOWERBEST\le c\le\UPPERBEST$. On the way we compute exactly the
+integer arithmetic. Together, $\LOWERBEST\le c\le\UPPERBEST$. A second route to the lower bound, which
+does not use (1), glues long $7\times L$ blocks into tours through four prescribed ``door'' edges, as in
+the 1997 proof; on the way we compute exactly the
 numbers $D(7\times60)$ and $D(6\times100)$ of Hamiltonian cycles of a block through its four doors
 (integers with $127$ and $174$ digits), which give the earlier bounds $2.001846$ and $1.942605$. The
-gluing lemma, its instantiation on the knight's graph and Theorem~B are formalized in Lean~4 with
-Mathlib, and so is the implication from the numerical certificate of (A) to $c\ge\LOWERBEST$; the
-large computations behind (A) and (C) are outside the formal proof. Where in $[\LOWERBEST,\,\UPPERBEST]$ the constant $c$ lies remains open.
+gluing lemma, its instantiation on the knight's graph and Theorem~1 are formalized in Lean~4 with
+Mathlib, and so is the implication from the numerical certificate of (2) to $c\ge\LOWERBEST$; the
+large computations behind (2) and (3) are outside the formal proof. Where in $[\LOWERBEST,\,\UPPERBEST]$ the constant $c$ lies remains open.
 
 \medskip\noindent\textbf{Keywords:} knight's tour; Hamiltonian cycles; enumeration; transfer matrix;
 growth constant; Lean~4.
@@ -194,66 +194,72 @@ December 19, 2026, and found none other than the release of an earlier version o
 \[
 \mu=32\,158\,956\,904/10^6 .
 \]
-\begin{thmA}\cassisted{}
-$\displaystyle\limsup_{n\to\infty}N(n)^{1/n^2}\;\ge\;\mu^{1/14}\;\ge\;\LOWERBEST .$
-More precisely, for every $k\ge0$ and $L=144+4k$, $N(n)\ge D(7\times L)^{n^2/(7L)}$ for every $n>0$
-divisible by $7$ and by $L$, and $D(7\times L)\ge(0.228\,\mu^k)^2$.
-\end{thmA}
-\noindent Here $D(h\times L)$ is the number of Hamiltonian cycles of $K_{h,L}$ through four fixed door
-edges (Definition~\ref{def:doors}). The proof is in Section~\ref{sec:strip}; $\mu$ is a certified
-lower bound for the growth of the transfer matrix of the strip of height $7$ over two columns.
-
-\begin{thmB}\proved{} \textup{(formalized in Lean~4)}
+\begin{theorem}\proved{} \textup{(formalized in Lean~4)}\label{thm:one}
 The limit $c=\lim_{n\to\infty,\ n\text{ even}}N(n)^{1/n^2}$ exists, and
 \[
 c\;=\;\sup_{h,L\ge6}N(h\times L)^{1/(hL)}\;=\;\sup_{m\ge6\text{ even}}N(m)^{1/m^2}.
 \]
-\end{thmB}
+\end{theorem}
 \noindent The proof is in Section~\ref{sec:frame}. It is a case analysis (Lemma~\ref{lem:frame}), and
 all of it is formalized in Lean~4 (theorem \lean{teoremaB}, Section~\ref{sec:lean}). The finite
 computer check of the same construction (Remark~\ref{rem:framecheck}) is not used as a premise.
 
-\begin{thmC}\cassisted{}
+\begin{theorem}\cassisted{}\label{thm:two}
+$\displaystyle c\;\ge\;\mu^{1/14}\;\ge\;\LOWERBEST ,$ where $c$ is the limit of Theorem~\ref{thm:one}.
+\end{theorem}
+\noindent The proof is in Section~\ref{sec:strip}; $\mu$ is a certified lower bound for the growth of
+the transfer matrix of the strip of height $7$ over two columns. A second proof, which does not use
+Theorem~\ref{thm:one} and bounds the $\limsup$, glues blocks through prescribed door edges
+(Theorem~\ref{thm:direct}, Section~\ref{sec:direct}).
+
+\begin{theorem}\cassisted{}\label{thm:three}
 $\displaystyle\limsup_{n\to\infty}N(n)^{1/n^2}\;\le\;\UPPERBEST\;<\;\pi$
 (Theorem~\ref{thm:upper} and Corollary~\ref{cor:pi}).
-\end{thmC}
+\end{theorem}
 
-\begin{corAB}\cassisted{}
+\begin{corollary}\cassisted{}\label{cor:main}
 The limit $c$ exists and $\LOWERBEST\le c\le\UPPERBEST$. In particular
 $N(n)=c^{\,n^2(1+o(1))}$ over even $n$, and $N(n)\ge\LOWERBEST^{\,n^2(1-o(1))}$ for all even $n$.
-\end{corAB}
-\noindent This uses Theorem~B; without it, Theorems~A and~C bound the $\limsup$ only.
+\end{corollary}
+\noindent This uses Theorem~\ref{thm:one}; without it, Theorems~\ref{thm:direct} and~\ref{thm:three}
+bound the $\limsup$ only.
 
 \paragraph{Summary of results.}
 \begin{enumerate}
-\item \textbf{Gluing theorem} \proved{} (Theorem~\ref{thm:knight}): for every height $h\ge6$,
-every even $L\ge6$ and every $n$ divisible by $h$ and by $L$, $N(n)\ge D(h\times L)^{n^2/(hL)}$.
-Elementary, and formalized in Lean~4 without \texttt{sorry} (Section~\ref{sec:lean}).
-\item \textbf{Exact counts} \cassisted{}: $D(6\times L)$ for $L\le100$ and $D(7\times60)$
-(Section~\ref{sec:computation}), which give $\limsup_nN(n)^{1/n^2}\ge1.942605$ and $\ge2.001846$
-(Propositions~\ref{thm:main} and~\ref{thm:mainprime}). These were the bounds of the earlier versions of this note;
-Theorem~A supersedes them.
-\item \textbf{Theorem~A} \cassisted{} (Section~\ref{sec:strip}): $\limsup_nN(n)^{1/n^2}\ge\LOWERBEST$,
-from (1), an integer certificate for the strip of height $7$, three further finite checks, and two
-lemmas proved by hand (the strip lemma with doors and the composite block). A second route, through
-Theorem~B and without doors, is formalized in Lean~4 up to the certificate, which is a hypothesis there
-(\lean{teoremaA}, Section~\ref{sec:lean}).
-\item \textbf{Theorem~B} \proved{} (Section~\ref{sec:frame}): the limit $c$ over even $n$ exists
+\item \textbf{Theorem~\ref{thm:one}} \proved{} (Section~\ref{sec:frame}): the limit $c$ over even $n$ exists
 and equals the supremum of $N(h\times L)^{1/(hL)}$. Formalized in Lean~4 (\lean{teoremaB}), without \texttt{sorry} or \texttt{native\_decide} and with only the three
 standard axioms (Section~\ref{sec:lean}). As an extra check, not used in the proof, the connectivity of
 the frame was tested by computer for $158$ block sizes and every even $n\le240$, and for eight of them
 up to $n=600$ \verified{}.
-\item \textbf{Theorem~C} (Section~\ref{sec:upper}): the generic $N(n)<3.5671^{n^2}$ \proved{},
+\item \textbf{Theorem~\ref{thm:two}} \cassisted{} (Section~\ref{sec:strip}): $c\ge\LOWERBEST$, from
+Theorem~\ref{thm:one}, an integer certificate for the strip of height $7$, and finite checks of two
+explicit tours. The strip lemma and the passage to $c$ are formalized in Lean~4 up to the certificate,
+which is a hypothesis there (\lean{teoremaA}, Section~\ref{sec:lean}).
+\item \textbf{Theorem~\ref{thm:three}} (Section~\ref{sec:upper}): the generic $N(n)<3.5671^{n^2}$ \proved{},
 from an argument of Feder and Subi; and $\limsup_n N(n)^{1/n^2}\le\UPPERBEST$ \cassisted{}
 (Theorem~\ref{thm:upper}), certified with directed rounding and checked again in exact integer
 arithmetic; the cases $m\le6$ are also certified by a second implementation of the operator,
 and the best case $m=9$ by two checkers written from the definition of the operator, one of them
 in exact integers. In particular $\limsup_nN(n)^{1/n^2}<\pi$ (Corollary~\ref{cor:pi}).
-\item \textbf{Consequence} \cassisted{}: with Theorem~B, $\LOWERBEST\le c\le\UPPERBEST$
-(Corollary~AB).
+\item \textbf{Consequence} \cassisted{}: $\LOWERBEST\le c\le\UPPERBEST$
+(Corollary~\ref{cor:main}).
+\item \textbf{Direct construction with doors} (Section~\ref{sec:direct}), which does not use
+Theorem~\ref{thm:one}:
+\begin{itemize}
+\item \emph{Gluing theorem} \proved{} (Theorem~\ref{thm:knight}): for every height $h\ge6$,
+every even $L\ge6$ and every $n$ divisible by $h$ and by $L$, $N(n)\ge D(h\times L)^{n^2/(hL)}$.
+Elementary, and formalized in Lean~4 without \texttt{sorry} (Section~\ref{sec:lean}).
+\item \emph{Exact counts} \cassisted{}: $D(6\times L)$ for $L\le100$ and $D(7\times60)$
+(Section~\ref{sec:computation}), which give $\limsup_nN(n)^{1/n^2}\ge1.942605$ and $\ge2.001846$
+(Propositions~\ref{thm:main} and~\ref{thm:mainprime}). These were the bounds of the earlier versions of this note;
+Theorem~\ref{thm:two} supersedes them.
+\item \emph{Theorem~\ref{thm:direct}} \cassisted{}: $\limsup_nN(n)^{1/n^2}\ge\LOWERBEST$,
+from the gluing theorem, the same integer certificate, three further finite checks, and two
+lemmas proved by hand (the strip lemma with doors and the composite block).
+\end{itemize}
 \item \textbf{Limits of the construction} \empirical{}: strips of height $6$ grow like about
 $2.0004$ per square, so blocks of height $6$ cannot give much more than this; height $8$ would
-improve Theorem~A if its strip could be certified (Section~\ref{sec:discussion}).
+improve Theorem~\ref{thm:two} if its strip could be certified (Section~\ref{sec:discussion}).
 \end{enumerate}
 
 \paragraph{Status labels.} \proved{} marks a statement with a proof, valid for the whole family
@@ -266,7 +272,7 @@ only \verified{} or \empirical{} is used as a premise of a statement marked \pro
 \cassisted{}.
 
 \paragraph{Small boards.} The bounds are asymptotic. For small boards $N(n)^{1/n^2}$ is still far
-below them: $1.291$, $1.603$ and $1.821$ for $n=6,8,10$. Theorem~B gives $N(n)^{1/n^2}\to c$, but
+below them: $1.291$, $1.603$ and $1.821$ for $n=6,8,10$. Theorem~\ref{thm:one} gives $N(n)^{1/n^2}\to c$, but
 no rate of convergence.
 
 \paragraph{Framing.} The principle is the one of~\cite{KPW1997}: independent choices inside
@@ -279,7 +285,7 @@ the gluing must be injective, so that the counts multiply. What
 changes is the shape of the blocks. A block of size $h\times L$ with $L$ large has a boundary
 that is small relative to its area, and a transfer matrix running along the long side makes it
 possible to count its cycles exactly (Section~\ref{sec:computation}) or, as $L\to\infty$, to bound
-their growth by a certificate (Section~\ref{sec:strip}). The idea of gluing through the edges at
+their growth by a certificate (Sections~\ref{sec:strip} and~\ref{sec:doorstrip}). The idea of gluing through the edges at
 the corners of a block, which lie in every tour, is used by Otsuka~\cite[Lemmas~2.1--2.2]{Otsuka2022}
 for $6\times6$ blocks of the knight's graph, and by Hernandez~\cite[Lemma~2.1]{Hernandez2026} for the
 square grid; our frame (Section~\ref{sec:frame}) uses it in the same way, and we claim no novelty
@@ -453,352 +459,7 @@ cycles $C$ with $\Ham_G(V_i,C)$ and $\mathcal D_i\subseteq C$, then $G$ has at l
 $\prod_{i=0}^mD_i$ Hamiltonian cycles, since the admissible families are exactly the elements of
 the product of these sets.
 
-
-\section{The knight's graph instance}\label{sec:knight}
-
-\input{fig_fusion}
-
-Fix $h\ge6$, $L=2\ell$ with $\ell\ge 3$ and integers $q,p\ge1$. Cut the $hq\times pL$ board into
-$qp$ blocks: block $(R,C)$, $0\le R<q$, $0\le C<p$, occupies rows $hR,\dots,hR+h-1$ and columns
-$CL,\dots,CL+L-1$, and has index $i=Rp+C$. Each block, with its own local coordinates, is a copy
-of $K_{h,L}$: translation preserves knight moves. The parent of block $(R,C)$ is $(R,C-1)$ if
-$C>0$, and $(R-1,0)$ if $C=0<R$ (Figure~\ref{fig:fusion}(c)); its index is smaller.
-
-\paragraph{Horizontal fusion} (child $(R,C)$, $C>0$). The up door is the east door $e_E$ of the
-parent and the down door is the west door $e_W$ of the child. In global coordinates, with
-$x=CL$,
-\[
-a_1=(hR+2,\,x-2),\ a_2=(hR+4,\,x-1),\qquad b_1=(hR+1,\,x),\ b_2=(hR+3,\,x+1),
-\]
-and $a_1b_1$, $a_2b_2$ are knight moves (displacement $(-1,+2)$).
-
-\paragraph{Vertical fusion} (child $(R,0)$, $R>0$). The up door is the south door $e_S$ of
-block $(R-1,0)$ and the down door is the north door $e_N$ of the child:
-\[
-a_1=(hR-1,\,\ell+2),\ a_2=(hR-2,\,\ell),\qquad b_1=(hR+1,\,\ell+1),\ b_2=(hR,\,\ell-1),
-\]
-and $a_1b_1$, $a_2b_2$ have displacement $(+2,-1)$.
-
-\paragraph{Distinct doors.} A block is the parent of at most two fusions, through its east door
-and (only in column $0$) its south door, and $e_E\ne e_S$. Every down door is the west or north
-door of the child, while every up door is the east or south door of the parent. Two doors in
-different blocks are different edges, and within one block the four doors are pairwise distinct.
-So Definition~\ref{def:gluingdata} is satisfied. Every cycle of block $i$ containing all four of
-its doors contains $\mathcal D_i$, so each block has at least $D(h\times L)$ admissible cycles.
-Theorem~\ref{thm:abstract} gives:
-
-\begin{theorem}\proved\label{thm:knight}
-For $h\ge6$, $q,p\ge1$ and even $L\ge 6$, $N(hq,\,pL)\ge D(h\times L)^{qp}$. Consequently, if
-$h\mid n$ and $L\mid n$, then $N(n)\ge D(h\times L)^{n^2/(hL)}$.
-\end{theorem}
-
-With the exact values of Section~\ref{sec:computation}, Theorem~\ref{thm:knight} gives the two
-bounds of the earlier versions of this note. Theorem~A (Section~\ref{sec:strip}) supersedes them;
-we keep them because they rest only on exact counts, without the strip lemma.
-
-\begin{proposition}\cassisted\label{thm:main}
-For every $n$ divisible by $300$, $N(n)\ge D(6\times 100)^{\,n^2/600}\ge1.942605^{\,n^2}$, where
-$D(6\times100)$ is the $174$-digit integer of Table~\ref{tab:D}.
-\end{proposition}
-
-\begin{proposition}\cassisted\label{thm:mainprime}
-For every $n$ divisible by $420$, $N(n)\ge D(7\times 60)^{\,n^2/420}\ge2.001846^{\,n^2}$, where
-$D(7\times60)$ is the $127$-digit integer of Section~\ref{sec:computation7}.
-\end{proposition}
-
-\begin{proof}[Proof of Propositions~\ref{thm:main} and~\ref{thm:mainprime}]
-Theorem~\ref{thm:knight} with $h=6$, $L=100$: if $300\mid n$ then $6\mid n$ and $100\mid n$, and
-$D(6\times100)\ge 1.942605^{600}$, which we checked by exact integer arithmetic
-($1942605^{600}\le D(6\times100)\cdot10^{3600}$). In the same way with $h=7$, $L=60$: if $420\mid n$
-then $7\mid n$ and $60\mid n$, and $2001846^{420}\le D(7\times60)\cdot10^{2520}$
-(\texttt{verifica\_c\_h7.py}).
-\end{proof}
-
-\begin{remark}
-The rhombi of different fusions are in fact vertex-disjoint here, but the proof does not use
-this. The condition $\ell\ge3$ is what makes the south door $e_S=(h-2,\ell)(h-1,\ell+2)$ fit inside the
-block, since $\ell+2\le L-1=2\ell-1$ requires $\ell\ge3$. The Lean proof for general $h$ (Section~\ref{sec:lean}) uses the hypothesis $h\ge6$. Our counts use
-$\ell=L/2\ge5$.
-\end{remark}
-
-\section{\texorpdfstring{Exact computation of $D(h\times L)$}{Exact computation of D(hxL)}}\label{sec:computation}
-
-\paragraph{Transfer matrix.} Transfer-matrix (frontier) methods for Hamiltonian cycles are
-standard; see Algorithm~E of Knuth~\cite{Knuth8a} and Pettersson~\cite{Pettersson2014}, and,
-for bounds obtained this way, Buchin et al.~\cite{Buchin2007}. The program \texttt{tmE.c} counts Hamiltonian cycles of $K_{h,L}$
-containing a given set of forced edges. It sweeps the board column by column and, within a
-column, edge by edge. Knight edges span at most two columns, so the state records the $3h$
-squares of the last three columns. Each square has a $4$-bit label: degree $0$, degree $2$, or
-degree $1$ as an end of path number $k$ (labels canonically renumbered). One extra bit records
-that a cycle has already been closed. A forced edge has no ``absent'' branch. A square leaving
-the window must have degree $2$, and a cycle may close only once, at the end. Each state carries
-two weights:
-\begin{itemize}
-\item an integer, either modulo $2^{64}$ or, when the environment variable \texttt{PMOD=$p$} is
-set, modulo a prime $p<2^{63}$;
-\item a double-precision weight, renormalized after every column, from which $\ln D$ is
-obtained.
-\end{itemize}
-The integer weights are only ever added, never multiplied, so the computation modulo $p$ is the
-exact count reduced modulo $p$.
-
-\paragraph{Validation} \verified. All of the following were re-run for this note (log
-\texttt{validacao.log}):
-\begin{itemize}
-\item Without forced edges, the program reproduces the known numbers of closed tours of the
-$6\times n$ boards, OEIS A175881~\cite{OEISstrip}, for $1\le n\le19$: exactly for $n\le14$
-(including $N(6)=9862$, $N(6,7)=1\,067\,638$ and $N(6,8)=55\,488\,142$), and modulo $2^{64}$
-together with $\ln N$ to $10^{-9}$ for $15\le n\le19$ (\texttt{confere\_A175881.log}).
-\item \emph{Doors at the position used in the proof.} On the $6\times8$ board, with the four
-doors of Definition~\ref{def:doors} for $L=8$ ($\kappa=L/2=4$), the program gives
-$5\,385\,538$. An independent brute-force program (depth-first search over Hamiltonian cycles,
-no transfer matrix; \texttt{enumR.c}) finds all $55\,488\,142$ tours of the $6\times8$ board,
-of which $5\,385\,538$ contain the four doors (\texttt{enumR\_6x8.log}, $12.8$ hours).
-\item On the $6\times6$ board, with the four doors placed with $\kappa=2$ instead of
-$\kappa=L/2=3$ (that is, $e_N=(0,1)(1,3)$, $e_S=(4,2)(5,4)$), it gives $1228$. This
-agrees with a brute-force count: we enumerated all $9862$ tours of the $6\times6$ board with an
-independent backtracking program and filtered them (\texttt{lema4.log}).
-\item $D(6\times10)=27\,912\,277\,402$ and $D(6\times14)=460\,045\,060\,928\,616\,576$ are below
-$2^{64}$, so the plain run gives them exactly. The CRT reconstruction below reproduces them.
-\item As a sanity check of the gluing construction (not used in the proof), we glued random
-admissible families on a $3\times3$ grid of $6\times6$ blocks (doors with $\kappa=2$). In all $3000$ trials
-the result was a Hamiltonian cycle of $K_{18,18}$, the inverse map recovered the nine blocks,
-and the $3000$ tours were distinct (\texttt{lema4.log}).
-\end{itemize}
-
-\paragraph{Chinese remainder theorem.} Counting modulo several moduli and reconstructing the
-exact value, justified by an upper bound on the number of Hamiltonian cycles, is the method of
-Pettersson~\cite{Pettersson2014}. The script \texttt{crt.py} first runs the program once
-in plain mode, which yields $\ln D$ in floating point and $D\bmod 2^{64}$. It then chooses
-$k=\lceil(\log_2 D+64)/61\rceil$ primes $p_j\in(2^{61},2^{62})$ and runs the program modulo
-each. The $12$ primes in \texttt{primos.txt} were checked prime by a deterministic
-Miller--Rabin test. The script reconstructs the unique $X\in[0,M_0)$, $M_0=\prod_{j\le k}
-p_j$, with $X\equiv D\pmod{p_j}$ for all $j$, and checks $X\equiv D\pmod{2^{64}}$ against the
-plain run. Since the $p_j$ are odd, $X\equiv D$ modulo $2^{64}M_0$.
-
-\paragraph{Range of the reconstruction.} Let $A$ be the adjacency matrix of $K_{6,L}$ and $d_v$
-the degree of $v$. By the Br\'egman--Minc inequality~\cite{Bregman1973},
-$\operatorname{perm}(A)\le\prod_v(d_v!)^{1/d_v}$. (The same cycle-cover relaxation, evaluated exactly,
-gave Schr\"oer and Wegener~\cite{SchroerWegener1998} an upper bound for $N(8)$.) Each undirected Hamiltonian cycle gives two
-permutations $\sigma$ of $V$ with $\sigma(v)$ adjacent to $v$ (its two orientations), so
-\[
-2D(6\times L)\le 2N(6,L)\le\prod_v(d_v!)^{1/d_v}=:B_L .
-\]
-For $L\le40$ we already have $2M>B_L$ with $M=2^{64}M_0$. For $L=60,80,100$ we ran the program modulo
-$1$, $2$ and $3$ further primes $q$ (the next primes below those of \texttt{primos.txt}) and
-checked $X\equiv D\pmod q$. The final modulus $M=2^{64}M_0\prod q$ satisfies $M>B_L$
-(\texttt{extende\_rigor.py}, \texttt{extende\_rigor.log}). Both comparisons are done in exact
-integer arithmetic: $24$ is the least common multiple of the degrees, so
-$B_L^{24}=\prod_v(d_v!)^{24/d_v}$ is an integer, and we check $(2M)^{24}>B_L^{24}$, which gives
-$D\le B_L/2<M$ (the exact comparison $(2M)^{24}>B_L^{24}$ is equivalent to $M>B_L/2$). Hence
-$0\le D<M$ and $0\le X<M$, so $X=D$. Here
-$\log_2 B_L\approx 80,117,173,266,359,544,730,915$ for $L=10,14,20,30,40,60,80,100$
-(\texttt{log2\_bregman.py}, \texttt{log2\_bregman.log}; the field \texttt{log2\_bregman} of the
-\texttt{*\_rigor.json} files stores $\log_2(B_L/2)$).
-
-\paragraph{Additional check.} For every $L$, the floating-point value $\widehat{\ln D}$ of the
-plain run agrees with $\ln X$ to $1.2\cdot10^{-13}$ (Table~\ref{tab:D}). This check is not used
-in the argument above.
-
-\paragraph{The $7\times60$ block.}\label{sec:computation7} The same procedure, with $h=7$, gives
-$D(7\times60)$. The doors of Definition~\ref{def:doors} with $h=7$, $\ell=30$ are
-$(1,0)(3,1)$, $(2,58)(4,59)$, $(0,29)(1,31)$ and $(5,30)(6,32)$, and the run is
-\texttt{tmE 7 60 1 0 3 1 2 58 4 59 0 29 1 31 5 30 6 32}. Lean checks that this list is the set of
-doors in its definition of $D(7\times60)$ (\texttt{audit\_logs/PortasH7L60.lean}). The plain run
-gives $\widehat{\ln D}=291.509469$, about $421$ bits, so \texttt{crt.py} used $8$ primes. Here the
-Br\'egman--Minc bound is larger: $\log_2B=656.7$, while $2^{64}M_0$ has only $560$ bits. We ran
-the program modulo $2$ further primes $q$, checked $X\equiv D\pmod q$ for both, and obtained
-$\log_2M=684.0>\log_2B$, again compared exactly through $(2M)^{24}>B^{24}$. Hence $X=D$:
-$D(7\times60)=39898229046566799048\ldots$ (Appendix~\ref{app:values}), with $127$ digits and $421$ bits. As before, $X\equiv D\pmod{2^{64}}$, and $\ln X$ agrees with
-$\widehat{\ln D}$ to $1.7\cdot10^{-13}$. The per-square value, truncated and checked in integers,
-is $D(7\times60)^{1/420}\ge2.001846$. Each run modulo one prime needs about $4.2$\,GB of memory
-and $2.6$ hours on one core; the whole computation took about $11$ hours with two processes
-(\texttt{passo5\_h7\_L60.log}, \texttt{extende\_rigor\_h7.log}, \texttt{D7x60\_rigor.json}).
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{rrrrl}
-\toprule
-$L$ & digits & bits & $c_L\ge$ & $D(6\times L)$ (exact, or first digits) \\
-\midrule
-10  & 11  & 35  & 1.493126 & 27912277402 \\
-14  & 18  & 59  & 1.622824 & 460045060928616576 \\
-20  & 29  & 95  & 1.727479 & 30870916920446580558379999243 \\
-30  & 47  & 155 & 1.814107 & 36251199727424095399498261416922690197206228710 \\
-40  & 65  & 215 & 1.858990 & $42318756243727409467716072227588\ldots$ \\
-60  & 101 & 335 & 1.904988 & $57711825473765053649037295781713\ldots$ \\
-80  & 137 & 455 & 1.928412 & $78701516415798174844300892458732\ldots$ \\
-100 & 174 & 575 & 1.942605 & $10732510915043956681344093680166\ldots$ \\
-\bottomrule
-\end{tabular}
-\caption{Exact values of $D(6\times L)$ and the per-square bound
-$c_L=D(6\times L)^{1/(6L)}$, truncated (not rounded) to six decimals and verified by exact
-integer arithmetic ($\lfloor 10^6c_L\rfloor^{6L}\le 10^{36L}D<(\lfloor
-10^6c_L\rfloor+1)^{6L}$). Exactness of every value is established as in Section~\ref{sec:computation}. The full integers and their SHA-256
-hashes are in Appendix~\ref{app:values} and in the files \texttt{D6x\{L\}\_exato.json}.}
-\label{tab:D}
-\end{table}
-
-\section{The strip of height 7: proof of Theorem~A}\label{sec:strip}
-
-The exact counts of Section~\ref{sec:computation} stop at $L=100$ for $h=6$ and $L=60$ for
-$h=7$. Theorem~A instead lets $L\to\infty$: it bounds from below the number of cycles of long
-$7\times L$ blocks by a certificate for the transfer matrix of the strip, and then uses the gluing
-theorem with a composite block. In this section the knight's graph has $h$ rows and columns
-$0,1,2,\dots$; columns with negative index are treated as already saturated.
-
-\paragraph{Partial configurations.} For $m\ge0$, a \emph{partial configuration of width $m$} is a set
-$F$ of edges of $K_{h,m}$ such that every square has degree at most $2$ in $F$, every square in the
-columns $0,\dots,m-3$ has degree exactly $2$, and $F$ contains no cycle. Its components are paths
-(or isolated squares), and all squares of degree less than $2$ lie in the columns $m-2$ and $m-1$.
-The \emph{state} of $F$ records the degree ($0$, $1$ or $2$) of each of the $2h$ squares of these two
-columns and which squares of degree $1$ are the two ends of the same path. Let $v_m(s)$ be the number
-of partial configurations of width $m$ with state $s$ ($v_0$ is the indicator of the initial state).
-The edges of $K_{h,m+1}$ that meet column $m$ go only to the columns $m-1$ and $m-2$. Hence $F'$ is a
-partial configuration of width $m+1$ if and only if $F=F'\cap E(K_{h,m})$ is one of width $m$ and the
-new edges satisfy: degrees at most $2$, degree $2$ in column $m-2$, no cycle closed; whether this
-holds, and the state of $F'$, depend only on the state of $F$ and on the new edges. Let $T(s,t)$ be the
-number of sets of new edges that take the state $s$ to the state $t$. Then $T$ is a nonnegative
-integer matrix and $v_{m+1}=v_mT$. A cycle is never closed inside $T$; it is closed only by the
-completion in condition~(c) below.
-
-\paragraph{Doors of a strip.} For $h=7$ and $w\ge4$ let $e_W=(1,0)(3,1)$ and $e_E=(2,w-2)(4,w-1)$ be
-the west and east doors of $K_{7,w}$ (Definition~\ref{def:doors}), and let $\mathrm{LR}(w)$ be the
-number of Hamiltonian cycles of $K_{7,w}$ that contain both. Let $v'_m(s)$ count the partial
-configurations of width $m$ with state $s$ that contain $e_W$. For $m\ge2$ the new edges of the step
-$m\to m+1$ meet column $m\ge2$, while $e_W$ joins the columns $0$ and $1$; so $v'_{m+1}=v'_mT$
-for $m\ge2$, with the same matrix $T$.
-
-\begin{lemma}[strip lemma with doors]\label{lem:strip}
-Let $h=7$. Let $x\ge0$ be an integer vector with finite support $S$, let $\mu>0$, and let
-$a\ge2$, $b\ge1$ be integers such that
-\begin{enumerate}
-\item[(a$'$)] $v'_a(s)\ge1$ for every $s\in S$;
-\item[(b)] $(xT^2)(s)\ge\mu\,x(s)$ for every $s\in S$;
-\item[(c$'$)] there are $s_0\in S$ with $x(s_0)>0$ and a set $C_0$ of edges, each of which meets one of
-$b$ new columns, such that for every $m\ge2$ and every partial configuration $F$ of width $m$ with
-state $s_0$, the set $F\cup C_0^{(m)}$ is a Hamiltonian cycle of $K_{7,m+b}$ that contains the east
-door of $K_{7,m+b}$; here $C_0^{(m)}$ is $C_0$ placed with its new columns at $m,\dots,m+b-1$.
-\end{enumerate}
-Then $\mathrm{LR}(a+2k+b)\ge\bigl(x(s_0)/\max x\bigr)\,\mu^k$ for every $k\ge0$.
-\end{lemma}
-
-\begin{proof}
-By (a$'$), $v'_a\ge x/\max x$ entrywise (on $S$, $v'_a(s)\ge1\ge x(s)/\max x$; outside $S$, $x=0$).
-Multiplication by the nonnegative matrix $T$ preserves entrywise inequalities, and by (b) and
-induction $xT^{2k}\ge\mu^kx$. Hence $v'_{a+2k}=v'_aT^{2k}\ge(\mu^k/\max x)\,x$, and in particular
-$v'_{a+2k}(s_0)\ge\mu^kx(s_0)/\max x$. Each configuration $F$ counted by $v'_{a+2k}(s_0)$ contains
-$e_W$, and by (c$'$) $F\cup C_0^{(a+2k)}$ is a Hamiltonian cycle of $K_{7,a+2k+b}$ that contains $e_W$
-and $e_E$. The map $F\mapsto F\cup C_0^{(a+2k)}$ is injective, because every edge of $C_0^{(a+2k)}$ meets
-a new column and no edge of $F$ does.
-\end{proof}
-
-Condition (c$'$) is checked on a single configuration. Contract each path of $F$ to one edge between
-its ends: the ends and the degrees in the last two columns are given by $s_0$, all other squares of
-$F$ have degree $2$, and the edges of $C_0^{(m)}$ meet only the last two old columns and the new ones.
-So whether $F\cup C_0^{(m)}$ is a Hamiltonian cycle depends only on $s_0$, and the east door is an
-edge of $C_0^{(m)}$. This is the observation behind any transfer-matrix count; it is also why the
-same edges $C_0$, translated, serve every $m$.
-
-\paragraph{The certificate.} Take $h=7$. The program \texttt{lbx.c} iterates the vector of a strip
-of height $7$ in floating point, starting from the initial state, and keeps all states (no
-truncation); the support of the vector at column $30$ is the set $S$ of $16\,126\,879$ states. After
-$60$ columns the iteration has converged (the minimum and maximum of $(xT^2)(s)/x(s)$ differ by a
-relative $1.4\cdot10^{-12}$), and \texttt{arredonda.py} rounds the vector to integers $x(s)\ge1$ on
-$S$ with $\max x=2^{40}$, discarding no state. A separate program, \texttt{checador.c}, written
-without copying \texttt{lbx.c}, then checks condition~(b) for $\mu=P/Q=32\,158\,956\,904/10^6$ in the
-form $Q\cdot(xT^2)(s)\ge P\cdot x(s)$ in exact $128$-bit integer arithmetic with an overflow test on
-every operation: all $16\,126\,879$ states pass (the smallest ratio is $32159.1165$). The checker
-builds a column square by square and stores the state as the partner of each path end, unlike
-\texttt{lbx.c}, which works edge by edge with canonical labels. Its dynamics was validated against
-known counts ($N(3\times10)$, $N(3\times12)$, $N(5\times n)$ for $n=6,8,10,12$, $N(6\times n)$ for
-$5\le n\le9$, and $N(7\times6)$ and $N(7\times8)=34\,524\,432\,316$, the last two on the same machine
-as the certificate), and with $\mu$ above the spectral value it rejects
-every state of the height-$5$ certificate. The certificate file ($16\,126\,879$ states,
-SHA-256 \texttt{9367fd6d\ldots 1433c}) was produced and checked on a Kaggle notebook ($4$ cores,
-$32$\,GB); it is not in the repository, but its hash and the logs are, and the notebook regenerates it.
-
-\paragraph{Proof of Theorem~A.} We write $s^*=\texttt{0003132001111112}$ for a state of $S$ (in the
-encoding of the logs).
-
-\emph{Step 1: $\mathrm{LR}(42+2k)\ge0.228\,\mu^k$.} We apply Lemma~\ref{lem:strip} with $a=38$, $b=4$,
-$s_0=s^*$.
-
-(a$'$) Let $\sigma$ be the reflection of the rows, $r\mapsto6-r$. It is an automorphism of $K_{7,m}$
-that preserves columns, so it acts on states and $T(\sigma s,\sigma t)=T(s,t)$. (i)~An explicit
-closed tour $W_1$ of $K_{7,34}$, checked by an independent Python program
-(\texttt{confere\_passeio.py}), has a prefix of width $30$ whose state is $s^*$, and this prefix
-contains the edge $(3,1)(5,0)$; its reflection is a partial configuration of width $30$ that contains
-$e_W=(1,0)(3,1)$ and has state $\sigma(s^*)$. So $v'_{30}(\sigma(s^*))\ge1$. (ii)~Let $A_0=\{s^*\}$
-and $A_{j+1}=\{t\in S:(e_{A_j}T^2)(t)>0\}$, where $e_{A_j}$ is the indicator of $A_j$. The checker
-finds $|A_1|=17\,459$, $|A_2|=5\,358\,893$, $|A_3|=15\,997\,965$ and $A_4=S$. (iii)~$\sigma(S)=S$:
-for each of the $16\,126\,879$ states $s\in S$ the program \texttt{portas.c}, which includes
-\texttt{checador.c} unchanged, computes $\sigma(s)$ and finds it in $S$ ($4883$ states are fixed by
-$\sigma$); its action on states was tested against states recomputed from the edges of $W_1$ and of its
-reflection in all $64$ prefixes (\texttt{testa\_reflexao.py}). By (iii) and the symmetry of $T$, the
-sets $A'_j$ defined from $\sigma(s^*)$ as in (ii) are $\sigma(A_j)$, so $A'_4=\sigma(S)=S$. Every
-$t\in A'_j$ is reached from $\sigma(s^*)$ in $2j$ columns, that is, $(e_{\sigma(s^*)}T^{2j})(t)\ge1$.
-With (i), $v'_{38}(t)\ge(v'_{30}T^8)(t)\ge1$ for every $t\in S$.
-
-(b) is the certificate.
-
-(c$'$) A second explicit closed tour $W_2$ of $K_{7,34}$ has a prefix of width $30$ with state $s^*$,
-and the edges of $W_2$ that meet its last four columns contain the east door $(2,32)(4,33)$. This is
-checked by \texttt{confere\_passeio.py}, which also reads $x(s^*)=250\,762\,907\,416$ from the
-certificate. Let $C_0$ be these edges.
-
-Lemma~\ref{lem:strip} gives
-$\mathrm{LR}(42+2k)\ge\mu^k\cdot250\,762\,907\,416/2^{40}\ge0.228\,\mu^k$.
-
-\emph{Step 2: a composite block.} Let $a=42+2k$, $L=2a+60=144+4k$ and $\ell=L/2=a+30$. Place side
-by side, in the columns $[0,a)$, $[a,a+60)$ and $[a+60,L)$ of $K_{7,L}$, a cycle $F_1$ counted by
-$\mathrm{LR}(a)$, a cycle $F_2$ counted by $D(7\times60)$, and a cycle $F_3$ counted by
-$\mathrm{LR}(a)$. Apply two fusions (Lemma~\ref{lem:fusion}), in this order: first remove the east
-door $(2,a-2)(4,a-1)$ of $F_1$ and the west door $(1,a)(3,a+1)$ of $F_2$ and add $(2,a-2)(1,a)$ and
-$(4,a-1)(3,a+1)$; then remove the east door $(2,a+58)(4,a+59)$ of $F_2$ and the west door
-$(1,a+60)(3,a+61)$ of $F_3$ and add $(2,a+58)(1,a+60)$ and $(4,a+59)(3,a+61)$. All four added
-edges are knight moves of displacement $(\mp1,2)$, and the edge removed in the second fusion is
-still present, because the first fusion removed a different edge of $F_2$. The result is a
-Hamiltonian cycle of $K_{7,L}$. It contains the four doors of $K_{7,L}$: the west door is that of
-$F_1$, the east door $(2,L-2)(4,L-1)$ is that of $F_3$, and the north and south doors
-$(0,\ell-1)(1,\ell+1)=(0,a+29)(1,a+31)$ and $(5,\ell)(6,\ell+2)=(5,a+30)(6,a+32)$ are those of
-$F_2$ (with $\kappa=30$) translated by $a$; none of them was removed. The map
-$(F_1,F_2,F_3)\mapsto$ result is injective by the recovery formulas of Lemma~\ref{lem:fusion}. Hence
-\[
-D(7\times L)\;\ge\;\mathrm{LR}(a)^2\,D(7\times60)\;\ge\;(0.228\,\mu^k)^2 ,
-\]
-using $D(7\times60)\ge1$: an explicit closed tour of $K_{7,60}$ through its four doors is checked by
-\texttt{confere\_passeio.py}, and the exact value of Section~\ref{sec:computation7} also gives it.
-
-\emph{Step 3: gluing.} By Theorem~\ref{thm:knight} with $h=7$ and $\ell=a+30\ge3$,
-$N(n)\ge D(7\times L)^{n^2/(7L)}$ for every $n>0$ divisible by $7$ and by $L$. In Lean this is
-\lean{knight\_gluing\_bound\_square\_H}.
-
-\emph{Step 4: the limit.} For fixed $k$ this holds for infinitely many $n$, so
-$\limsup_nN(n)^{1/n^2}\ge(0.228^2\mu^{2k})^{1/(7(144+4k))}$, and the right-hand side tends to
-$\mu^{2k/(28k)}=\mu^{1/14}$ as $k\to\infty$. Finally $\mu^{1/14}\ge\LOWERBEST$, checked in integers:
-$2098698^{14}\cdot10^6\le32\,158\,956\,904\cdot10^{84}<2098699^{14}\cdot10^6$
-(\texttt{cota\_decimal.py}, \texttt{resultados/decimais.txt}). \qed
-
-\begin{remark}\label{rem:stripstatus}
-What each part rests on. The gluing and fusion lemmas are formalized in Lean
-(Section~\ref{sec:lean}). Lemma~\ref{lem:strip} and Step~2 are proved by hand above and are not
-formalized; Section~\ref{sec:lean} gives a formalized route, through Theorem~B, that does not need them.
-Condition~(b) and the sets $A_j$ were computed by \texttt{checador.c} on Kaggle and were not
-repeated locally (they need more memory than the local machine allows); $\sigma(S)=S$, the tours
-$W_1$, $W_2$ and the $7\times60$ tour were checked locally. A second human reader should look at the
-function of \texttt{checador.c} that enumerates the new edges of a column, which is the model of $T$.
-The proof of Theorem~A in this section does not use the frame of Section~\ref{sec:frame}.
-\end{remark}
-
-The value $\mu$ is the square of the growth rate of the strip over one column, up to rounding:
-the floating-point iteration gives $(xT^2)/x\approx32159.1177$, and $32159.1177^{1/14}\approx2.098699$.
-So, with height $7$, Theorem~A reaches the growth rate of the strip itself. The same pipeline with
-height $8$ and $10^7$ of the states gives only about $2.022$ (in floating point, not certified); see
-Section~\ref{sec:discussion}.
-
-\section{Existence of the limit: proof of Theorem~B}\label{sec:frame}
+\section{Existence of the limit: proof of Theorem~\ref{thm:one}}\label{sec:frame}
 
 In this section the pieces are rectangles of the $n\times n$ board, written as half-open products of
 row and column intervals; ``a piece ends at $a$'' along a line means that its last row (or column) is
@@ -1026,7 +687,7 @@ the other pieces have $N(P)\ge1$. If $N(h\times L)=0$ the last claim is trivial;
 $N(n)^{1/n^2}\ge N(h\times L)^{(n-28-2h)(n-46-2L)/(hLn^2)}\to N(h\times L)^{1/(hL)}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~B]
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
 Let $s=\sup_{h,L\ge6}N(h\times L)^{1/(hL)}$, which is finite: each square chooses two of at most
 eight edges, so $N(h\times L)\le28^{hL}$. For $h,L\ge6$ with $hL$ even,
 transpose if necessary so that $L$ is even ($N(h\times L)=N(L\times h)$); Theorem~\ref{thm:framebound}
@@ -1037,149 +698,123 @@ squares lies between the two.
 \end{proof}
 
 This is the usual Fekete argument with a boundary error: the frame has constant width, so the
-squares outside the blocks are a fraction $O(1/n)$ of the board. Theorem~A combined with Theorem~B
-gives Corollary~AB. Theorem~B alone does not give a numerical bound: it needs a lower bound for some
+squares outside the blocks are a fraction $O(1/n)$ of the board. Theorem~\ref{thm:one} alone does not
+give a numerical bound: it needs a lower bound for some
 $N(h\times L)$, and $N(h\times L)\ge D(h\times L)$ with the exact values of
-Section~\ref{sec:computation} gives $c\ge2.001846$, which Theorem~A improves.
+Section~\ref{sec:computation} gives $c\ge2.001846$, which Theorem~\ref{thm:two} improves
+(Section~\ref{sec:strip}); with Theorems~\ref{thm:two} and~\ref{thm:three} it gives
+Corollary~\ref{cor:main}.
 
-\section{Formal verification}\label{sec:lean}
+\section{The strip of height 7: proof of Theorem~\ref{thm:two}}\label{sec:strip}
 
-Sections~\ref{sec:defs}--\ref{sec:knight} and Theorem~B (Section~\ref{sec:frame}) are formalized in
-Lean~4 (v4.16.0) with Mathlib (v4.16.0, commit \texttt{a6276f4}). The gluing theorem is in six files in \texttt{KnightTour/Gluing/}: \texttt{Switch}, \texttt{Fuse}, \texttt{Tree},
-\texttt{Map}, \texttt{Knight} and \texttt{KnightH} (\texttt{.lean}). \texttt{Knight.lean} treats height $6$ and \texttt{KnightH.lean}
-any height $h\ge6$. Theorem~B is in the files \texttt{KnightTour/TeoremaB/*}, which use the gluing files unchanged, and the strip in
-\texttt{KnightTour/TeoremaA/*}. All these files contain no \texttt{sorry}, no new axioms and no
-\texttt{native\_decide}. \texttt{\#print axioms} reports only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound} for every theorem. The correspondence is:
+Theorem~\ref{thm:one} gives $c\ge N(h\times w)^{1/(hw)}$ for every $h,w\ge6$, so a lower bound for the
+number of \emph{all} closed tours of long strips is enough; no doors are needed. We bound the number of
+closed tours of $7\times w$ boards, as $w\to\infty$, by a certificate for the transfer matrix of the
+strip. In this section the knight's graph has $h$ rows and columns
+$0,1,2,\dots$; columns with negative index are treated as already saturated.
 
-\begin{center}
-\small
-\begin{tabular}{ll}
-\toprule
-statement & Lean name \\
-\midrule
-Definition~\ref{def:ham} & \lean{IsHamOn} \\
-Lemma~\ref{lem:bridge} & \lean{reach\_erase\_of\_even} \\
-Lemma~\ref{lem:fusion} & \lean{fuse\_isHamOn}, \lean{recoverLeft\_switch}, \lean{recoverRight\_switch} \\
-Definition~\ref{def:gluingdata} & \lean{GluingData} \\
-Lemma~\ref{lem:tree} & \lean{GluingData.glue\_inv}, \lean{GluingData.glue\_isHamOn} \\
-Lemma~\ref{lem:inj} & \lean{GluingData.glue\_injective} \\
-Theorem~\ref{thm:abstract} & \lean{GluingData.card\_ham\_ge} \\
-Definition~\ref{def:doors} & \lean{fourDoors}, \lean{Dblock} \\
-Theorem~\ref{thm:knight} ($h=6$) & \lean{knight\_gluing\_bound}, \lean{knight\_gluing\_bound\_square} \\
-Theorem~\ref{thm:knight} ($h\ge6$) & \lean{knight\_gluing\_bound\_H}, \lean{knight\_gluing\_bound\_square\_H} \\
-Proposition~\ref{thm:mainprime} (gluing part) & \lean{knight\_gluing\_bound\_h7\_L60} \\
-Theorem~A, Step~3 & \lean{knight\_gluing\_bound\_square\_H} ($H=7$, $l=a+30$) \\
-\midrule
-Theorem~\ref{thm:abstract}, product form & \lean{GluingData.card\_ham\_ge\_prod} \\
-Lemmas~\ref{lem:corner}, \ref{lem:cuts}, \ref{lem:uniq} & \lean{corner\_mem}, \lean{exists\_quad}, \lean{quad\_unique} \\
-Lemma~\ref{lem:partition} & \lean{tiling\_bound} \\
-The construction; it is a partition & \lean{exists\_frame}; \lean{Frame.isTiling} \\
-Lemma~\ref{lem:frame} & \lean{Frame.connected} \\
-Theorem~\ref{thm:framebound} & \lean{frame\_bound} \\
-Theorem~B & \lean{teoremaB} \\
-Explicit bounds (Section~\ref{sec:discussion}) & \lean{cota\_superior\_sup}, \lean{cota\_superior\_explicita}, \\
- & \lean{cota\_explicita\_7\_60} \\
-\midrule
-Strip without doors & \lean{v\_passo}; \lean{v\_fecha} \\
-Certificate $\Rightarrow c\ge\mu^{1/(2h)}$ & \lean{cota\_faixa}, \lean{cota\_faixa\_limite} \\
-Theorem~A, given certificate & \lean{teoremaA} \\
-\midrule
-Sanity checks of the definitions & \lean{board\_adj\_iff}, \lean{isHamOn\_iff}, \lean{nham\_6\_6\_pos}, \\
- & \lean{one\_le\_limite}, \lean{nham\_7\_7} \\
-\bottomrule
-\end{tabular}
-\end{center}
+\paragraph{Partial configurations.} For $m\ge0$, a \emph{partial configuration of width $m$} is a set
+$F$ of edges of $K_{h,m}$ such that every square has degree at most $2$ in $F$, every square in the
+columns $0,\dots,m-3$ has degree exactly $2$, and $F$ contains no cycle. Its components are paths
+(or isolated squares), and all squares of degree less than $2$ lie in the columns $m-2$ and $m-1$.
+The \emph{state} of $F$ records the degree ($0$, $1$ or $2$) of each of the $2h$ squares of these two
+columns and which squares of degree $1$ are the two ends of the same path. Let $v_m(s)$ be the number
+of partial configurations of width $m$ with state $s$ ($v_0$ is the indicator of the initial state).
+The edges of $K_{h,m+1}$ that meet column $m$ go only to the columns $m-1$ and $m-2$. Hence $F'$ is a
+partial configuration of width $m+1$ if and only if $F=F'\cap E(K_{h,m})$ is one of width $m$ and the
+new edges satisfy: degrees at most $2$, degree $2$ in column $m-2$, no cycle closed; whether this
+holds, and the state of $F'$, depend only on the state of $F$ and on the new edges. Let $T(s,t)$ be the
+number of sets of new edges that take the state $s$ to the state $t$. Then $T$ is a nonnegative
+integer matrix and $v_{m+1}=v_mT$. A cycle is never closed inside $T$; it is closed only by the
+completion in condition~(c) below.
 
-The final statement of the gluing part reads
-\begin{verbatim}
-theorem knight_gluing_bound_square (n l : ℕ) (hl : 3 ≤ l) (hn : 0 < n)
-    (h6 : 6 ∣ n) (hL : 2 * l ∣ n) :
-    Dblock l hl ^ (n * n / (6 * (2 * l))) ≤ Nham n n
-\end{verbatim}
-where \lean{Nham n n} is the number of edge sets \lean{F} with
-\lean{IsHamOn (board n n) univ F}. For Proposition~\ref{thm:mainprime} the statement is
-\begin{verbatim}
-theorem knight_gluing_bound_h7_L60 (n : ℕ) (hn : 0 < n) (h420 : 420 ∣ n) :
-    DblockH 7 30 _ _ ^ (n * n / 420) ≤ Nham n n
-\end{verbatim}
-and the door set used in \lean{DblockH 7 30} is checked by \texttt{decide} to equal the list
-passed to \texttt{tmE} (\texttt{audit\_logs/PortasH7L60.lean}).
+\begin{lemma}[strip lemma]\label{lem:strip0}
+Let $x\ge0$ be an integer vector with finite support $S$, let $\mu>0$, and let
+$a\ge2$, $b\ge1$ be integers such that
+\begin{enumerate}
+\item[(a)] $v_a(s)\ge1$ for every $s\in S$;
+\item[(b)] $(xT^2)(s)\ge\mu\,x(s)$ for every $s\in S$;
+\item[(c)] there are $s_0\in S$ with $x(s_0)>0$ and a set $C_0$ of edges, each of which meets one of
+$b$ new columns, such that for every $m\ge2$ and every partial configuration $F$ of width $m$ with
+state $s_0$, the set $F\cup C_0^{(m)}$ is a Hamiltonian cycle of $K_{h,m+b}$; here $C_0^{(m)}$ is $C_0$
+placed with its new columns at $m,\dots,m+b-1$.
+\end{enumerate}
+Then $N(h\times(a+2k+b))\ge\bigl(x(s_0)/\max x\bigr)\,\mu^k$ for every $k\ge0$.
+\end{lemma}
 
-\paragraph{Theorem~B in Lean.} The statement has no hypotheses:
-\begin{verbatim}
-theorem teoremaB :
-    BddAbove (Set.range fun p : Rect6 => rate p.1.1 p.1.2) ∧
-    Tendsto (fun k : ℕ => rate (2 * k) (2 * k)) atTop
-      (𝓝 (⨆ p : Rect6, rate p.1.1 p.1.2)) ∧
-    (⨆ p : Rect6, rate p.1.1 p.1.2) = ⨆ m : Even6, rate m.1 m.1
-\end{verbatim}
-Here \lean{rate h w} is the real number $N(h\times w)^{1/(hw)}$, with \lean{Nham h w} for
-$N(h\times w)$; \lean{Rect6} is the set of pairs $(h,L)$ with $h,L\ge6$, and \lean{Even6} the set of
-even $m\ge6$. The first clause says that the suprema are finite; it is needed because Lean assigns the
-value $0$ to the supremum of an unbounded set of reals. The formal proof follows
-Section~\ref{sec:frame}, with three differences. It proves the case of Schwenk's theorem that the
-construction needs (sides at least $6$, one of them even; \lean{filler\_exists}), by induction from
-$18$ explicit tours checked by the kernel, instead of citing it. It shows that
-$n_0(h,L)=46+2h+2L$ is enough in Theorem~\ref{thm:framebound}. And it uses a weaker upper bound for
-$N(h\times L)$ than $28^{hL}$, only to know that the supremum is finite.
+\begin{proof}
+By (a), $v_a\ge x/\max x$ entrywise (on $S$, $v_a(s)\ge1\ge x(s)/\max x$; outside $S$, $x=0$).
+Multiplication by the nonnegative matrix $T$ preserves entrywise inequalities, and by (b) and
+induction $xT^{2k}\ge\mu^kx$. Hence $v_{a+2k}=v_aT^{2k}\ge(\mu^k/\max x)\,x$, and in particular
+$v_{a+2k}(s_0)\ge\mu^kx(s_0)/\max x$. By (c), $F\cup C_0^{(a+2k)}$ is a Hamiltonian cycle of
+$K_{h,a+2k+b}$ for each configuration $F$ counted by $v_{a+2k}(s_0)$. The map $F\mapsto F\cup C_0^{(a+2k)}$
+is injective, because every edge of $C_0^{(a+2k)}$ meets a new column and no edge of $F$ does.
+\end{proof}
 
-The proof is checked by the Lean kernel; what a reader still has to check is that the Lean statement
-and the definitions \lean{board}, \lean{IsHamOn} and \lean{Nham} say what Theorem~B says (see
-\texttt{Sanidade.lean}: \lean{board\_adj\_iff}, \lean{isHamOn\_iff}, \lean{nham\_6\_6\_pos}). These
-three lemmas say that two squares are adjacent exactly when their row and column differences are $1$
-and $2$ in some order; that \lean{Nham} counts the sets of edges of the board with degree $2$ at every
-square and connected graph; and, by an explicit tour, that $N(6\times6)\ge1$, so that the limit is at
-least $1$ (\lean{one\_le\_limite}) and the statement is not empty.
+Condition (c) is checked on a single configuration. Contract each path of $F$ to one edge between
+its ends: the ends and the degrees in the last two columns are given by $s_0$, all other squares of
+$F$ have degree $2$, and the edges of $C_0^{(m)}$ meet only the last two old columns and the new ones.
+So whether $F\cup C_0^{(m)}$ is a Hamiltonian cycle depends only on $s_0$. This is the observation behind any transfer-matrix count; it is also why the
+same edges $C_0$, translated, serve every $m$.
 
-\paragraph{Theorem~A in Lean, given the certificate.} Theorem~B gives $c\ge N(7\times w)^{1/(7w)}$ for
-every $w\ge6$, so a lower bound for the number of \emph{all} closed tours of long strips is enough:
-neither the doors nor the composite block of Section~\ref{sec:strip} is needed. The formal statement is
-\begin{verbatim}
-theorem teoremaA {a b : ℕ} (hab : 4 ≤ a + b)
-    (K : Certificado 7 a b 32158956904 1000000) :
-    (2.098698 : ℝ) ≤ ⨆ p : Rect6, rate p.1.1 p.1.2
-\end{verbatim}
-and by \lean{teoremaB} the right-hand side is $c$. A \lean{Certificado h a b P Q} is a vector $x\ge0$ of
-integers on the states, with (a)~every state of its support reached at width $a+2$;
-(b)~$Q\,(xT^2)(t)\ge P\,x(t)$ for every state $t$; and (c)~a state of the support that a fixed set of
-edges in $b$ new columns closes into a single cycle. The matrix $T$ is defined in Lean
-(\texttt{TeoremaA/Defs.lean}) from the sets of new edges, as in Section~\ref{sec:strip}, and the lemmas
-\lean{v\_passo} and \lean{v\_fecha} prove that it counts what it should. The existence of the
-certificate is a \emph{hypothesis} of the formal theorem. The computation of Section~\ref{sec:strip}
-supplies it outside Lean, with $a=36$ and $b=4$: (b) and $A_4=S$ are outputs of \texttt{checador.c}, and
-the tours $W_1$ and $W_2$ give the starting state $s^*$ at width $30$ and its completion. So what a reader has
-to check for this route is the statement, the definition of \lean{Certificado}, and that
-\texttt{checador.c} computes with the same $T$. As a test of the definitions, a literal transcription of them in Python
-gives the known values of $N(3\times10)$, $N(3\times12)$, $N(3\times14)$, $N(5\times6)$ and
-$N(5\times8)$ (\texttt{testa\_T.py}).
+\paragraph{The certificate.} Take $h=7$. The program \texttt{lbx.c} iterates the vector of a strip
+of height $7$ in floating point, starting from the initial state, and keeps all states (no
+truncation); the support of the vector at column $30$ is the set $S$ of $16\,126\,879$ states. After
+$60$ columns the iteration has converged (the minimum and maximum of $(xT^2)(s)/x(s)$ differ by a
+relative $1.4\cdot10^{-12}$), and \texttt{arredonda.py} rounds the vector to integers $x(s)\ge1$ on
+$S$ with $\max x=2^{40}$, discarding no state. A separate program, \texttt{checador.c}, written
+without copying \texttt{lbx.c}, then checks condition~(b) for $\mu=P/Q=32\,158\,956\,904/10^6$ in the
+form $Q\cdot(xT^2)(s)\ge P\cdot x(s)$ in exact $128$-bit integer arithmetic with an overflow test on
+every operation: all $16\,126\,879$ states pass (the smallest ratio is $32159.1165$). The checker
+builds a column square by square and stores the state as the partner of each path end, unlike
+\texttt{lbx.c}, which works edge by edge with canonical labels. Its dynamics was validated against
+known counts ($N(3\times10)$, $N(3\times12)$, $N(5\times n)$ for $n=6,8,10,12$, $N(6\times n)$ for
+$5\le n\le9$, and $N(7\times6)$ and $N(7\times8)=34\,524\,432\,316$, the last two on the same machine
+as the certificate), and with $\mu$ above the spectral value it rejects
+every state of the height-$5$ certificate. The certificate file ($16\,126\,879$ states,
+SHA-256 \texttt{9367fd6d\ldots 1433c}) was produced and checked on a Kaggle notebook ($4$ cores,
+$32$\,GB); it is not in the repository, but its hash and the logs are, and the notebook regenerates it.
 
-\paragraph{Related formalization.} Koller~\cite{Koller2022} formalized in Isabelle/HOL the
-existence of knight's tours on all large enough boards, following Cull and De~Curtins, and
-corrected two errors of the original proof. That development is about existence; ours is about
-counting. Existence enters ours only through the pieces of the frame (\lean{filler\_exists}).
+\paragraph{Proof of Theorem~\ref{thm:two}.} We write $s^*=\texttt{0003132001111112}$ for a state of
+$S$ (in the encoding of the logs), and apply Lemma~\ref{lem:strip0} with $h=7$, $a=38$, $b=4$,
+$s_0=s^*$.
 
-\paragraph{What is not formalized.}
-\begin{itemize}
-\item The values of $D(6\times L)$ and $D(7\times60)$. Lean defines them (\lean{Dblock},
-\lean{DblockH}) but does not compute them; the integer comes from the computation of Section~\ref{sec:computation}. A kernel
-evaluation is far out of reach. Lean's \texttt{native\_decide} would only move the trust to the
-compiler, so we did not use it, not even for the $6\times6$ validation value $1228$.
-\item The equivalence between Definition~\ref{def:ham} and Mathlib's
-\lean{Walk.IsHamiltonianCycle}. This is the standard fact that a finite connected $2$-regular
-graph is a cycle. We state the result for edge sets, which is also what the program counts.
-\item The final arithmetic $D(6\times100)\ge1.942605^{600}$ and $D(7\times60)\ge2.001846^{420}$.
-These are exact integer comparisons, done in Python (\texttt{verifica\_c.py},
-\texttt{verifica\_c\_h7.py}).
-\item In Theorem~A: the certificate and the finite checks of Step~1, which are the hypothesis of
-\lean{teoremaA}. Also the route of Section~\ref{sec:strip} that avoids Theorem~B: the version of the strip
-lemma with doors (Lemma~\ref{lem:strip}) and the composite block of Step~2 (only the fusion of two
-cycles inside it is the Lean lemma \lean{fuse\_isHamOn}).
-\item Theorem~C (Section~\ref{sec:upper}) and its certificates. Hence the numerical bounds of
-Corollary~AB are not in Lean; only the existence of $c$ and its value as a supremum are.
-\end{itemize}
+(a) An explicit closed tour $W_1$ of $K_{7,34}$ has a prefix of width $30$ whose state is $s^*$, so
+$v_{30}(s^*)\ge1$; this is checked by an independent Python program, \texttt{confere\_passeio.py}. Let $A_0=\{s^*\}$ and $A_{j+1}=\{t\in S:(e_{A_j}T^2)(t)>0\}$, where $e_{A_j}$ is the
+indicator of $A_j$. The checker finds $|A_1|=17\,459$, $|A_2|=5\,358\,893$, $|A_3|=15\,997\,965$ and
+$A_4=S$. Every $t\in A_j$ is reached from $s^*$ in $2j$ columns, that is,
+$(e_{s^*}T^{2j})(t)\ge1$. Hence $v_{38}(t)\ge(v_{30}T^8)(t)\ge1$ for every $t\in S$.
 
-\section{An upper bound}\label{sec:upper}
+(b) is the certificate.
+
+(c) A second explicit closed tour $W_2$ of $K_{7,34}$ has a prefix of width $30$ with state $s^*$;
+let $C_0$ be the edges of $W_2$ that meet its last four columns. This is checked by
+\texttt{confere\_passeio.py}, which also reads $x(s^*)=250\,762\,907\,416$ from the certificate.
+
+Lemma~\ref{lem:strip0} gives
+$N(7\times(42+2k))\ge\mu^k\cdot250\,762\,907\,416/2^{40}\ge0.228\,\mu^k$ for every $k\ge0$. By
+Theorem~\ref{thm:one}, $c\ge N(7\times(42+2k))^{1/(7(42+2k))}\ge(0.228\,\mu^k)^{1/(7(42+2k))}$, and the
+right-hand side tends to $\mu^{1/14}$ as $k\to\infty$. Finally $\mu^{1/14}\ge\LOWERBEST$, checked in
+integers: $2098698^{14}\cdot10^6\le32\,158\,956\,904\cdot10^{84}<2098699^{14}\cdot10^6$
+(\texttt{cota\_decimal.py}, \texttt{resultados/decimais.txt}). \qed
+
+\begin{remark}\label{rem:strip0status}
+What this proof rests on. Theorem~\ref{thm:one} and the passage from a certificate to $c\ge\mu^{1/(2h)}$,
+through Lemma~\ref{lem:strip0}, are formalized in Lean (\lean{v\_passo}, \lean{v\_fecha},
+\lean{cota\_faixa}, \lean{cota\_faixa\_limite}, \lean{teoremaA}; Section~\ref{sec:lean}); the
+certificate is a hypothesis there. Condition~(b) and the sets $A_j$ were computed by
+\texttt{checador.c} on Kaggle and were not repeated locally (they need more memory than the local
+machine allows); the tours $W_1$ and $W_2$ were checked locally. A second human reader should look at
+the function of \texttt{checador.c} that enumerates the new edges of a column, which is the model of $T$.
+\end{remark}
+
+The value $\mu$ is the square of the growth rate of the strip over one column, up to rounding:
+the floating-point iteration gives $(xT^2)/x\approx32159.1177$, and $32159.1177^{1/14}\approx2.098699$.
+So, with height $7$, Theorem~\ref{thm:two} reaches the growth rate of the strip itself. The same pipeline with
+height $8$ and $10^7$ of the states gives only about $2.022$ (in floating point, not certified); see
+Section~\ref{sec:discussion}.
+
+\section{An upper bound: proof of Theorem~\ref{thm:three}}\label{sec:upper}
 
 \paragraph{Generic bounds} \proved. Kyek, Parberry and Wegener observed $N(n)\le4^{n^2}$~\cite{KPW1997}.
 Since the knight's graph is bipartite, a better generic bound follows from the argument of Feder
@@ -1385,20 +1020,493 @@ row $9$: \texttt{cotasup\_omp.c} on Kaggle (V6), checked again in integers (V7).
 \label{tab:upper}
 \end{table}
 
-\paragraph{The gap.} Theorems~A and~C give
+\paragraph{The gap.} Theorems~\ref{thm:two} and~\ref{thm:three} give
 \[
 \LOWERBEST\;\le\;\limsup_{n\to\infty}N(n)^{1/n^2}\;\le\;\UPPERBEST ,
 \]
-and with Theorem~B the same interval contains $c=\lim_{n\text{ even}}N(n)^{1/n^2}$ (Corollary~AB).
+and by Theorem~\ref{thm:one} the same interval contains $c=\lim_{n\text{ even}}N(n)^{1/n^2}$ (Corollary~\ref{cor:main}).
 \begin{corollary}\cassisted\label{cor:pi}
 $\limsup_{n\to\infty}N(n)^{1/n^2}\le\UPPERBEST<\pi$ (row $m=9$ of Table~\ref{tab:upper}, checks V6 and V7).
 \end{corollary}
 \noindent The number $\pi$ plays no role in the proof; the comparison only places the bound.
 On the upper side, most of the remaining gap comes from steps~1 and~4: the bound counts
 $2$-factors, not tours, and the maximum over the upper cut is taken square by square. The bound
-improves with $m$, but the memory grows like $3^{2m+1}$. On the lower side, Theorem~A already
+improves with $m$, but the memory grows like $3^{2m+1}$. On the lower side, Theorem~\ref{thm:two} already
 reaches the growth rate of the strip of height $7$ (Section~\ref{sec:strip}); further progress needs
 taller strips (Section~\ref{sec:discussion}).
+
+\section{Direct construction with doors}\label{sec:direct}
+
+This section gives a second route to the lower bound, which does not use Theorem~\ref{thm:one}. It
+glues blocks through prescribed door edges (Definition~\ref{def:doors}), as in~\cite{KPW1997}, and
+bounds $\limsup_nN(n)^{1/n^2}$ along multiples of the block size.
+
+\subsection{The knight's graph instance}\label{sec:knight}
+
+\input{fig_fusion}
+
+Fix $h\ge6$, $L=2\ell$ with $\ell\ge 3$ and integers $q,p\ge1$. Cut the $hq\times pL$ board into
+$qp$ blocks: block $(R,C)$, $0\le R<q$, $0\le C<p$, occupies rows $hR,\dots,hR+h-1$ and columns
+$CL,\dots,CL+L-1$, and has index $i=Rp+C$. Each block, with its own local coordinates, is a copy
+of $K_{h,L}$: translation preserves knight moves. The parent of block $(R,C)$ is $(R,C-1)$ if
+$C>0$, and $(R-1,0)$ if $C=0<R$ (Figure~\ref{fig:fusion}(c)); its index is smaller.
+
+\paragraph{Horizontal fusion} (child $(R,C)$, $C>0$). The up door is the east door $e_E$ of the
+parent and the down door is the west door $e_W$ of the child. In global coordinates, with
+$x=CL$,
+\[
+a_1=(hR+2,\,x-2),\ a_2=(hR+4,\,x-1),\qquad b_1=(hR+1,\,x),\ b_2=(hR+3,\,x+1),
+\]
+and $a_1b_1$, $a_2b_2$ are knight moves (displacement $(-1,+2)$).
+
+\paragraph{Vertical fusion} (child $(R,0)$, $R>0$). The up door is the south door $e_S$ of
+block $(R-1,0)$ and the down door is the north door $e_N$ of the child:
+\[
+a_1=(hR-1,\,\ell+2),\ a_2=(hR-2,\,\ell),\qquad b_1=(hR+1,\,\ell+1),\ b_2=(hR,\,\ell-1),
+\]
+and $a_1b_1$, $a_2b_2$ have displacement $(+2,-1)$.
+
+\paragraph{Distinct doors.} A block is the parent of at most two fusions, through its east door
+and (only in column $0$) its south door, and $e_E\ne e_S$. Every down door is the west or north
+door of the child, while every up door is the east or south door of the parent. Two doors in
+different blocks are different edges, and within one block the four doors are pairwise distinct.
+So Definition~\ref{def:gluingdata} is satisfied. Every cycle of block $i$ containing all four of
+its doors contains $\mathcal D_i$, so each block has at least $D(h\times L)$ admissible cycles.
+Theorem~\ref{thm:abstract} gives:
+
+\begin{theorem}\proved\label{thm:knight}
+For $h\ge6$, $q,p\ge1$ and even $L\ge 6$, $N(hq,\,pL)\ge D(h\times L)^{qp}$. Consequently, if
+$h\mid n$ and $L\mid n$, then $N(n)\ge D(h\times L)^{n^2/(hL)}$.
+\end{theorem}
+
+With the exact values of Section~\ref{sec:computation}, Theorem~\ref{thm:knight} gives the two
+bounds of the earlier versions of this note. Theorems~\ref{thm:two} and~\ref{thm:direct} supersede them;
+we keep them because they rest only on exact counts, without the strip lemma.
+
+\begin{proposition}\cassisted\label{thm:main}
+For every $n$ divisible by $300$, $N(n)\ge D(6\times 100)^{\,n^2/600}\ge1.942605^{\,n^2}$, where
+$D(6\times100)$ is the $174$-digit integer of Table~\ref{tab:D}.
+\end{proposition}
+
+\begin{proposition}\cassisted\label{thm:mainprime}
+For every $n$ divisible by $420$, $N(n)\ge D(7\times 60)^{\,n^2/420}\ge2.001846^{\,n^2}$, where
+$D(7\times60)$ is the $127$-digit integer of Section~\ref{sec:computation7}.
+\end{proposition}
+
+\begin{proof}[Proof of Propositions~\ref{thm:main} and~\ref{thm:mainprime}]
+Theorem~\ref{thm:knight} with $h=6$, $L=100$: if $300\mid n$ then $6\mid n$ and $100\mid n$, and
+$D(6\times100)\ge 1.942605^{600}$, which we checked by exact integer arithmetic
+($1942605^{600}\le D(6\times100)\cdot10^{3600}$). In the same way with $h=7$, $L=60$: if $420\mid n$
+then $7\mid n$ and $60\mid n$, and $2001846^{420}\le D(7\times60)\cdot10^{2520}$
+(\texttt{verifica\_c\_h7.py}).
+\end{proof}
+
+\begin{remark}
+The rhombi of different fusions are in fact vertex-disjoint here, but the proof does not use
+this. The condition $\ell\ge3$ is what makes the south door $e_S=(h-2,\ell)(h-1,\ell+2)$ fit inside the
+block, since $\ell+2\le L-1=2\ell-1$ requires $\ell\ge3$. The Lean proof for general $h$ (Section~\ref{sec:lean}) uses the hypothesis $h\ge6$. Our counts use
+$\ell=L/2\ge5$.
+\end{remark}
+
+\subsection{\texorpdfstring{Exact computation of $D(h\times L)$}{Exact computation of D(hxL)}}\label{sec:computation}
+
+\paragraph{Transfer matrix.} Transfer-matrix (frontier) methods for Hamiltonian cycles are
+standard; see Algorithm~E of Knuth~\cite{Knuth8a} and Pettersson~\cite{Pettersson2014}, and,
+for bounds obtained this way, Buchin et al.~\cite{Buchin2007}. The program \texttt{tmE.c} counts Hamiltonian cycles of $K_{h,L}$
+containing a given set of forced edges. It sweeps the board column by column and, within a
+column, edge by edge. Knight edges span at most two columns, so the state records the $3h$
+squares of the last three columns. Each square has a $4$-bit label: degree $0$, degree $2$, or
+degree $1$ as an end of path number $k$ (labels canonically renumbered). One extra bit records
+that a cycle has already been closed. A forced edge has no ``absent'' branch. A square leaving
+the window must have degree $2$, and a cycle may close only once, at the end. Each state carries
+two weights:
+\begin{itemize}
+\item an integer, either modulo $2^{64}$ or, when the environment variable \texttt{PMOD=$p$} is
+set, modulo a prime $p<2^{63}$;
+\item a double-precision weight, renormalized after every column, from which $\ln D$ is
+obtained.
+\end{itemize}
+The integer weights are only ever added, never multiplied, so the computation modulo $p$ is the
+exact count reduced modulo $p$.
+
+\paragraph{Validation} \verified. All of the following were re-run for this note (log
+\texttt{validacao.log}):
+\begin{itemize}
+\item Without forced edges, the program reproduces the known numbers of closed tours of the
+$6\times n$ boards, OEIS A175881~\cite{OEISstrip}, for $1\le n\le19$: exactly for $n\le14$
+(including $N(6)=9862$, $N(6,7)=1\,067\,638$ and $N(6,8)=55\,488\,142$), and modulo $2^{64}$
+together with $\ln N$ to $10^{-9}$ for $15\le n\le19$ (\texttt{confere\_A175881.log}).
+\item \emph{Doors at the position used in the proof.} On the $6\times8$ board, with the four
+doors of Definition~\ref{def:doors} for $L=8$ ($\kappa=L/2=4$), the program gives
+$5\,385\,538$. An independent brute-force program (depth-first search over Hamiltonian cycles,
+no transfer matrix; \texttt{enumR.c}) finds all $55\,488\,142$ tours of the $6\times8$ board,
+of which $5\,385\,538$ contain the four doors (\texttt{enumR\_6x8.log}, $12.8$ hours).
+\item On the $6\times6$ board, with the four doors placed with $\kappa=2$ instead of
+$\kappa=L/2=3$ (that is, $e_N=(0,1)(1,3)$, $e_S=(4,2)(5,4)$), it gives $1228$. This
+agrees with a brute-force count: we enumerated all $9862$ tours of the $6\times6$ board with an
+independent backtracking program and filtered them (\texttt{lema4.log}).
+\item $D(6\times10)=27\,912\,277\,402$ and $D(6\times14)=460\,045\,060\,928\,616\,576$ are below
+$2^{64}$, so the plain run gives them exactly. The CRT reconstruction below reproduces them.
+\item As a sanity check of the gluing construction (not used in the proof), we glued random
+admissible families on a $3\times3$ grid of $6\times6$ blocks (doors with $\kappa=2$). In all $3000$ trials
+the result was a Hamiltonian cycle of $K_{18,18}$, the inverse map recovered the nine blocks,
+and the $3000$ tours were distinct (\texttt{lema4.log}).
+\end{itemize}
+
+\paragraph{Chinese remainder theorem.} Counting modulo several moduli and reconstructing the
+exact value, justified by an upper bound on the number of Hamiltonian cycles, is the method of
+Pettersson~\cite{Pettersson2014}. The script \texttt{crt.py} first runs the program once
+in plain mode, which yields $\ln D$ in floating point and $D\bmod 2^{64}$. It then chooses
+$k=\lceil(\log_2 D+64)/61\rceil$ primes $p_j\in(2^{61},2^{62})$ and runs the program modulo
+each. The $12$ primes in \texttt{primos.txt} were checked prime by a deterministic
+Miller--Rabin test. The script reconstructs the unique $X\in[0,M_0)$, $M_0=\prod_{j\le k}
+p_j$, with $X\equiv D\pmod{p_j}$ for all $j$, and checks $X\equiv D\pmod{2^{64}}$ against the
+plain run. Since the $p_j$ are odd, $X\equiv D$ modulo $2^{64}M_0$.
+
+\paragraph{Range of the reconstruction.} Let $A$ be the adjacency matrix of $K_{6,L}$ and $d_v$
+the degree of $v$. By the Br\'egman--Minc inequality~\cite{Bregman1973},
+$\operatorname{perm}(A)\le\prod_v(d_v!)^{1/d_v}$. (The same cycle-cover relaxation, evaluated exactly,
+gave Schr\"oer and Wegener~\cite{SchroerWegener1998} an upper bound for $N(8)$.) Each undirected Hamiltonian cycle gives two
+permutations $\sigma$ of $V$ with $\sigma(v)$ adjacent to $v$ (its two orientations), so
+\[
+2D(6\times L)\le 2N(6,L)\le\prod_v(d_v!)^{1/d_v}=:B_L .
+\]
+For $L\le40$ we already have $2M>B_L$ with $M=2^{64}M_0$. For $L=60,80,100$ we ran the program modulo
+$1$, $2$ and $3$ further primes $q$ (the next primes below those of \texttt{primos.txt}) and
+checked $X\equiv D\pmod q$. The final modulus $M=2^{64}M_0\prod q$ satisfies $M>B_L$
+(\texttt{extende\_rigor.py}, \texttt{extende\_rigor.log}). Both comparisons are done in exact
+integer arithmetic: $24$ is the least common multiple of the degrees, so
+$B_L^{24}=\prod_v(d_v!)^{24/d_v}$ is an integer, and we check $(2M)^{24}>B_L^{24}$, which gives
+$D\le B_L/2<M$ (the exact comparison $(2M)^{24}>B_L^{24}$ is equivalent to $M>B_L/2$). Hence
+$0\le D<M$ and $0\le X<M$, so $X=D$. Here
+$\log_2 B_L\approx 80,117,173,266,359,544,730,915$ for $L=10,14,20,30,40,60,80,100$
+(\texttt{log2\_bregman.py}, \texttt{log2\_bregman.log}; the field \texttt{log2\_bregman} of the
+\texttt{*\_rigor.json} files stores $\log_2(B_L/2)$).
+
+\paragraph{Additional check.} For every $L$, the floating-point value $\widehat{\ln D}$ of the
+plain run agrees with $\ln X$ to $1.2\cdot10^{-13}$ (Table~\ref{tab:D}). This check is not used
+in the argument above.
+
+\paragraph{The $7\times60$ block.}\label{sec:computation7} The same procedure, with $h=7$, gives
+$D(7\times60)$. The doors of Definition~\ref{def:doors} with $h=7$, $\ell=30$ are
+$(1,0)(3,1)$, $(2,58)(4,59)$, $(0,29)(1,31)$ and $(5,30)(6,32)$, and the run is
+\texttt{tmE 7 60 1 0 3 1 2 58 4 59 0 29 1 31 5 30 6 32}. Lean checks that this list is the set of
+doors in its definition of $D(7\times60)$ (\texttt{audit\_logs/PortasH7L60.lean}). The plain run
+gives $\widehat{\ln D}=291.509469$, about $421$ bits, so \texttt{crt.py} used $8$ primes. Here the
+Br\'egman--Minc bound is larger: $\log_2B=656.7$, while $2^{64}M_0$ has only $560$ bits. We ran
+the program modulo $2$ further primes $q$, checked $X\equiv D\pmod q$ for both, and obtained
+$\log_2M=684.0>\log_2B$, again compared exactly through $(2M)^{24}>B^{24}$. Hence $X=D$:
+$D(7\times60)=39898229046566799048\ldots$ (Appendix~\ref{app:values}), with $127$ digits and $421$ bits. As before, $X\equiv D\pmod{2^{64}}$, and $\ln X$ agrees with
+$\widehat{\ln D}$ to $1.7\cdot10^{-13}$. The per-square value, truncated and checked in integers,
+is $D(7\times60)^{1/420}\ge2.001846$. Each run modulo one prime needs about $4.2$\,GB of memory
+and $2.6$ hours on one core; the whole computation took about $11$ hours with two processes
+(\texttt{passo5\_h7\_L60.log}, \texttt{extende\_rigor\_h7.log}, \texttt{D7x60\_rigor.json}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rrrrl}
+\toprule
+$L$ & digits & bits & $c_L\ge$ & $D(6\times L)$ (exact, or first digits) \\
+\midrule
+10  & 11  & 35  & 1.493126 & 27912277402 \\
+14  & 18  & 59  & 1.622824 & 460045060928616576 \\
+20  & 29  & 95  & 1.727479 & 30870916920446580558379999243 \\
+30  & 47  & 155 & 1.814107 & 36251199727424095399498261416922690197206228710 \\
+40  & 65  & 215 & 1.858990 & $42318756243727409467716072227588\ldots$ \\
+60  & 101 & 335 & 1.904988 & $57711825473765053649037295781713\ldots$ \\
+80  & 137 & 455 & 1.928412 & $78701516415798174844300892458732\ldots$ \\
+100 & 174 & 575 & 1.942605 & $10732510915043956681344093680166\ldots$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact values of $D(6\times L)$ and the per-square bound
+$c_L=D(6\times L)^{1/(6L)}$, truncated (not rounded) to six decimals and verified by exact
+integer arithmetic ($\lfloor 10^6c_L\rfloor^{6L}\le 10^{36L}D<(\lfloor
+10^6c_L\rfloor+1)^{6L}$). Exactness of every value is established as in Section~\ref{sec:computation}. The full integers and their SHA-256
+hashes are in Appendix~\ref{app:values} and in the files \texttt{D6x\{L\}\_exato.json}.}
+\label{tab:D}
+\end{table}
+
+\subsection{Long blocks: the strip with doors}\label{sec:doorstrip}
+
+The exact counts of Section~\ref{sec:computation} stop at $L=100$ for $h=6$ and $L=60$ for
+$h=7$. Theorem~\ref{thm:direct} instead lets $L\to\infty$: it bounds from below the number of cycles of long
+$7\times L$ blocks by a certificate for the transfer matrix of the strip, and then uses the gluing
+theorem with a composite block. Partial configurations, their states, the matrix $T$ and the certificate are those of
+Section~\ref{sec:strip}.
+
+\begin{theorem}\cassisted\label{thm:direct}
+$\displaystyle\limsup_{n\to\infty}N(n)^{1/n^2}\;\ge\;\mu^{1/14}\;\ge\;\LOWERBEST .$
+More precisely, for every $k\ge0$ and $L=144+4k$, $N(n)\ge D(7\times L)^{n^2/(7L)}$ for every $n>0$
+divisible by $7$ and by $L$, and $D(7\times L)\ge(0.228\,\mu^k)^2$.
+\end{theorem}
+
+\paragraph{Doors of a strip.} For $h=7$ and $w\ge4$ let $e_W=(1,0)(3,1)$ and $e_E=(2,w-2)(4,w-1)$ be
+the west and east doors of $K_{7,w}$ (Definition~\ref{def:doors}), and let $\mathrm{LR}(w)$ be the
+number of Hamiltonian cycles of $K_{7,w}$ that contain both. Let $v'_m(s)$ count the partial
+configurations of width $m$ with state $s$ that contain $e_W$. For $m\ge2$ the new edges of the step
+$m\to m+1$ meet column $m\ge2$, while $e_W$ joins the columns $0$ and $1$; so $v'_{m+1}=v'_mT$
+for $m\ge2$, with the same matrix $T$ (Section~\ref{sec:strip}).
+
+\begin{lemma}[strip lemma with doors]\label{lem:strip}
+Let $h=7$. Let $x\ge0$ be an integer vector with finite support $S$, let $\mu>0$, and let
+$a\ge2$, $b\ge1$ be integers such that
+\begin{enumerate}
+\item[(a$'$)] $v'_a(s)\ge1$ for every $s\in S$;
+\item[(b)] $(xT^2)(s)\ge\mu\,x(s)$ for every $s\in S$;
+\item[(c$'$)] there are $s_0\in S$ with $x(s_0)>0$ and a set $C_0$ of edges, each of which meets one of
+$b$ new columns, such that for every $m\ge2$ and every partial configuration $F$ of width $m$ with
+state $s_0$, the set $F\cup C_0^{(m)}$ is a Hamiltonian cycle of $K_{7,m+b}$ that contains the east
+door of $K_{7,m+b}$; here $C_0^{(m)}$ is $C_0$ placed with its new columns at $m,\dots,m+b-1$.
+\end{enumerate}
+Then $\mathrm{LR}(a+2k+b)\ge\bigl(x(s_0)/\max x\bigr)\,\mu^k$ for every $k\ge0$.
+\end{lemma}
+
+\begin{proof}
+By (a$'$), $v'_a\ge x/\max x$ entrywise (on $S$, $v'_a(s)\ge1\ge x(s)/\max x$; outside $S$, $x=0$).
+Multiplication by the nonnegative matrix $T$ preserves entrywise inequalities, and by (b) and
+induction $xT^{2k}\ge\mu^kx$. Hence $v'_{a+2k}=v'_aT^{2k}\ge(\mu^k/\max x)\,x$, and in particular
+$v'_{a+2k}(s_0)\ge\mu^kx(s_0)/\max x$. Each configuration $F$ counted by $v'_{a+2k}(s_0)$ contains
+$e_W$, and by (c$'$) $F\cup C_0^{(a+2k)}$ is a Hamiltonian cycle of $K_{7,a+2k+b}$ that contains $e_W$
+and $e_E$. The map $F\mapsto F\cup C_0^{(a+2k)}$ is injective, because every edge of $C_0^{(a+2k)}$ meets
+a new column and no edge of $F$ does.
+\end{proof}
+
+As for condition~(c) of Lemma~\ref{lem:strip0}, condition~(c$'$) is checked on a single
+configuration, and the east door is an edge of $C_0^{(m)}$.
+
+\paragraph{Proof of Theorem~\ref{thm:direct}.} As in Section~\ref{sec:strip}, $s^*=\texttt{0003132001111112}$ is a state of $S$ (in the
+encoding of the logs).
+
+\emph{Step 1: $\mathrm{LR}(42+2k)\ge0.228\,\mu^k$.} We apply Lemma~\ref{lem:strip} with $a=38$, $b=4$,
+$s_0=s^*$.
+
+(a$'$) Let $\sigma$ be the reflection of the rows, $r\mapsto6-r$. It is an automorphism of $K_{7,m}$
+that preserves columns, so it acts on states and $T(\sigma s,\sigma t)=T(s,t)$. (i)~An explicit
+closed tour $W_1$ of $K_{7,34}$, checked by an independent Python program
+(\texttt{confere\_passeio.py}), has a prefix of width $30$ whose state is $s^*$, and this prefix
+contains the edge $(3,1)(5,0)$; its reflection is a partial configuration of width $30$ that contains
+$e_W=(1,0)(3,1)$ and has state $\sigma(s^*)$. So $v'_{30}(\sigma(s^*))\ge1$. (ii)~Let $A_0=\{s^*\}$
+and $A_{j+1}=\{t\in S:(e_{A_j}T^2)(t)>0\}$, where $e_{A_j}$ is the indicator of $A_j$. The checker
+finds $|A_1|=17\,459$, $|A_2|=5\,358\,893$, $|A_3|=15\,997\,965$ and $A_4=S$. (iii)~$\sigma(S)=S$:
+for each of the $16\,126\,879$ states $s\in S$ the program \texttt{portas.c}, which includes
+\texttt{checador.c} unchanged, computes $\sigma(s)$ and finds it in $S$ ($4883$ states are fixed by
+$\sigma$); its action on states was tested against states recomputed from the edges of $W_1$ and of its
+reflection in all $64$ prefixes (\texttt{testa\_reflexao.py}). By (iii) and the symmetry of $T$, the
+sets $A'_j$ defined from $\sigma(s^*)$ as in (ii) are $\sigma(A_j)$, so $A'_4=\sigma(S)=S$. Every
+$t\in A'_j$ is reached from $\sigma(s^*)$ in $2j$ columns, that is, $(e_{\sigma(s^*)}T^{2j})(t)\ge1$.
+With (i), $v'_{38}(t)\ge(v'_{30}T^8)(t)\ge1$ for every $t\in S$.
+
+(b) is the certificate.
+
+(c$'$) A second explicit closed tour $W_2$ of $K_{7,34}$ has a prefix of width $30$ with state $s^*$,
+and the edges of $W_2$ that meet its last four columns contain the east door $(2,32)(4,33)$. This is
+checked by \texttt{confere\_passeio.py}, which also reads $x(s^*)=250\,762\,907\,416$ from the
+certificate. Let $C_0$ be these edges.
+
+Lemma~\ref{lem:strip} gives
+$\mathrm{LR}(42+2k)\ge\mu^k\cdot250\,762\,907\,416/2^{40}\ge0.228\,\mu^k$.
+
+\emph{Step 2: a composite block.} Let $a=42+2k$, $L=2a+60=144+4k$ and $\ell=L/2=a+30$. Place side
+by side, in the columns $[0,a)$, $[a,a+60)$ and $[a+60,L)$ of $K_{7,L}$, a cycle $F_1$ counted by
+$\mathrm{LR}(a)$, a cycle $F_2$ counted by $D(7\times60)$, and a cycle $F_3$ counted by
+$\mathrm{LR}(a)$. Apply two fusions (Lemma~\ref{lem:fusion}), in this order: first remove the east
+door $(2,a-2)(4,a-1)$ of $F_1$ and the west door $(1,a)(3,a+1)$ of $F_2$ and add $(2,a-2)(1,a)$ and
+$(4,a-1)(3,a+1)$; then remove the east door $(2,a+58)(4,a+59)$ of $F_2$ and the west door
+$(1,a+60)(3,a+61)$ of $F_3$ and add $(2,a+58)(1,a+60)$ and $(4,a+59)(3,a+61)$. All four added
+edges are knight moves of displacement $(\mp1,2)$, and the edge removed in the second fusion is
+still present, because the first fusion removed a different edge of $F_2$. The result is a
+Hamiltonian cycle of $K_{7,L}$. It contains the four doors of $K_{7,L}$: the west door is that of
+$F_1$, the east door $(2,L-2)(4,L-1)$ is that of $F_3$, and the north and south doors
+$(0,\ell-1)(1,\ell+1)=(0,a+29)(1,a+31)$ and $(5,\ell)(6,\ell+2)=(5,a+30)(6,a+32)$ are those of
+$F_2$ (with $\kappa=30$) translated by $a$; none of them was removed. The map
+$(F_1,F_2,F_3)\mapsto$ result is injective by the recovery formulas of Lemma~\ref{lem:fusion}. Hence
+\[
+D(7\times L)\;\ge\;\mathrm{LR}(a)^2\,D(7\times60)\;\ge\;(0.228\,\mu^k)^2 ,
+\]
+using $D(7\times60)\ge1$: an explicit closed tour of $K_{7,60}$ through its four doors is checked by
+\texttt{confere\_passeio.py}, and the exact value of Section~\ref{sec:computation7} also gives it.
+
+\emph{Step 3: gluing.} By Theorem~\ref{thm:knight} with $h=7$ and $\ell=a+30\ge3$,
+$N(n)\ge D(7\times L)^{n^2/(7L)}$ for every $n>0$ divisible by $7$ and by $L$. In Lean this is
+\lean{knight\_gluing\_bound\_square\_H}.
+
+\emph{Step 4: the limit.} For fixed $k$ this holds for infinitely many $n$, so
+$\limsup_nN(n)^{1/n^2}\ge(0.228^2\mu^{2k})^{1/(7(144+4k))}$, and the right-hand side tends to
+$\mu^{2k/(28k)}=\mu^{1/14}$ as $k\to\infty$. Finally $\mu^{1/14}\ge\LOWERBEST$, checked in integers:
+$2098698^{14}\cdot10^6\le32\,158\,956\,904\cdot10^{84}<2098699^{14}\cdot10^6$
+(\texttt{cota\_decimal.py}, \texttt{resultados/decimais.txt}). \qed
+
+\begin{remark}\label{rem:stripstatus}
+What each part rests on. The gluing and fusion lemmas are formalized in Lean
+(Section~\ref{sec:lean}). Lemma~\ref{lem:strip} and Step~2 are proved by hand above and are not
+formalized; Theorem~\ref{thm:two} (Section~\ref{sec:strip}) is a formalized route, through Theorem~\ref{thm:one}, that does not need them.
+Condition~(b) and the sets $A_j$ were computed by \texttt{checador.c} on Kaggle and were not
+repeated locally (they need more memory than the local machine allows); $\sigma(S)=S$, the tours
+$W_1$, $W_2$ and the $7\times60$ tour were checked locally. A second human reader should look at the
+function of \texttt{checador.c} that enumerates the new edges of a column, which is the model of $T$.
+The proof of Theorem~\ref{thm:direct} in this section does not use Theorem~\ref{thm:one} or the frame of Section~\ref{sec:frame}.
+\end{remark}
+
+\section{Explicit bounds}\label{sec:explicit}
+
+Propositions~\ref{thm:main} and~\ref{thm:mainprime} and Theorem~\ref{thm:direct} hold along
+multiples of $300$, $420$ and $7L$, in the same ``infinitely many $n$'' sense as the $\Omega$
+of~\cite{KPW1997}. Theorem~\ref{thm:one} removes this restriction: with it, $N(n)\ge\LOWERBEST^{\,n^2(1-o(1))}$
+for all even $n$. Two explicit bounds also follow. Since $c$ is a supremum, Theorems~\ref{thm:one} and~\ref{thm:three} give
+\[
+N(n)\;\le\;c^{\,n^2}\;\le\;\UPPERBEST^{\,n^2}\qquad\text{for every even }n\ge6\cassisted,
+\]
+not only in the limit. In the other direction, Theorem~\ref{thm:framebound} with the block $7\times60$,
+$N(7\times60)\ge D(7\times60)\ge2.001846^{420}$ and $n_0(h,L)=46+2h+2L$ (Section~\ref{sec:lean}) give
+\[
+N(n)\;\ge\;2.001846^{\,(n-42)(n-166)}\qquad\text{for every even }n\ge180\cassisted.
+\]
+Both are computer-assisted: the first uses the bound of Theorem~\ref{thm:three}, the second the exact value of
+$D(7\times60)$ (Section~\ref{sec:computation7}). The inequality $N(n)\le c^{\,n^2}$ itself is proved in Lean without
+hypotheses, with $c$ the supremum in \lean{teoremaB} (\lean{cota\_superior\_sup}). Given the two computed inputs as
+hypotheses, both displayed bounds are proved in Lean (\lean{cota\_superior\_explicita},
+\lean{cota\_explicita\_7\_60}); the exponent $(n-42)(n-166)$ comes from
+the inequality for $KJ\,hL$ in Theorem~\ref{thm:framebound}, which is part of the Lean statement \lean{frame\_bound}.
+
+\section{Formal verification}\label{sec:lean}
+
+Sections~\ref{sec:defs}--\ref{sec:gluing}, Section~\ref{sec:knight} and Theorem~\ref{thm:one} (Section~\ref{sec:frame}) are formalized in
+Lean~4 (v4.16.0) with Mathlib (v4.16.0, commit \texttt{a6276f4}). The gluing theorem is in six files in \texttt{KnightTour/Gluing/}: \texttt{Switch}, \texttt{Fuse}, \texttt{Tree},
+\texttt{Map}, \texttt{Knight} and \texttt{KnightH} (\texttt{.lean}). \texttt{Knight.lean} treats height $6$ and \texttt{KnightH.lean}
+any height $h\ge6$. Theorem~\ref{thm:one} is in the files \texttt{KnightTour/TeoremaB/*}, which use the gluing files unchanged, and the strip in
+\texttt{KnightTour/TeoremaA/*}. All these files contain no \texttt{sorry}, no new axioms and no
+\texttt{native\_decide}. \texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} for every theorem. The correspondence is:
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+statement & Lean name \\
+\midrule
+Definition~\ref{def:ham} & \lean{IsHamOn} \\
+Lemma~\ref{lem:bridge} & \lean{reach\_erase\_of\_even} \\
+Lemma~\ref{lem:fusion} & \lean{fuse\_isHamOn}, \lean{recoverLeft\_switch}, \lean{recoverRight\_switch} \\
+Definition~\ref{def:gluingdata} & \lean{GluingData} \\
+Lemma~\ref{lem:tree} & \lean{GluingData.glue\_inv}, \lean{GluingData.glue\_isHamOn} \\
+Lemma~\ref{lem:inj} & \lean{GluingData.glue\_injective} \\
+Theorem~\ref{thm:abstract} & \lean{GluingData.card\_ham\_ge} \\
+Theorem~\ref{thm:abstract}, product form & \lean{GluingData.card\_ham\_ge\_prod} \\
+\midrule
+Lemmas~\ref{lem:corner}, \ref{lem:cuts}, \ref{lem:uniq} & \lean{corner\_mem}, \lean{exists\_quad}, \lean{quad\_unique} \\
+Lemma~\ref{lem:partition} & \lean{tiling\_bound} \\
+The construction; it is a partition & \lean{exists\_frame}; \lean{Frame.isTiling} \\
+Lemma~\ref{lem:frame} & \lean{Frame.connected} \\
+Theorem~\ref{thm:framebound} & \lean{frame\_bound} \\
+Theorem~\ref{thm:one} & \lean{teoremaB} \\
+\midrule
+Lemma~\ref{lem:strip0} (strip without doors) & \lean{v\_passo}; \lean{v\_fecha} \\
+Certificate $\Rightarrow c\ge\mu^{1/(2h)}$ & \lean{cota\_faixa}, \lean{cota\_faixa\_limite} \\
+Theorem~\ref{thm:two}, given certificate & \lean{teoremaA} \\
+\midrule
+Definition~\ref{def:doors} & \lean{fourDoors}, \lean{Dblock} \\
+Theorem~\ref{thm:knight} ($h=6$) & \lean{knight\_gluing\_bound}, \lean{knight\_gluing\_bound\_square} \\
+Theorem~\ref{thm:knight} ($h\ge6$) & \lean{knight\_gluing\_bound\_H}, \lean{knight\_gluing\_bound\_square\_H} \\
+Proposition~\ref{thm:mainprime} (gluing part) & \lean{knight\_gluing\_bound\_h7\_L60} \\
+Theorem~\ref{thm:direct}, Step~3 & \lean{knight\_gluing\_bound\_square\_H} ($H=7$, $l=a+30$) \\
+\midrule
+Explicit bounds (Section~\ref{sec:explicit}) & \lean{cota\_superior\_sup}, \lean{cota\_superior\_explicita}, \\
+ & \lean{cota\_explicita\_7\_60} \\
+\midrule
+Sanity checks of the definitions & \lean{board\_adj\_iff}, \lean{isHamOn\_iff}, \lean{nham\_6\_6\_pos}, \\
+ & \lean{one\_le\_limite}, \lean{nham\_7\_7} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final statement of the gluing part reads
+\begin{verbatim}
+theorem knight_gluing_bound_square (n l : ℕ) (hl : 3 ≤ l) (hn : 0 < n)
+    (h6 : 6 ∣ n) (hL : 2 * l ∣ n) :
+    Dblock l hl ^ (n * n / (6 * (2 * l))) ≤ Nham n n
+\end{verbatim}
+where \lean{Nham n n} is the number of edge sets \lean{F} with
+\lean{IsHamOn (board n n) univ F}. For Proposition~\ref{thm:mainprime} the statement is
+\begin{verbatim}
+theorem knight_gluing_bound_h7_L60 (n : ℕ) (hn : 0 < n) (h420 : 420 ∣ n) :
+    DblockH 7 30 _ _ ^ (n * n / 420) ≤ Nham n n
+\end{verbatim}
+and the door set used in \lean{DblockH 7 30} is checked by \texttt{decide} to equal the list
+passed to \texttt{tmE} (\texttt{audit\_logs/PortasH7L60.lean}).
+
+\paragraph{Theorem~\ref{thm:one} in Lean.} The statement has no hypotheses:
+\begin{verbatim}
+theorem teoremaB :
+    BddAbove (Set.range fun p : Rect6 => rate p.1.1 p.1.2) ∧
+    Tendsto (fun k : ℕ => rate (2 * k) (2 * k)) atTop
+      (𝓝 (⨆ p : Rect6, rate p.1.1 p.1.2)) ∧
+    (⨆ p : Rect6, rate p.1.1 p.1.2) = ⨆ m : Even6, rate m.1 m.1
+\end{verbatim}
+Here \lean{rate h w} is the real number $N(h\times w)^{1/(hw)}$, with \lean{Nham h w} for
+$N(h\times w)$; \lean{Rect6} is the set of pairs $(h,L)$ with $h,L\ge6$, and \lean{Even6} the set of
+even $m\ge6$. The first clause says that the suprema are finite; it is needed because Lean assigns the
+value $0$ to the supremum of an unbounded set of reals. The formal proof follows
+Section~\ref{sec:frame}, with three differences. It proves the case of Schwenk's theorem that the
+construction needs (sides at least $6$, one of them even; \lean{filler\_exists}), by induction from
+$18$ explicit tours checked by the kernel, instead of citing it. It shows that
+$n_0(h,L)=46+2h+2L$ is enough in Theorem~\ref{thm:framebound}. And it uses a weaker upper bound for
+$N(h\times L)$ than $28^{hL}$, only to know that the supremum is finite.
+
+The proof is checked by the Lean kernel; what a reader still has to check is that the Lean statement
+and the definitions \lean{board}, \lean{IsHamOn} and \lean{Nham} say what Theorem~\ref{thm:one} says (see
+\texttt{Sanidade.lean}: \lean{board\_adj\_iff}, \lean{isHamOn\_iff}, \lean{nham\_6\_6\_pos}). These
+three lemmas say that two squares are adjacent exactly when their row and column differences are $1$
+and $2$ in some order; that \lean{Nham} counts the sets of edges of the board with degree $2$ at every
+square and connected graph; and, by an explicit tour, that $N(6\times6)\ge1$, so that the limit is at
+least $1$ (\lean{one\_le\_limite}) and the statement is not empty.
+
+\paragraph{Theorem~\ref{thm:two} in Lean, given the certificate.} Theorem~\ref{thm:one} gives $c\ge N(7\times w)^{1/(7w)}$ for
+every $w\ge6$, so a lower bound for the number of \emph{all} closed tours of long strips is enough:
+neither the doors nor the composite block of Section~\ref{sec:doorstrip} is needed. The formal statement is
+\begin{verbatim}
+theorem teoremaA {a b : ℕ} (hab : 4 ≤ a + b)
+    (K : Certificado 7 a b 32158956904 1000000) :
+    (2.098698 : ℝ) ≤ ⨆ p : Rect6, rate p.1.1 p.1.2
+\end{verbatim}
+and by \lean{teoremaB} the right-hand side is $c$. A \lean{Certificado h a b P Q} is a vector $x\ge0$ of
+integers on the states, with (a)~every state of its support reached at width $a+2$;
+(b)~$Q\,(xT^2)(t)\ge P\,x(t)$ for every state $t$; and (c)~a state of the support that a fixed set of
+edges in $b$ new columns closes into a single cycle. The matrix $T$ is defined in Lean
+(\texttt{TeoremaA/Defs.lean}) from the sets of new edges, as in Section~\ref{sec:strip}, and the lemmas
+\lean{v\_passo} and \lean{v\_fecha} prove that it counts what it should. The existence of the
+certificate is a \emph{hypothesis} of the formal theorem. The computation of Section~\ref{sec:strip}
+supplies it outside Lean, with $a=36$ and $b=4$ (that is, $a+2=38$ in Lemma~\ref{lem:strip0}): (b) and $A_4=S$ are outputs of \texttt{checador.c}, and
+the tours $W_1$ and $W_2$ give the starting state $s^*$ at width $30$ and its completion. So what a reader has
+to check for this route is the statement, the definition of \lean{Certificado}, and that
+\texttt{checador.c} computes with the same $T$. As a test of the definitions, a literal transcription of them in Python
+gives the known values of $N(3\times10)$, $N(3\times12)$, $N(3\times14)$, $N(5\times6)$ and
+$N(5\times8)$ (\texttt{testa\_T.py}).
+
+\paragraph{Related formalization.} Koller~\cite{Koller2022} formalized in Isabelle/HOL the
+existence of knight's tours on all large enough boards, following Cull and De~Curtins, and
+corrected two errors of the original proof. That development is about existence; ours is about
+counting. Existence enters ours only through the pieces of the frame (\lean{filler\_exists}).
+
+\paragraph{What is not formalized.}
+\begin{itemize}
+\item The values of $D(6\times L)$ and $D(7\times60)$. Lean defines them (\lean{Dblock},
+\lean{DblockH}) but does not compute them; the integer comes from the computation of Section~\ref{sec:computation}. A kernel
+evaluation is far out of reach. Lean's \texttt{native\_decide} would only move the trust to the
+compiler, so we did not use it, not even for the $6\times6$ validation value $1228$.
+\item The equivalence between Definition~\ref{def:ham} and Mathlib's
+\lean{Walk.IsHamiltonianCycle}. This is the standard fact that a finite connected $2$-regular
+graph is a cycle. We state the result for edge sets, which is also what the program counts.
+\item The final arithmetic $D(6\times100)\ge1.942605^{600}$ and $D(7\times60)\ge2.001846^{420}$.
+These are exact integer comparisons, done in Python (\texttt{verifica\_c.py},
+\texttt{verifica\_c\_h7.py}).
+\item In Theorem~\ref{thm:two}: the certificate and the finite checks of its proof, which are the hypothesis of
+\lean{teoremaA}. Also the route of Section~\ref{sec:direct} that avoids Theorem~\ref{thm:one}: the version of the strip
+lemma with doors (Lemma~\ref{lem:strip}) and the composite block of Step~2 (only the fusion of two
+cycles inside it is the Lean lemma \lean{fuse\_isHamOn}).
+\item Theorem~\ref{thm:three} (Section~\ref{sec:upper}) and its certificates. Hence the numerical bounds of
+Corollary~\ref{cor:main} are not in Lean; only the existence of $c$ and its value as a supremum are.
+\end{itemize}
 
 \section{Discussion}\label{sec:discussion}
 
@@ -1413,7 +1521,7 @@ exact count of $D(6\times100)$ (Proposition~\ref{thm:main}, $1.942605$) is withi
 
 \paragraph{Taller strips} \empirical. With height $7$, the floating-point growth of the strip is
 $\lambda_7^{1/7}\approx2.098700$ per square (fit over $20\le L\le60$, file
-\texttt{lambda7\_final.txt}), and Theorem~A certifies $\LOWERBEST$. By Theorem~B, $c\ge
+\texttt{lambda7\_final.txt}), and Theorem~\ref{thm:two} certifies $\LOWERBEST$. By Theorem~\ref{thm:one}, $c\ge
 N(h\times L)^{1/(hL)}$ for every $h,L\ge6$, so the growth rate of every strip is a lower bound for
 $c$. Knuth reports that the number of closed tours of $8\times n$ boards is
 empirically very close to $2.465\cdot10^{-9}\cdot526.46^n$ for
@@ -1422,30 +1530,11 @@ certificate pipeline for height $8$, truncated to the $10^7$ largest states, rea
 (floating point, iteration not converged); certifying the full strip of height $8$ would need a few
 times $10^8$ states, beyond the machines we used. These are \emph{evidence, not theorems}.
 
-\paragraph{General $n$.} Propositions~\ref{thm:main} and~\ref{thm:mainprime} and Theorem~A hold along
-multiples of $300$, $420$ and $7L$, in the same ``infinitely many $n$'' sense as the $\Omega$
-of~\cite{KPW1997}. Theorem~B removes this restriction: with it, $N(n)\ge\LOWERBEST^{\,n^2(1-o(1))}$
-for all even $n$. Two explicit bounds also follow. Since $c$ is a supremum, Theorems~B and~C give
-\[
-N(n)\;\le\;c^{\,n^2}\;\le\;\UPPERBEST^{\,n^2}\qquad\text{for every even }n\ge6\cassisted,
-\]
-not only in the limit. In the other direction, Theorem~\ref{thm:framebound} with the block $7\times60$,
-$N(7\times60)\ge D(7\times60)\ge2.001846^{420}$ and $n_0(h,L)=46+2h+2L$ (Section~\ref{sec:lean}) give
-\[
-N(n)\;\ge\;2.001846^{\,(n-42)(n-166)}\qquad\text{for every even }n\ge180\cassisted.
-\]
-Both are computer-assisted: the first uses the bound of Theorem~C, the second the exact value of
-$D(7\times60)$ (Section~\ref{sec:computation7}). The inequality $N(n)\le c^{\,n^2}$ itself is proved in Lean without
-hypotheses, with $c$ the supremum in \lean{teoremaB} (\lean{cota\_superior\_sup}). Given the two computed inputs as
-hypotheses, both displayed bounds are proved in Lean (\lean{cota\_superior\_explicita},
-\lean{cota\_explicita\_7\_60}); the exponent $(n-42)(n-166)$ comes from
-the inequality for $KJ\,hL$ in Theorem~\ref{thm:framebound}, which is part of the Lean statement \lean{frame\_bound}.
-
 \paragraph{What remains open.}
 \begin{itemize}
 \item \openp{} The value of $c$. Narrow the interval $[\LOWERBEST,\,\UPPERBEST]$: on the lower side,
 taller strips; on the upper side, larger $m$ and a relaxation closer to tours than to $2$-factors.
-\item Checking the certificate of Theorem~A inside a proof assistant. Lean reduces $c\ge\LOWERBEST$ to
+\item Checking the certificate of Theorem~\ref{thm:two} inside a proof assistant. Lean reduces $c\ge\LOWERBEST$ to
 this finite check on $16\,126\,879$ states, which is far beyond what the kernel can evaluate directly.
 \item \openp{} A rate of convergence of $N(n)^{1/n^2}$ to $c$. The sequence never exceeds $c$; what is
 missing is an upper bound for the gap $\log c-n^{-2}\log N(n)$.
@@ -1455,8 +1544,8 @@ missing is an upper bound for the gap $\log c-n^{-2}\log N(n)$.
 For each $h\ge6$, $D(h\times L)^{1/(hL)}\to\lambda_h^{1/h}$ as $L\to\infty$ through even values,
 where $\lambda_h$ is the growth rate of $N(h,L)$ in $L$.
 \end{conjecture}
-\noindent With Theorem~B this conjecture is no longer needed for the existence of $c$. For $h=7$ the
-proof of Theorem~A gives $\liminf D(7\times L)^{1/(7L)}\ge\mu^{1/14}$ along $L=144+4k$, which agrees
+\noindent With Theorem~\ref{thm:one} this conjecture is no longer needed for the existence of $c$. For $h=7$ the
+proof of Theorem~\ref{thm:direct} gives $\liminf D(7\times L)^{1/(7L)}\ge\mu^{1/14}$ along $L=144+4k$, which agrees
 with the floating-point value of $\lambda_7^{1/7}$ to about $10^{-6}$.
 
 \paragraph{Upper bound.} Section~\ref{sec:upper} replaces the remark of an earlier draft
@@ -1472,25 +1561,25 @@ at Zenodo under the all-versions DOI given below, which always points to the lat
 release \texttt{v1.2-nota},
 archived at Zenodo as \href{https://doi.org/10.5281/zenodo.25537997}{doi:10.5281/zenodo.25537997}
 (all versions: \href{https://doi.org/10.5281/zenodo.25429814}{doi:10.5281/zenodo.25429814}), contains
-the files of Sections~\ref{sec:defs}--\ref{sec:computation}, \ref{sec:lean} and~\ref{sec:upper},
+the files of Sections~\ref{sec:defs}, \ref{sec:gluing}, \ref{sec:knight}, \ref{sec:computation}, \ref{sec:lean} and~\ref{sec:upper},
 with a file \texttt{SHA256SUMS}. The branch contains:
 \begin{sloppypar}\begin{itemize}
 \item the Lean development of the gluing theorem (\texttt{formalization/lean}, files
 \texttt{KnightTour/Gluing/*}, depending only on Mathlib) with its build log and axiom report; the
-formalizations of Theorem~B (\texttt{KnightTour/TeoremaB/*}, with a line-by-line reading of the
-statement in Portuguese, \texttt{ENUNCIADO\_TEOREMA\_B.md}) and of Theorem~A given its certificate
+formalizations of Theorem~\ref{thm:one} (\texttt{KnightTour/TeoremaB/*}, with a line-by-line reading of the
+statement in Portuguese, \texttt{ENUNCIADO\_TEOREMA\_B.md}) and of Theorem~\ref{thm:two} given its certificate
 (\texttt{KnightTour/TeoremaA/*}), with their axiom reports;
 \item the counting program \texttt{tmE.c}, the scripts \texttt{crt.py}, \texttt{verifica\_c.py}
 and \texttt{lambda6.py}, the list of primes, the logs, and the files
 \texttt{D6x\{L\}\_exato.json}, \texttt{D7x60\_exato.json}, \texttt{D7x60\_rigor.json} and
 \texttt{verifica\_c\_h7.py} (\texttt{experiments/11\_cota\_colagem});
-\item the programs and logs of Theorem~A (\texttt{experiments/26\_cota\_faixas}): \texttt{lbx.c},
+\item the programs and logs of Theorems~\ref{thm:two} and~\ref{thm:direct} (\texttt{experiments/26\_cota\_faixas}): \texttt{lbx.c},
 \texttt{arredonda.py}, the checker \texttt{checador.c}, \texttt{portas.c}, \texttt{confere\_passeio.py},
 \texttt{testa\_reflexao.py}, \texttt{cota\_decimal.py}, the Kaggle pipeline, the explicit tours and the
 logs in \texttt{resultados/}, and the written proof \texttt{teorema\_A.md}; the certificate file for
 height $7$ (about $188$\,MB compressed) is not included, but its SHA-256 is, and the pipeline
 regenerates it;
-\item the frame of Theorem~B (\texttt{experiments/22\_limite\_moldura}): the written proof
+\item the frame of Theorem~\ref{thm:one} (\texttt{experiments/22\_limite\_moldura}): the written proof
 \texttt{prova.md} with \texttt{adendo\_lema6.md}, the reference construction \texttt{construcao.py},
 and the checks \texttt{moldura.py}, \texttt{varre.py}, \texttt{varre\_grande.py} with their results;
 \item the upper-bound programs \texttt{cotasup.c} and \texttt{cotasup\_omp.c}, the integer checkers
@@ -1513,7 +1602,7 @@ This work used Anthropic's Claude Opus~5.5 (through Claude Code) extensively, in
 (\texttt{tmE.c}, \texttt{crt.py}, \texttt{extende\_rigor.py}, the verification scripts) and the
 upper-bound programs and their validation scripts;
 \item \emph{formal proof}: it wrote most of the Lean formalization of the gluing theorem, and the
-formalizations of Theorem~B, including the sanity lemmas, and of Theorem~A given its certificate were
+formalizations of Theorem~\ref{thm:one}, including the sanity lemmas, and of Theorem~\ref{thm:two} given its certificate were
 also written with the assistant (Claude Opus~5.6);
 \item \emph{text and literature}: it drafted this note, ran literature searches (Scopus, Web of
 Science, publishers' sites, arXiv, Zenodo) and checked the bibliographic data against the sources;
@@ -1521,7 +1610,7 @@ for this version it read the Japanese thesis~\cite{Otsuka2022} (with the transla
 theorems sent by K.~Ozeki), recomputed the spanning-tree numbers of the footnote in the
 introduction (\texttt{arv.py}), and read both versions of~\cite{Hernandez2026} in full;
 \item \emph{proofs}: for this version it drafted the strip lemma with doors and the composite block of
-Theorem~A, the frame construction and the proof of Lemma~\ref{lem:frame}, and helped write the
+Theorem~\ref{thm:direct}, the frame construction and the proof of Lemma~\ref{lem:frame}, and helped write the
 programs of their finite checks (\texttt{checador.c}, \texttt{portas.c}, \texttt{confere\_passeio.py},
 \texttt{moldura.py});
 \item \emph{review and evaluation}: it reviewed drafts of the note, checked numbers against the
@@ -1530,7 +1619,7 @@ to its three explicit observations was also done by an AI assistant.
 \end{itemize}
 We relied on checks that do not depend on trusting it:
 \begin{itemize}
-\item the Lean kernel checks the proofs of Sections~\ref{sec:defs}--\ref{sec:knight}, of Theorem~B, and
+\item the Lean kernel checks the proofs of Sections~\ref{sec:defs}--\ref{sec:gluing} and~\ref{sec:knight}, of Theorem~\ref{thm:one}, and
 of $c\ge\LOWERBEST$ given the certificate, with only the standard axioms;
 \item the counting program is validated against independent enumerations and published values;
 \item the exactness of each $D(6\times L)$ and of $D(7\times60)$ rests on a proved upper bound and
@@ -1539,14 +1628,14 @@ bounds are verified by exact integer arithmetic;
 \item the upper bound of Theorem~\ref{thm:upper} is certified with rounding toward $+\infty$ and
 checked again with exact integers for every $m\le9$, and for $m\le6$ and $m=9$ also by a second
 implementation of the operator.
-\item the certificate of Theorem~A is checked in exact integers by a program separate from the one
+\item the certificate of Theorem~\ref{thm:two} is checked in exact integers by a program separate from the one
 that produced it, and the explicit tours of its proof by a third program, in Python, that recomputes
 the boundary states from the edges.
 \end{itemize}
-For Theorem~B, the proof is checked by the Lean kernel; what a reader still has to check is that the
-Lean statement and definitions say what Theorem~B says (Section~\ref{sec:lean}). The two lemmas of
-Theorem~A proved by hand (Lemma~\ref{lem:strip} and the composite block) have no such check, but
-$c\ge\LOWERBEST$ does not depend on them, by the second route of Section~\ref{sec:lean}.
+For Theorem~\ref{thm:one}, the proof is checked by the Lean kernel; what a reader still has to check is that the
+Lean statement and definitions say what Theorem~\ref{thm:one} says (Section~\ref{sec:lean}). The two lemmas of
+Theorem~\ref{thm:direct} proved by hand (Lemma~\ref{lem:strip} and the composite block) have no such check, but
+$c\ge\LOWERBEST$ (Theorem~\ref{thm:two}) does not depend on them.
 These checks are independent of the code, not of the tool: the second implementation of the
 upper bound, the brute-force counters and the Lean proofs were also written with the same AI
 assistant. What makes them useful is that they compute the same quantities by different methods
