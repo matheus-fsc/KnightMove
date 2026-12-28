@@ -45,6 +45,7 @@
 %      Teorema 3 = cota superior (antigo C); construcao direta com portas em secao propria.
 %  v9.7 (2026-12-28) -- 'note' passa a 'article'; certificados no Zenodo (DOI reservado 10.5281/zenodo.25726399);
 %      agradecimento ao orientador. Sem mudanca de resultado.
+%  v9.8 (2026-12-28) -- Conjectura c = e no fim da Discussao, proposta pelo orientador; 5 referencias novas.
 %
 %  Compile: pdflatex nota.tex (tres passadas). Dados: KnightMove, branch nota/v2,
 %  experiments/11_cota_colagem, 12_cota_superior, 22_limite_moldura e 26_cota_faixas.
@@ -1555,6 +1556,47 @@ with the floating-point value of $\lambda_7^{1/7}$ to about $10^{-6}$.
 follows from the argument of Feder and Subi, and by the computer-assisted bound of
 Theorem~\ref{thm:upper}.
 
+\subsection*{A speculative conjecture}
+
+The existence of the growth constant allows us to interpret
+\[
+s=\lim_{\substack{n\to\infty\\ n\text{ even}}}\frac{\log N(n)}{n^2}=\log c
+\]
+as the dimensionless configurational entropy per site of a fully compact Hamiltonian polymer on the knight's graph.
+This interpretation connects our problem to the statistical mechanics of compact polymers and fully packed loop
+models, studied on other lattices~\cite{Batchelor1994,JacobsenKondev1998}.
+
+Euler's number already appears in the mean-field approximation for Hamiltonian walks, which predicts a growth constant
+of $q/e$, where $q$ is the coordination number of the lattice~\cite{Orland1985}. The corresponding Bethe approximation
+gives~\cite{Lise1998}
+\[
+c_{\mathrm{Bethe}}(q)=(q-1)\Bigl(1-\frac2q\Bigr)^{q/2-1}.
+\]
+On the knight's graph all but $O(n)$ squares have degree $q=8$, and these expressions give the heuristic estimates
+\[
+c_{\mathrm{MF}}=\frac8e\approx2.943036,\qquad c_{\mathrm{Bethe}}=\frac{189}{64}=2.953125 .
+\]
+Neither approximation accounts for the geometric correlations of the knight's moves or for the global connectivity of a
+closed tour, and such estimates are not exact in general: on the triangular lattice $q/e\approx2.207$, while the
+numerical value is about $2.095$~\cite{Higuchi1999}.
+
+The certified bounds $\LOWERBEST\le c\le\UPPERBEST$ are compatible with the particularly simple value $s=1$. The
+heuristic evidence does not single out this value, and in fact points above it: besides the two estimates, if
+$\log N(n)\approx n^2\log c+an+b$, the second difference of the exact values at $n=6,8,10$ gives $c\approx2.97$
+\empirical, an extrapolation from three small boards. The simplicity of $s=1$ and its entropy interpretation
+nevertheless motivate the following deliberately speculative conjecture.
+
+\begin{conjecture}\openp\label{conj:e}
+The growth constant of closed knight's tours is Euler's number: $c=e$. Equivalently, $N(n)=\exp\bigl(n^2+o(n^2)\bigr)$
+as $n\to\infty$ through even integers.
+\end{conjecture}
+
+\noindent The conjecture can be refuted by a finite computation: by Theorem~\ref{thm:one}, $c$ is a supremum, so $c=e$
+would give $N(h\times L)\le e^{hL}$ for all $h,L\ge6$, and a single board that violates this inequality would disprove it.
+Whether it is true or false, investigating it may clarify the interplay between local freedom, geometric correlations and
+global connectivity in Hamiltonian cycles of the knight's graph. Could the configurational entropy of closed knight's
+tours be exactly one nat per square?
+
 \section*{Code and data availability}
 
 The files used in this version are at \url{https://github.com/matheus-fsc/KnightMove}, in the branch
@@ -1623,7 +1665,8 @@ programs of their finite checks (\texttt{checador.c}, \texttt{portas.c}, \texttt
 \texttt{moldura.py});
 \item \emph{review and evaluation}: it reviewed drafts of the article, checked numbers against the
 result files, and ran and evaluated the computations. The review of Lemma~\ref{lem:frame} that led
-to its three explicit observations was also done by an AI assistant.
+to its three explicit observations was also done by an AI assistant. The discussion around
+Conjecture~\ref{conj:e} was drafted with AI assistants.
 \end{itemize}
 We relied on checks that do not depend on trusting it:
 \begin{itemize}
@@ -1678,9 +1721,15 @@ content.
 We thank Prof.\ Kenta Ozeki (Yokohama National University) for sending us the master's thesis of
 Fuga Otsuka~\cite{Otsuka2022} and for translating its main theorems.
 We thank Prof.\ Carlos Henrique da Silveira (Federal University of Itajub\'a, UNIFEI) for reading the
-manuscript and for suggestions on its title and on the order of the main results.
+manuscript, for suggestions on its title and on the order of the main results, and for proposing
+Conjecture~\ref{conj:e} and its interpretation as an entropy.
 
 \begin{thebibliography}{9}
+\bibitem{Batchelor1994}
+M.\,T.\ Batchelor, J.\ Suzuki, C.\,M.\ Yung,
+Exact results for Hamiltonian walks from the solution of the fully packed loop model on the honeycomb lattice,
+\emph{Physical Review Letters} 73 (1994) 2646--2649.
+
 \bibitem{Besa2022}
 J.\,J.\ Besa, T.\ Johnson, N.\ Mamano, M.\,C.\ Osegueda, P.\ Williams,
 Taming the knight's tour: minimizing turns and crossings,
@@ -1725,6 +1774,16 @@ H.\ Haanp\"a\"a, P.\,R.\,J.\ \"Osterg\aa rd,
 Counting Hamiltonian cycles in bipartite graphs,
 \emph{Mathematics of Computation} 83 (2014), no.~286, 979--995.
 
+\bibitem{Higuchi1999}
+S.\ Higuchi,
+Compact polymers on decorated square lattices,
+\emph{Journal of Physics A} 32 (1999) 3697--3709.
+
+\bibitem{JacobsenKondev1998}
+J.\,L.\ Jacobsen, J.\ Kondev,
+Field theory of compact polymers on the square lattice,
+\emph{Nuclear Physics B} 532 (1998) 635--688.
+
 \bibitem{Knuth8a}
 D.\,E.\ Knuth,
 \emph{The Art of Computer Programming}, Volume~4, Pre-Fascicle~8a: Hamiltonian paths and cycles,
@@ -1749,6 +1808,16 @@ diagrams, \emph{Electronic Journal of Combinatorics} 3 (1996) \#R5.
 K.-C.\ Lee, Y.\ Takefuji,
 Finding knight's tours on an $M\times N$ chessboard with $O(MN)$ hysteresis McCulloch--Pitts neurons,
 \emph{IEEE Trans.\ Systems, Man, and Cybernetics} 24 (1994), no.~2, 300--306.
+
+\bibitem{Lise1998}
+S.\ Lise, A.\ Maritan, A.\ Pelizzola,
+Bethe approximation for a semiflexible polymer chain,
+\emph{Physical Review E} 58 (1998) R5241--R5244.
+
+\bibitem{Orland1985}
+H.\ Orland, C.\ Itzykson, C.\ de Dominicis,
+An evaluation of the number of Hamiltonian paths,
+\emph{Journal de Physique Lettres} 46 (1985) 353--357.
 
 \bibitem{Otsuka2022}
 F.\ Otsuka,

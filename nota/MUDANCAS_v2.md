@@ -9,6 +9,9 @@ Teorema 1, sem portas; a construção com portas e bloco composto ficou em seç�
 de seções abaixo são os da ordem antiga. Os dois certificados grandes vão para o Zenodo
 (doi:10.5281/zenodo.25726399). Nenhum número mudou.
 
+**Conjectura c = e (v9.8, proposta pelo orientador).** Fecha a Discussão, declarada como especulativa. O texto diz que as
+estimativas de campo médio (8/e), de Bethe (189/64) e a extrapolação de N(6), N(8), N(10) apontam para um valor maior.
+
 **Resultados.** A nota passa a se organizar em três teoremas.
 
 - **Teorema A (cota inferior):** limsup N(n)^{1/n²} ≥ 2,098698, sem condições. A cota vem de blocos
