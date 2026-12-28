@@ -101,3 +101,5 @@ c = lim_{n par} N(n)^{1/n²} existe e é igual a sup_{h,L≥6} N(h×L)^{1/(hL)}.
 A cota c ≥ 2,001846 vale para todo n par grande, não só para 420 | n. Uma cota
 rigorosa acima disso pede uma contagem exata de N(h×L), por exemplo N(7×60),
 que não foi feita.
+
+`figura.py` gera a figura da moldura do artigo (`nota/fig_frame.tex`) a partir de `construcao.py`.

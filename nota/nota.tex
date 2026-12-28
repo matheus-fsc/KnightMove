@@ -48,6 +48,7 @@
 %  v9.8 (2026-12-28) -- Conjectura c = e no fim da Discussao, proposta pelo orientador; 5 referencias novas.
 %  v9.9 (2026-12-28) -- pergunta sobre c perto de 8/e, depois da conjectura.
 %  v9.10 (2026-12-28) -- agradecimento ao orientador reescrito; ORCID do autor.
+%  v9.11 (2026-12-28) -- figura da moldura (Teorema 1), gerada por experiments/22_limite_moldura/figura.py.
 %
 %  Compile: pdflatex nota.tex (tres passadas). Dados: KnightMove, branch nota/v2,
 %  experiments/11_cota_colagem, 12_cota_superior, 22_limite_moldura e 26_cota_faixas.
@@ -556,7 +557,8 @@ path $A_0-B_1-A_1-B_2-\dots-B_{k-1}-A_{k-1}$.
 With all gaps of $\mathcal S'$ equal to $6$ and $c_i=c'_i+4$ (or $c_i=c'_i+2$), this is a
 zigzag of pieces of width $6$; with gaps $6$ or $8$ and $c_i=c'_i+4$ it still applies.
 
-\paragraph{The construction.} Fix $h\ge6$ and an even $L\ge6$, and let $n$ be even and large. All
+\input{fig_frame}
+\paragraph{The construction.} Figure~\ref{fig:frame} shows an example. Fix $h\ge6$ and an even $L\ge6$, and let $n$ be even and large. All
 pieces below have both sides at least $6$ and not both odd, so each has a closed knight's tour by
 Schwenk's theorem~\cite{Schwenk1991}; in particular $N(P)\ge1$.
 
@@ -1639,7 +1641,8 @@ height $7$ (about $188$\,MB compressed) is in the data record described below, a
 regenerates it;
 \item the frame of Theorem~\ref{thm:one} (\texttt{experiments/22\_limite\_moldura}): the written proof
 \texttt{prova.md} with \texttt{adendo\_lema6.md}, the reference construction \texttt{construcao.py},
-and the checks \texttt{moldura.py}, \texttt{varre.py}, \texttt{varre\_grande.py} with their results;
+the checks \texttt{moldura.py}, \texttt{varre.py}, \texttt{varre\_grande.py} with their results, and
+\texttt{figura.py}, which draws Figure~\ref{fig:frame};
 \item the upper-bound programs \texttt{cotasup.c} and \texttt{cotasup\_omp.c}, the integer checkers
 \texttt{verifica\_inteiro.c} and \texttt{cert\_intNB.c}, the checker \texttt{cert\_dbl.c}, the
 Kaggle notebooks, the validation scripts and logs (\texttt{experiments/12\_cota\_superior}); the
