@@ -43,6 +43,8 @@
 %  v9.6 (2026-12-28) -- reorganizacao, sem mudar numeros: Teorema 1 = existencia (antigo B),
 %      Teorema 2 = cota inferior pela rota do Teorema 1, sem portas (antigo A via teoremaA),
 %      Teorema 3 = cota superior (antigo C); construcao direta com portas em secao propria.
+%  v9.7 (2026-12-28) -- 'note' passa a 'article'; certificados no Zenodo (DOI reservado 10.5281/zenodo.25726399);
+%      agradecimento ao orientador. Sem mudanca de resultado.
 %
 %  Compile: pdflatex nota.tex (tres passadas). Dados: KnightMove, branch nota/v2,
 %  experiments/11_cota_colagem, 12_cota_superior, 22_limite_moldura e 26_cota_faixas.
@@ -188,7 +190,7 @@ On December 18--19, 2026 we repeated the search in the Web of Science Core Colle
 matches after removing applications such as image encryption). The thesis~\cite{Otsuka2022} is not
 indexed by these databases; it was sent to us by its supervisor. On December 28, 2026 we searched
 arXiv, Zenodo and the web for work on the asymptotic number of knight's tours that appeared after
-December 19, 2026, and found none other than the release of an earlier version of this note.
+December 19, 2026, and found none other than the release of an earlier version of this article.
 
 \paragraph{Results.} Let
 \[
@@ -251,7 +253,7 @@ every even $L\ge6$ and every $n$ divisible by $h$ and by $L$, $N(n)\ge D(h\times
 Elementary, and formalized in Lean~4 without \texttt{sorry} (Section~\ref{sec:lean}).
 \item \emph{Exact counts} \cassisted{}: $D(6\times L)$ for $L\le100$ and $D(7\times60)$
 (Section~\ref{sec:computation}), which give $\limsup_nN(n)^{1/n^2}\ge1.942605$ and $\ge2.001846$
-(Propositions~\ref{thm:main} and~\ref{thm:mainprime}). These were the bounds of the earlier versions of this note;
+(Propositions~\ref{thm:main} and~\ref{thm:mainprime}). These were the bounds of the earlier versions of this article;
 Theorem~\ref{thm:two} supersedes them.
 \item \emph{Theorem~\ref{thm:direct}} \cassisted{}: $\limsup_nN(n)^{1/n^2}\ge\LOWERBEST$,
 from the gluing theorem, the same integer certificate, three further finite checks, and two
@@ -304,7 +306,7 @@ for the square grid. The files served under this identifier on December 28, 2026
 by the same author, so we have not seen that argument; they do show (Theorem~12 there) that the growth
 rates of strips, normalized by height, converge to the supremum of the normalized cycle counts of
 rectangles, by joining blocks at fixed corner squares.
-The similarity with this note is of method: strips, gluing, and Collatz--Wielandt certificates.
+The similarity with this article is of method: strips, gluing, and Collatz--Wielandt certificates.
 The existence arguments differ. In the grid, two blocks stacked one above the other always share a
 $4$-cycle made of two corner edges and two vertical edges, so a regular array of blocks glues
 directly~\cite[Lemmas~2.1--2.2]{Hernandez2026}. The knight's graph has edges of range $2$ and is not
@@ -833,7 +835,7 @@ special bound $3.019\cdot10^{22}$ that Kyek, Parberry and Wegener prove for $n=8
 \cite[Theorem~7]{KPW1997}, and than the $2.544\cdot10^{17}$ that Schr\"oer and
 Wegener~\cite{SchroerWegener1998} obtained by computing the permanent exactly; neither of these
 is an asymptotic bound. (An earlier
-draft of this note stated the weaker $N(n)<3.7644^{n^2}$, from Br\'egman's theorem alone.)
+draft of this article stated the weaker $N(n)<3.7644^{n^2}$, from Br\'egman's theorem alone.)
 Searches in Scopus (December 19, 2026) and on the web found no upper bound for knight's tours
 better than $4^{n^2}$, and in the literature we consulted no upper bound better than this
 generic $3.5671^{n^2}$.
@@ -1080,7 +1082,7 @@ $h\mid n$ and $L\mid n$, then $N(n)\ge D(h\times L)^{n^2/(hL)}$.
 \end{theorem}
 
 With the exact values of Section~\ref{sec:computation}, Theorem~\ref{thm:knight} gives the two
-bounds of the earlier versions of this note. Theorems~\ref{thm:two} and~\ref{thm:direct} supersede them;
+bounds of the earlier versions of this article. Theorems~\ref{thm:two} and~\ref{thm:direct} supersede them;
 we keep them because they rest only on exact counts, without the strip lemma.
 
 \begin{proposition}\cassisted\label{thm:main}
@@ -1129,7 +1131,7 @@ obtained.
 The integer weights are only ever added, never multiplied, so the computation modulo $p$ is the
 exact count reduced modulo $p$.
 
-\paragraph{Validation} \verified. All of the following were re-run for this note (log
+\paragraph{Validation} \verified. All of the following were re-run for this article (log
 \texttt{validacao.log}):
 \begin{itemize}
 \item Without forced edges, the program reproduces the known numbers of closed tours of the
@@ -1577,7 +1579,7 @@ and \texttt{lambda6.py}, the list of primes, the logs, and the files
 \texttt{arredonda.py}, the checker \texttt{checador.c}, \texttt{portas.c}, \texttt{confere\_passeio.py},
 \texttt{testa\_reflexao.py}, \texttt{cota\_decimal.py}, the Kaggle pipeline, the explicit tours and the
 logs in \texttt{resultados/}, and the written proof \texttt{teorema\_A.md}; the certificate file for
-height $7$ (about $188$\,MB compressed) is not included, but its SHA-256 is, and the pipeline
+height $7$ (about $188$\,MB compressed) is in the data record described below, and the pipeline
 regenerates it;
 \item the frame of Theorem~\ref{thm:one} (\texttt{experiments/22\_limite\_moldura}): the written proof
 \texttt{prova.md} with \texttt{adendo\_lema6.md}, the reference construction \texttt{construcao.py},
@@ -1585,12 +1587,18 @@ and the checks \texttt{moldura.py}, \texttt{varre.py}, \texttt{varre\_grande.py}
 \item the upper-bound programs \texttt{cotasup.c} and \texttt{cotasup\_omp.c}, the integer checkers
 \texttt{verifica\_inteiro.c} and \texttt{cert\_intNB.c}, the checker \texttt{cert\_dbl.c}, the
 Kaggle notebooks, the validation scripts and logs (\texttt{experiments/12\_cota\_superior}); the
-test vector \texttt{w9.f32} ($4.65$\,GB) is not included, but its SHA-256 is, and the notebook
+test vector \texttt{w9.f32} ($4.65$\,GB) is in the data record described below, and the notebook
 \texttt{kaggle/cotasup\_m9\_cert.ipynb} regenerates it in about four hours;
-\item the source of this note and the script \texttt{nota/conferencia\_otsuka/arv.py} of the footnote on
+\item the source of this article and the script \texttt{nota/conferencia\_otsuka/arv.py} of the footnote on
 spanning trees;
-\item a README (in Portuguese) with the command that reproduces each number in this note.
+\item a README (in Portuguese) with the command that reproduces each number in this article.
 \end{itemize}\end{sloppypar}
+\noindent The two certificates that are too large for the repository, \texttt{h7\_completa\_cert.bin.gz}
+(Theorem~\ref{thm:two}) and \texttt{w9.f32} (Theorem~\ref{thm:three}), are archived in full at Zenodo as
+\href{https://doi.org/10.5281/zenodo.25726399}{doi:10.5281/zenodo.25726399}, with their formats, their
+SHA-256 hashes and the checker for each, so that both bounds can be checked without repeating the
+computations that produced them.
+
 The computation for $L=100$ takes about $24$ minutes with $4$ processes on a desktop machine
 (\texttt{passo4\_h6.log}).
 
@@ -1604,7 +1612,7 @@ upper-bound programs and their validation scripts;
 \item \emph{formal proof}: it wrote most of the Lean formalization of the gluing theorem, and the
 formalizations of Theorem~\ref{thm:one}, including the sanity lemmas, and of Theorem~\ref{thm:two} given its certificate were
 also written with the assistant (Claude Opus~5.6);
-\item \emph{text and literature}: it drafted this note, ran literature searches (Scopus, Web of
+\item \emph{text and literature}: it drafted this article, ran literature searches (Scopus, Web of
 Science, publishers' sites, arXiv, Zenodo) and checked the bibliographic data against the sources;
 for this version it read the Japanese thesis~\cite{Otsuka2022} (with the translation of its main
 theorems sent by K.~Ozeki), recomputed the spanning-tree numbers of the footnote in the
@@ -1613,7 +1621,7 @@ introduction (\texttt{arv.py}), and read both versions of~\cite{Hernandez2026} i
 Theorem~\ref{thm:direct}, the frame construction and the proof of Lemma~\ref{lem:frame}, and helped write the
 programs of their finite checks (\texttt{checador.c}, \texttt{portas.c}, \texttt{confere\_passeio.py},
 \texttt{moldura.py});
-\item \emph{review and evaluation}: it reviewed drafts of the note, checked numbers against the
+\item \emph{review and evaluation}: it reviewed drafts of the article, checked numbers against the
 result files, and ran and evaluated the computations. The review of Lemma~\ref{lem:frame} that led
 to its three explicit observations was also done by an AI assistant.
 \end{itemize}
@@ -1662,13 +1670,15 @@ significant digit, because the iteration stopped at a different $w$, and gives t
 per square. This checks the compilation, the directed rounding on another platform and
 determinism; it is the same program, not an independent check of the method.
 
-The author has read and checked the arguments in this note and takes full responsibility for its
+The author has read and checked the arguments in this article and takes full responsibility for its
 content.
 
 \section*{Acknowledgements}
 
 We thank Prof.\ Kenta Ozeki (Yokohama National University) for sending us the master's thesis of
 Fuga Otsuka~\cite{Otsuka2022} and for translating its main theorems.
+We thank Prof.\ Carlos Henrique da Silveira (Federal University of Itajub\'a, UNIFEI) for reading the
+manuscript and for suggestions on its title and on the order of the main results.
 
 \begin{thebibliography}{9}
 \bibitem{Besa2022}

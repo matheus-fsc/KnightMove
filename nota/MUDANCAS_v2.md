@@ -2,6 +2,13 @@
 
 **Título novo:** *The Growth Constant of Closed Knight's Tours: Existence and Certified Bounds of 2.0986 and 3.1334*.
 
+**Ordem final (v9.6 e v9.7, sugestão do orientador).** O artigo abre pela existência da constante. O texto abaixo usa as
+letras antigas: **B é o Teorema 1** (existência), **A é o Teorema 2** (cota inferior) e **C é o Teorema 3** (cota superior);
+o Corolário AB é o corolário que vem logo depois deles. A prova principal do Teorema 2 é agora a que usa o
+Teorema 1, sem portas; a construção com portas e bloco composto ficou em seção própria, como segunda prova. Os números
+de seções abaixo são os da ordem antiga. Os dois certificados grandes vão para o Zenodo
+(doi:10.5281/zenodo.25726399). Nenhum número mudou.
+
 **Resultados.** A nota passa a se organizar em três teoremas.
 
 - **Teorema A (cota inferior):** limsup N(n)^{1/n²} ≥ 2,098698, sem condições. A cota vem de blocos
