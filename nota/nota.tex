@@ -46,6 +46,7 @@
 %  v9.7 (2026-12-28) -- 'note' passa a 'article'; certificados no Zenodo (DOI reservado 10.5281/zenodo.25726399);
 %      agradecimento ao orientador. Sem mudanca de resultado.
 %  v9.8 (2026-12-28) -- Conjectura c = e no fim da Discussao, proposta pelo orientador; 5 referencias novas.
+%  v9.9 (2026-12-28) -- pergunta sobre c perto de 8/e, depois da conjectura.
 %
 %  Compile: pdflatex nota.tex (tres passadas). Dados: KnightMove, branch nota/v2,
 %  experiments/11_cota_colagem, 12_cota_superior, 22_limite_moldura e 26_cota_faixas.
@@ -1596,6 +1597,17 @@ would give $N(h\times L)\le e^{hL}$ for all $h,L\ge6$, and a single board that v
 Whether it is true or false, investigating it may clarify the interplay between local freedom, geometric correlations and
 global connectivity in Hamiltonian cycles of the knight's graph. Could the configurational entropy of closed knight's
 tours be exactly one nat per square?
+
+The numbers above suggest a competing possibility, in which Euler's number enters through the degree: that $c$ is close
+to $8/e$. There is a simple heuristic reason. If a fraction $t$ of the squares has been visited and the visited squares
+are well spread, the next step has about $8(1-t)$ choices, and
+\[
+\int_0^1\log\bigl(8(1-t)\bigr)\,dt=\log 8-1=\log\frac8e .
+\]
+We do not expect equality, since on the square lattice $4/e\approx1.4715$ differs slightly from the numerical value
+$1.473$~\cite{Higuchi1999}. The two possibilities exclude each other, and our bounds do not decide between them.
+
+\medskip\noindent\textbf{Question} \openp. How close is $c$ to $8/e$? In particular, is $c>e$?
 
 \section*{Code and data availability}
 
