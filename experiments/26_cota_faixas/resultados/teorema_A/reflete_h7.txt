@@ -1,0 +1,4 @@
+S: 16126879 estados (leitura e indice 18.8 s)
+estados s de S com sigma(s) fora de S: 0 de 16126879; pontos fixos de sigma: 4883 (39.8 s)
+sigma(semente) no formato lb: 0000000000000000 0000231302111111, em S: sim
+RESULTADO: PASSOU, sigma(S) = S

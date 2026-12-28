@@ -1,0 +1,1 @@
+[mede] saida=0 tempo=56.6s cpu=52.3s pico_RSS=150MB

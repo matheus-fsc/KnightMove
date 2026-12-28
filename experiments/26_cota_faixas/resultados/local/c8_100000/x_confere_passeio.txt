@@ -1,0 +1,4 @@
+ok: ciclo hamiltoniano de saltos de cavalo em 8 x 23 (184 casas)
+ok: o prefixo de 20 colunas termina no estado 00000000000000003111014431110122
+ok: estado em S com peso x = 26583588570; completamento em b = 3 colunas
+RESULTADO: PASSOU

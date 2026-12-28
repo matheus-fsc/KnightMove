@@ -1,0 +1,7 @@
+S: 299755 estados, max x = 1099511627776; S1: c7_300000/x_s1.bin (298495 estados)
+passo 1: 298495 estados em y (9.0 s)
+passo 2: feito (20.7 s)
+P/Q = 6295232023/1000000
+estados com Q*z < P*x: 0 de 299755
+minimo de z/x no estado 00000000000000000000431554232111: z = 62483008855442, x = 9925399825  (informativo: z/x = 6295.26366263)
+RESULTADO: PASSOU  (tempo 20.7 s)

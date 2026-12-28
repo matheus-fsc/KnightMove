@@ -1,0 +1,7 @@
+R 6
+quente 16
+n_final 36
+K 100000
+M 300000
+estados_x 99191
+estados_s1 99305

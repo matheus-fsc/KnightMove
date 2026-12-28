@@ -1,0 +1,3 @@
+passo duplo 1: camada com 9459 estados de S, faltam 16117420 (17.5 s)
+passo duplo 2: camada com 4812962 estados de S, faltam 11313917 (79.2 s)
+rc=137

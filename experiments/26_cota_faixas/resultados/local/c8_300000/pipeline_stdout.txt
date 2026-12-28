@@ -1,0 +1,14 @@
+[       0s] maquina: 16 nucleos | MemTotal:       15973228 kB | MemAvailable:   10418976 kB
+[       0s] sha256 lbx.c 3838ffd79a8667ddeb6020b996e299a3b96bc1dc383b91b536c72d9ced865569
+[       0s] sha256 checador.c 4128910ffa54d6ca1613f6b8d4a686c515e137d8008f28672d005bb223c6542a
+[       0s] sha256 arredonda.py 7f5f6fac714c5d4f1b4720f251ea8c4ebb51548d33dc395fc5f0e18bd98cdea7
+[       0s] sha256 confere_passeio.py 44c58ea70e94f099eb6f50dd3288c49f30479bdfdb17ba52a85ff05bafd77215
+[       2s] ultima linha lbx: R=8 K=300000 M=1350000 n=40 estados=293719 (meio max 2345589) crescimento^(1/2R)=1.74773  CERT min=1.74773 zeros=0  mu_min=7578.94416 mu_max=7578.94731 (max-min)/min=4.15e-07
+[       2s] faixa cortada | S1 = c8_300000/x_s1.bin
+[       2s] rc=0 0s: /home/math/Dev/KnightMove/venv/bin/python -I src_t/arredonda.py c8_300000/x_x.bin c8_300000/x_cert.bin 40 c8_300000/x_excl.txt -> x_arredonda0.txt
+[     151s] rc=0 149s: c8_300000/checador verifica 8 c8_300000/x_cert.bin c8_300000/x_s1.bin 7578906265 1000000 c8_300000/x_falhas0.txt -> x_verifica0.txt
+[     151s] certificado: PASSOU P/Q = 7578906265/1000000 sha256 cert 7b7feb8ab64c4f4d9656005485a90feb294789806c1ec86ad2263f4bff1409ba
+[     152s] rc=0 1s: c8_300000/checador passeio 8 c8_300000/x_cert.bin 20 16 1 500 -> x_passeio.txt
+[     152s] rc=0 0s: /home/math/Dev/KnightMove/venv/bin/python -I src_t/confere_passeio.py c8_300000/out/x_passeio.txt c8_300000/x_cert.bin -> x_confere_passeio.txt
+[     303s] rc=0 151s: c8_300000/checador alcanca_semente 8 c8_300000/x_cert.bin c8_300000/x_s1.bin 0000000000000000 4111211041113312 40 -> x_alcanca.txt
+[     303s] fim

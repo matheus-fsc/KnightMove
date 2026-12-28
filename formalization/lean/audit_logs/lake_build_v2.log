@@ -1,0 +1,32 @@
+seg 28 dez 2026 13:55:45 -03
+✔ [2603/2628] Built KnightTour.Gluing.Switch
+✔ [2604/2628] Built KnightTour.TeoremaB.Limite
+✔ [2605/2628] Built KnightTour.Gluing.Fuse
+✔ [2606/2628] Built KnightTour.Gluing.Map
+✔ [2607/2628] Built KnightTour.Gluing.Tree
+⚠ [2608/2628] Built KnightTour.Gluing.Knight
+warning: ././././KnightTour/Gluing/Knight.lean:253:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2609/2628] Built KnightTour.Gluing.KnightH
+✔ [2610/2628] Built KnightTour.Gluing
+✔ [2611/2628] Built KnightTour.TeoremaB.Produto
+✔ [2612/2628] Built KnightTour.TeoremaB.Defs
+✔ [2613/2628] Built KnightTour.TeoremaB.Segmentos
+✔ [2614/2628] Built KnightTour.TeoremaB.Contagem
+✔ [2615/2628] Built KnightTour.TeoremaB.Enchimento
+✔ [2616/2628] Built KnightTour.TeoremaB.Particao
+✔ [2617/2628] Built KnightTour.TeoremaB.Conexidade
+✔ [2618/2628] Built KnightTour.TeoremaB.Parametros
+✔ [2619/2628] Built KnightTour.TeoremaB.Colagem
+✔ [2620/2628] Built KnightTour.TeoremaB.Teorema
+✔ [2621/2628] Built KnightTour.TeoremaA.Defs
+✔ [2622/2628] Built KnightTour.TeoremaB.Explicita
+✔ [2623/2628] Built KnightTour.TeoremaB.Sanidade
+⚠ [2624/2628] Built KnightTour.TeoremaA.Fecho
+warning: ././././KnightTour/TeoremaA/Fecho.lean:281:25: unused variable `hh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2625/2628] Built KnightTour.TeoremaA.Passo
+✔ [2626/2628] Built KnightTour.TeoremaA.Teorema
+✔ [2627/2628] Built KnightTour
+Build completed successfully.
+lake build  221,05s user 9,00s system 250% cpu 1:31,81 total

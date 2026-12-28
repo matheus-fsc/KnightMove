@@ -1,0 +1,34 @@
+structure KnightTour.TeoremaA.Certificado (h a b P Q : ℕ) : Type
+number of parameters: 5
+fields:
+  KnightTour.TeoremaA.Certificado.x : Estado h → ℕ
+  KnightTour.TeoremaA.Certificado.alcanca : ∀ (s : Estado h), self.x s ≠ 0 → 1 ≤ v h a s
+  KnightTour.TeoremaA.Certificado.cresce : ∀ (t : Estado h),
+    P * self.x t ≤ Q * ∑ u : Estado h, (∑ s : Estado h, self.x s * T s u) * T u t
+  KnightTour.TeoremaA.Certificado.s₀ : Estado h
+  KnightTour.TeoremaA.Certificado.s₀_pos : self.x self.s₀ ≠ 0
+  KnightTour.TeoremaA.Certificado.C : Arestas
+  KnightTour.TeoremaA.Certificado.fecha : Fecha self.s₀ b self.C
+constructor:
+  KnightTour.TeoremaA.Certificado.mk {h a b P Q : ℕ} (x : Estado h → ℕ)
+    (alcanca : ∀ (s : Estado h), x s ≠ 0 → 1 ≤ v h a s)
+    (cresce : ∀ (t : Estado h), P * x t ≤ Q * ∑ u : Estado h, (∑ s : Estado h, x s * T s u) * T u t) (s₀ : Estado h)
+    (s₀_pos : x s₀ ≠ 0) (C : Arestas) (fecha : Fecha s₀ b C) : Certificado h a b P Q
+@cota_faixa : ∀ {h a b P Q : ℕ},
+  6 ≤ h →
+    0 < Q → 4 ≤ a + b → Certificado h a b P Q → (↑P / ↑Q) ^ (1 / (2 * ↑h)) ≤ ⨆ p, KnightTour.TeoremaB.rate (↑p).1 (↑p).2
+@cota_faixa_limite : ∀ {h a b P Q : ℕ},
+  6 ≤ h →
+    0 < Q →
+      4 ≤ a + b →
+        Certificado h a b P Q →
+          ∀ {c : ℝ},
+            Filter.Tendsto (fun k => KnightTour.TeoremaB.rate (2 * k) (2 * k)) Filter.atTop (nhds c) →
+              (↑P / ↑Q) ^ (1 / (2 * ↑h)) ≤ c
+@teoremaA : ∀ {a b : ℕ},
+  4 ≤ a + b → Certificado 7 a b 32158956904 1000000 → 2.098698 ≤ ⨆ p, KnightTour.TeoremaB.rate (↑p).1 (↑p).2
+'KnightTour.TeoremaA.v_passo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaA.v_fecha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaA.cota_faixa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaA.cota_faixa_limite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaA.teoremaA' depends on axioms: [propext, Classical.choice, Quot.sound]

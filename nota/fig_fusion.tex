@@ -1,0 +1,81 @@
+% Figure: the two kinds of fusion, drawn for the smallest block allowed (L = 6, l = 3),
+% and the spanning tree of blocks. Coordinates: x = column, y = -row (row 0 on top).
+% Door coordinates are exactly those of `fourDoors` (Lean) / crt.py, shifted to global position.
+\begin{figure}[t]
+\centering
+\tikzset{
+  sq/.style={draw=black!25, line width=0.2pt},
+  blk/.style={draw=black, line width=0.9pt},
+  door/.style={draw=blue!70!black, line width=1.3pt, densely dashed},
+  odoor/.style={draw=blue!40, line width=0.8pt},
+  cross/.style={draw=red!80!black, line width=1.6pt},
+  vtx/.style={circle, fill=black, inner sep=1.1pt},
+}
+% \cell{row}{col}: centre of square (row, col)
+\newcommand{\cell}[2]{(#2+0.5,-#1-0.5)}
+\begin{tikzpicture}[scale=0.43]
+  % ---------- (a) horizontal fusion: parent block columns 0..5, child block columns 6..11
+  \foreach \r in {0,...,5} \foreach \c in {0,...,11} \draw[sq] (\c,-\r) rectangle ++(1,-1);
+  \draw[blk] (0,0) rectangle (6,-6);  \draw[blk] (6,0) rectangle (12,-6);
+  % other doors of both blocks (unused by this fusion), light
+  \draw[odoor] \cell{1}{0} -- \cell{3}{1};     % W door of parent
+  \draw[odoor] \cell{0}{2} -- \cell{1}{4};     % N door of parent
+  \draw[odoor] \cell{4}{3} -- \cell{5}{5};     % S door of parent
+  \draw[odoor] \cell{2}{10} -- \cell{4}{11};   % E door of child
+  \draw[odoor] \cell{0}{8} -- \cell{1}{10};    % N door of child
+  \draw[odoor] \cell{4}{9} -- \cell{5}{11};    % S door of child
+  % the two doors removed by the fusion
+  \draw[door] \cell{2}{4} -- \cell{4}{5};      % up door  a1a2 = E door of parent
+  \draw[door] \cell{1}{6} -- \cell{3}{7};      % down door b1b2 = W door of child
+  % the two crossing knight moves added
+  \draw[cross] \cell{2}{4} -- \cell{1}{6};     % a1 b1
+  \draw[cross] \cell{4}{5} -- \cell{3}{7};     % a2 b2
+  \node[vtx] at \cell{2}{4} {}; \node[vtx] at \cell{4}{5} {};
+  \node[vtx] at \cell{1}{6} {}; \node[vtx] at \cell{3}{7} {};
+  \node[font=\scriptsize, above left]  at \cell{2}{4} {$a_1$};
+  \node[font=\scriptsize, below left]  at \cell{4}{5} {$a_2$};
+  \node[font=\scriptsize, above right] at \cell{1}{6} {$b_1$};
+  \node[font=\scriptsize, below right] at \cell{3}{7} {$b_2$};
+  \node[font=\small] at (6,-7.3) {(a) horizontal fusion};
+
+  % ---------- (b) vertical fusion: parent rows 0..5, child rows 6..11 (shifted right by 15)
+  \begin{scope}[xshift=15cm]
+  \foreach \r in {0,...,11} \foreach \c in {0,...,5} \draw[sq] (\c,-\r) rectangle ++(1,-1);
+  \draw[blk] (0,0) rectangle (6,-6);  \draw[blk] (0,-6) rectangle (6,-12);
+  \draw[odoor] \cell{1}{0} -- \cell{3}{1};  \draw[odoor] \cell{2}{4} -- \cell{4}{5};
+  \draw[odoor] \cell{0}{2} -- \cell{1}{4};
+  \draw[odoor] \cell{7}{0} -- \cell{9}{1};  \draw[odoor] \cell{8}{4} -- \cell{10}{5};
+  \draw[odoor] \cell{10}{3} -- \cell{11}{5};
+  \draw[door] \cell{5}{5} -- \cell{4}{3};      % up door  a1a2 = S door of parent
+  \draw[door] \cell{7}{4} -- \cell{6}{2};      % down door b1b2 = N door of child
+  \draw[cross] \cell{5}{5} -- \cell{7}{4};     % a1 b1
+  \draw[cross] \cell{4}{3} -- \cell{6}{2};     % a2 b2
+  \node[vtx] at \cell{5}{5} {}; \node[vtx] at \cell{4}{3} {};
+  \node[vtx] at \cell{7}{4} {}; \node[vtx] at \cell{6}{2} {};
+  \node[font=\scriptsize, right] at \cell{5}{5} {$a_1$};
+  \node[font=\scriptsize, above left] at \cell{4}{3} {$a_2$};
+  \node[font=\scriptsize, right] at \cell{7}{4} {$b_1$};
+  \node[font=\scriptsize, left] at \cell{6}{2} {$b_2$};
+  \node[font=\small] at (3,-13.3) {(b) vertical fusion};
+  \end{scope}
+
+  % ---------- (c) spanning tree of a 3 x 4 grid of blocks
+  \begin{scope}[xshift=24.5cm, yshift=-1cm]
+  \foreach \R in {0,1,2} \foreach \C in {0,...,3}
+    \draw[blk, fill=black!5] (2.2*\C,-2.2*\R) rectangle ++(1.6,-1.6);
+  \foreach \R in {0,1,2} \foreach \C in {1,2,3}
+    \draw[cross, -{Latex[length=2mm]}] (2.2*\C-0.6,-2.2*\R-0.8) -- (2.2*\C,-2.2*\R-0.8);
+  \foreach \R in {1,2}
+    \draw[cross, -{Latex[length=2mm]}] (0.8,-2.2*\R+0.6) -- (0.8,-2.2*\R);
+  \node[font=\scriptsize] at (0.8,-0.8) {$0$};
+  \node[font=\small] at (3.9,-8.3) {(c) block tree};
+  \end{scope}
+\end{tikzpicture}
+\caption{Fusions for $6\times L$ blocks, drawn for $L=6$ ($\ell=3$). Thin light lines:
+doors of the blocks not used by the fusion shown. Dashed: the two doors $a_1a_2$ (parent) and
+$b_1b_2$ (child) removed by the fusion. Thick: the two knight moves $a_1b_1$, $a_2b_2$ added.
+The four edges form a $4$-cycle of the knight graph (a ``rhombus'') crossing the block
+boundary. (c)~The blocks are fused along a spanning tree: each row is a chain from left to
+right, and the first column is a chain from top to bottom; block $0$ is the root.}
+\label{fig:fusion}
+\end{figure}

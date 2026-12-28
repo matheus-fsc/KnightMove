@@ -1,0 +1,12 @@
+R=6 K=2000000 M=0 n=22 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00042  CERT min=2.00020 zeros=0  mu_min=4100.99866 mu_max=4115.1638 (max-min)/min=0.00345
+R=6 K=2000000 M=0 n=24 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00033 zeros=0  mu_min=4104.23665 mu_max=4108.61346 (max-min)/min=0.00107
+R=6 K=2000000 M=0 n=26 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00040 zeros=0  mu_min=4105.81337 mu_max=4107.09566 (max-min)/min=0.000312
+R=6 K=2000000 M=0 n=28 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00042 zeros=0  mu_min=4106.36074 mu_max=4106.70561 (max-min)/min=8.4e-05
+R=6 K=2000000 M=0 n=30 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00042 zeros=0  mu_min=4106.43283 mu_max=4106.54382 (max-min)/min=2.7e-05
+R=6 K=2000000 M=0 n=32 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00043 zeros=0  mu_min=4106.48608 mu_max=4106.51974 (max-min)/min=8.2e-06
+R=6 K=2000000 M=0 n=34 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00043 zeros=0  mu_min=4106.49434 mu_max=4106.50473 (max-min)/min=2.53e-06
+R=6 K=2000000 M=0 n=36 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00043 zeros=0  mu_min=4106.49856 mu_max=4106.50213 (max-min)/min=8.71e-07
+R=6 K=2000000 M=0 n=38 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00043 zeros=0  mu_min=4106.49927 mu_max=4106.50047 (max-min)/min=2.91e-07
+R=6 K=2000000 M=0 n=40 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00043 zeros=0  mu_min=4106.49982 mu_max=4106.5002 (max-min)/min=9.33e-08
+R=6 K=2000000 M=0 n=42 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00043 zeros=0  mu_min=4106.49991 mu_max=4106.50002 (max-min)/min=2.84e-08
+R=6 K=2000000 M=0 n=44 estados=788219 (meio max 1584979) crescimento^(1/2R)=2.00043  CERT min=2.00043 zeros=0  mu_min=4106.49996 mu_max=4106.49999 (max-min)/min=7.55e-09

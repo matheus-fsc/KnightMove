@@ -1,0 +1,32 @@
+% m9_entrada.tex — texto preparado para a entrada m = 9 (Tarefa 6 do PROMPT_v12).
+% Trocar os marcadores quando a saída do Kaggle chegar:
+%   [LF9] = lam_float   [LC9] = lam_cert (9 casas, arredondar p/ cima na 6ª)   [PC9] = por_casa_cert (arredondado p/ cima)
+%   [EST9] = estados_suporte (com \,)   [T9] = tempo em horas   [RSS9] = pico de memória em GB
+% Só incluir o corolário se [PC9] < 3.14159265 (λ_cert^(1/9) < π).
+
+% (1) Linha nova em \UPPERROWS (o Θ é o mesmo de m = 7, 8):
+9 & $(41,44,41)/64$ & [LF9] & [LC9] & [PC9] & [EST9]\\
+
+% (2) \UPPERBEST passa a ser [PC9]; o título e o resumo citam 3.1544 -> atualizar para o valor de m = 9.
+
+% (3) Parágrafo, logo depois de V5:
+(V6) \emph{The case $m=9$.} It has $3^{19}\approx1.16\cdot10^9$ states and does not fit in the
+memory of \texttt{cotasup.c}. We ran it with \texttt{cotasup\_omp.c} (SHA-256
+\texttt{3e3051a4\ldots f6a8}), an OpenMP version of the same operator (Definition~\ref{def:G}) that
+evaluates each vertex step by collecting the predecessors of every new state, so that no
+accumulator vector is needed and the loop over states runs in parallel; the certification is the
+same as in \texttt{cotasup.c}, in double precision with rounding toward $+\infty$ set in every
+thread. Before the run, the program reproduced the support and $\lambda_{\mathrm{float}}$ of
+\texttt{cotasup.c} for $m=4,\dots,8$, and each of its certificates for $m=4,\dots,8$ passes the
+integer check V5 (\texttt{valida\_omp.log}). On a Kaggle notebook (4 cores, 31\,GB, no swap) it
+reproduced the values for $m=6,8$ to every printed digit and gave, for $m=9$ and the $\Theta$ of
+$m=7,8$, $\lambda_{\mathrm{cert}}=[LC9]$ with $[EST9]$ states in the support, $w(x_0)>0$ and no
+violation, in [T9] hours and [RSS9]\,GB (\texttt{kaggle/cotasup\_m9.ipynb}, \texttt{resultado\_m9.log}).
+The test vector of this run was not exported, so V5 was not run for $m=9$; this certificate rests
+on one implementation and its directed rounding.
+
+% (4) Corolário (só se [PC9] < π), depois do parágrafo "The gap":
+\begin{corollary}\cassisted\label{cor:pi}
+$\limsup_{n\to\infty}N(n)^{1/n^2}\le[PC9]<\pi$.
+\end{corollary}
+\noindent The number $\pi$ plays no role in the proof; the comparison only places the bound.

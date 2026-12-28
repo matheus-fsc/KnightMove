@@ -1,0 +1,1 @@
+S: 9957920 estados, max x = 1099511627776; S1: /kaggle/tmp_work/h8_K1e7_s1.bin (9899887 estados)

@@ -1,0 +1,30 @@
+frame_bound : ∀ (h L n : ℕ),
+  6 ≤ h →
+    6 ≤ L →
+      Even L →
+        Even n →
+          46 + 2 * h + 2 * L ≤ n →
+            ∃ e,
+              KnightTour.Gluing.Nham h L ^ e ≤ KnightTour.Gluing.Nham n n ∧
+                (n - (28 + 2 * h)) * (n - (46 + 2 * L)) ≤ e * (h * L)
+@cota_explicita : ∀ {h L n : ℕ} {x : ℝ},
+  6 ≤ h →
+    6 ≤ L →
+      Even L →
+        Even n →
+          46 + 2 * h + 2 * L ≤ n →
+            1 ≤ x →
+              x ^ (h * L) ≤ ↑(KnightTour.Gluing.Nham h L) →
+                x ^ ((n - (28 + 2 * h)) * (n - (46 + 2 * L))) ≤ ↑(KnightTour.Gluing.Nham n n)
+cota_explicita_7_60 : 2.001846 ^ 420 ≤ ↑(KnightTour.Gluing.DblockH 7 30 ⋯ ⋯) →
+  ∀ {n : ℕ}, Even n → 180 ≤ n → 2.001846 ^ ((n - 42) * (n - 166)) ≤ ↑(KnightTour.Gluing.Nham n n)
+@cota_superior_sup : ∀ {n : ℕ}, 6 ≤ n → ↑(KnightTour.Gluing.Nham n n) ≤ (⨆ m, rate ↑m ↑m) ^ n ^ 2
+@cota_superior_explicita : ∀ {C : ℝ}, ⨆ m, rate ↑m ↑m ≤ C → ∀ {n : ℕ}, 6 ≤ n → ↑(KnightTour.Gluing.Nham n n) ≤ C ^ n ^ 2
+@limite_eq_sup : ∀ {c : ℝ}, Filter.Tendsto (fun k => rate (2 * k) (2 * k)) Filter.atTop (nhds c) → c = ⨆ m, rate ↑m ↑m
+'KnightTour.TeoremaB.frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.dblockH_le_nham' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.cota_explicita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.cota_explicita_7_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.cota_superior_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.cota_superior_explicita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.limite_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound]

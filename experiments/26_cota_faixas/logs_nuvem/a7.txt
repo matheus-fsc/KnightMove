@@ -1,0 +1,3 @@
+R=7 K=2000000 M=9000000 n=14 estados=1983553 (meio max 11148920) crescimento^(1/2R)=2.02431  CERT min=2.01915 zeros=0
+R=7 K=2000000 M=9000000 n=16 estados=1983553 (meio max 11148920) crescimento^(1/2R)=2.02469  CERT min=2.02325 zeros=0
+R=7 K=2000000 M=9000000 n=18 estados=1983553 (meio max 11148920) crescimento^(1/2R)=2.02451  CERT min=2.02366 zeros=0

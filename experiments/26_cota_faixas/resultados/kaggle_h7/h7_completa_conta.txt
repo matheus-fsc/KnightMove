@@ -1,0 +1,8 @@
+N(7x1) = 0   (estados entre colunas: 1)
+N(7x2) = 0   (estados entre colunas: 1)
+N(7x3) = 0   (estados entre colunas: 1024)
+N(7x4) = 0   (estados entre colunas: 41205)
+N(7x5) = 0   (estados entre colunas: 629295)
+N(7x6) = 1067638   (estados entre colunas: 7993906)
+N(7x7) = 0   (estados entre colunas: 15734533)
+N(7x8) = 34524432316   (estados entre colunas: 12180558)

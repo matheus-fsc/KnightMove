@@ -1,0 +1,14 @@
+[       0s] maquina: 16 nucleos | MemTotal:       15973228 kB | MemAvailable:    3612272 kB
+[       0s] sha256 lbx.c 3838ffd79a8667ddeb6020b996e299a3b96bc1dc383b91b536c72d9ced865569
+[       0s] sha256 checador.c 4128910ffa54d6ca1613f6b8d4a686c515e137d8008f28672d005bb223c6542a
+[       0s] sha256 arredonda.py 7f5f6fac714c5d4f1b4720f251ea8c4ebb51548d33dc395fc5f0e18bd98cdea7
+[       0s] sha256 confere_passeio.py 44c58ea70e94f099eb6f50dd3288c49f30479bdfdb17ba52a85ff05bafd77215
+[       2s] ultima linha lbx: R=6 K=100000 M=300000 n=36 estados=99191 (meio max 387192) crescimento^(1/2R)=1.87265  CERT min=1.87265 zeros=0  mu_min=1859.85115 mu_max=1859.85165 (max-min)/min=2.72e-07
+[       2s] faixa cortada | S1 = d6c/h6c_s1.bin
+[       2s] rc=0 0s: /home/math/Dev/KnightMove/venv/bin/python -I src_t/arredonda.py d6c/h6c_x.bin d6c/h6c_cert.bin 40 d6c/h6c_excl.txt -> h6c_arredonda0.txt
+[       6s] rc=0 4s: d6c/checador verifica 6 d6c/h6c_cert.bin d6c/h6c_s1.bin 1859841850 1000000 d6c/h6c_falhas0.txt -> h6c_verifica0.txt
+[       6s] certificado: PASSOU P/Q = 1859841850/1000000 sha256 cert bda1afa9bb7049d586e24acb29f456169033df24d91c92286c1a32eb8c3cdb02
+[       6s] rc=0 0s: d6c/checador passeio 6 d6c/h6c_cert.bin 16 16 1 500 -> h6c_passeio.txt
+[       6s] rc=0 0s: /home/math/Dev/KnightMove/venv/bin/python -I src_t/confere_passeio.py d6c/out/h6c_passeio.txt d6c/h6c_cert.bin -> h6c_confere_passeio.txt
+[      10s] rc=0 4s: d6c/checador alcanca_semente 6 d6c/h6c_cert.bin d6c/h6c_s1.bin 0000000000000000 0000012133211101 40 -> h6c_alcanca.txt
+[      10s] fim

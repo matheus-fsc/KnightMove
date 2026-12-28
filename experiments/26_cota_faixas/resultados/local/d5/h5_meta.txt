@@ -1,0 +1,7 @@
+R 5
+quente 20
+n_final 44
+K 1000000
+M 0
+estados_x 38819
+estados_s1 28128

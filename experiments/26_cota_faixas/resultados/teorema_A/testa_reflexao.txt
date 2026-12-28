@@ -1,0 +1,2 @@
+ok: sigma(estado(prefixo)) = estado(prefixo refletido) em 64 prefixos (64 com estado nao simetrico)
+RESULTADO: PASSOU
