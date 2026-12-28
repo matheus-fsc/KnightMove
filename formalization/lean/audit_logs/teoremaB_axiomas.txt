@@ -1,0 +1,13 @@
+teoremaB : BddAbove (Set.range fun p => rate (↑p).1 (↑p).2) ∧
+  Tendsto (fun k => rate (2 * k) (2 * k)) atTop (𝓝 (⨆ p, rate (↑p).1 (↑p).2)) ∧
+    ⨆ p, rate (↑p).1 (↑p).2 = ⨆ m, rate ↑m ↑m
+'KnightTour.TeoremaB.teoremaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.Frame.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.Frame.isTiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.tiling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.filler_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.nham_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.nham_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.limit_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -22,3 +22,4 @@ import KnightTour.Reduction
 import KnightTour.CornerFiber
 import KnightTour.Sorries
 import KnightTour.Gluing
+import KnightTour.TeoremaB.Teorema

@@ -1,6 +1,9 @@
 # Blueprint: Teorema B em Lean (existência do limite)
 
-Fase 0, 28/12/2026. Branch `lean/teoremaB`, criado de `main` (14abd34). Nada aqui é prova formal ainda.
+Fase 0, 28/12/2026. Branch `lean/teoremaB`, criado de `main` (14abd34).
+
+> **Atualização:** a opção A foi escolhida e concluída no mesmo dia. Ver `audit_logs/RELATORIO_TEOREMA_B.md`.
+> O texto abaixo é o plano original, mantido como estava.
 
 Fontes lidas: `prova.md`, `construcao.py` e `moldura.py` (exp. 22, commit 19d4883), `adendo_lema6.md` (07774cd),
 `REVISAO_E_PROMPT.md`, e a seção "Existence of the limit" da nota v2 (branch `nota/v2`, bbfe4f5). A nota v2 é o texto
