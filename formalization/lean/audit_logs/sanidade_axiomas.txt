@@ -1,0 +1,6 @@
+'KnightTour.TeoremaB.board_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.isHamOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.nham_6_6_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.rate_6_6_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.one_le_limite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnightTour.TeoremaB.nham_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
