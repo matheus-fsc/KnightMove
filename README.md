@@ -42,12 +42,19 @@ flowchart TD
     O["15. Transferencia cross-domain<br/>TSP, pathfinding, proteinas"]
     P["16. Otimizacao do motor<br/>MRV, H2, H4; Chalaturnyk 2008 ainda 2,6x a frente"]
     Q["17. Cadeia de flips (MCMC)<br/>N(10x10) estimado a 0,28% do exato"]
-    R["18. Constante de crescimento<br/>2,0018 a 3,1333 por colagem e matriz de transferencia"]
+    R["18. Constante de crescimento: primeiras cotas<br/>2,0018 a 3,1333 por colagem e matriz de transferencia"]
     S["19. Integrabilidade<br/>espectro caotico, sem evidencia"]
     T["20. Tightness para todo n par<br/>inducao n-6 para n por Mayer-Vietoris"]
     U["21. Geometria dos flips<br/>comutacao, camadas da obstrucao, codim 2"]
     V["22. Descricoes compactas<br/>sorteador exato, ordens de varredura, DAG minimo"]
-    W["23. Em andamento<br/>limite por moldura, cota inferior OBDD, reencaixe"]
+    W["23. Teorema B: o limite c existe<br/>arestas de canto + moldura de escadas"]
+    X["24. Teorema A: c >= 2,098698<br/>faixa de altura 7, certificado em inteiros"]
+    Y["25. Lean 4: Teorema B sem hipoteses<br/>Teorema A dado o certificado"]
+    Z["26. Nota v2<br/>2,098698 <= c <= 3,133317"]
+    AA["27. Varreduras sao exponenciais<br/>cota inferior para OBDD, ZDD e matriz de transferencia"]
+    AB["28. Funcoes geradoras das faixas<br/>denominador do 5xL generico, grau do 6xL"]
+    AC["29. Ergodicidade por janelas<br/>evidencia positiva, sem prova"]
+    AD["30. Reencaixe e patching<br/>resultados negativos"]
 
     A -->|dead ends dominam o custo| B
     B -->|ainda exponencial| C
@@ -72,9 +79,17 @@ flowchart TD
     Q -->|flips sao a navegacao| U
     T --> U
     R -->|blocos maiores?| V
-    U --> W
-    V --> W
-    R --> W
+    R -->|falta a existencia do limite| W
+    R -->|blocos de comprimento infinito| X
+    W --> Y
+    X --> Y
+    N -->|colagem ja em Lean| Y
+    R -->|cota superior| Z
+    Y --> Z
+    V --> AA
+    V --> AB
+    U --> AC
+    U --> AD
 ```
 
 **Onde cada etapa mora no repositório**
@@ -100,9 +115,17 @@ flowchart TD
 | 20 | `experiments/06_invariante_Q/tightness_inducao/` no branch `experimento/dnc-blocos` |
 | 21 | `experiments/14_geometria_flips/`, `experiments/17_camadas_obstrucao/` no branch `experimento/dnc-blocos` |
 | 22 | `experiments/15_amostrador_exato/`, `16_ordem_varredura/`, `18_dag_reduzido/` no branch `experimento/dnc-blocos` |
-| 23 | `experiments/19_reencaixe/` a `22_limite_moldura/`, ainda sem commit |
+| 23 | `experiments/22_limite_moldura/` no branch `nota-release-v2` |
+| 24 | `experiments/26_cota_faixas/` no branch `nota-release-v2` |
+| 25 | `formalization/lean/KnightTour/TeoremaB/` e `TeoremaA/` no branch `nota-release-v2` |
+| 26 | `nota/` no branch `nota-release-v2` |
+| 27 | `experiments/20_cota_inferior_obdd/` no branch `experimento/dnc-blocos` |
+| 28 | `experiments/21_kaggle_7xL_e_PQ/`, `23_fatoracao_PQ/`, `28_grau_6xL/` no branch `experimento/dnc-blocos` |
+| 29 | `experiments/24_janela_ergodicidade/` no branch `experimento/dnc-blocos` |
+| 30 | `experiments/19_reencaixe/`, `27_patching/` no branch `experimento/dnc-blocos` |
 
-As etapas 16 a 23 ainda não foram mescladas na `main`. A numeração das pastas
+As etapas 16 a 30 ainda não foram mescladas na `main`. O número da etapa não é o
+número da pasta: a numeração das pastas
 segue a ordem das ideias, e o número 11 aparece em dois branches com
 experimentos diferentes (`11_loop_otimizacao` e `11_cota_colagem`).
 
@@ -146,11 +169,13 @@ citações e trechos dos originais, está em `docs/prior-art.md`.
   estritamente mais forte;
 - a documentação sistemática dos **resultados negativos** e o diagnóstico de
   que conectividade não é linear sobre `F_2^E`;
-- **cotas para a constante de crescimento**:
-  `2,001846 <= limsup N(n)^(1/n^2) <= 3,133317`, com certificados exatos.
-  Melhoram 1,3535 (Kyek, Parberry e Wegener, 1997) e 3,5671 (Feder e Subi,
-  cota geral). Há uma tese de mestrado não pública (Otsuka e Ozeki, Yokohama)
-  que anuncia outra cota inferior para `m = n` e não foi acessada;
+- **a constante de crescimento existe**: `c = lim N(n)^(1/n^2)`, `n` par, é
+  igual a `sup N(h×L)^(1/(hL))`. Provado em Lean 4, sem hipóteses (`teoremaB`);
+- **cotas para a constante de crescimento**: `2,098698 <= c <= 3,133317`, com
+  certificados conferidos em inteiros. A cota inferior está em Lean dado o
+  certificado (`teoremaA`); a superior está fora do Lean. Melhoram 1,3535 (Kyek,
+  Parberry e Wegener, 1997), 1,4524 (Otsuka, dissertação de mestrado,
+  Yokohama, 2022, para `6 | n`) e 3,5671 (Feder e Subi, cota geral);
 - **tightness para todo `n` par `>= 6`** por indução `n-6 -> n` (colagem com
   um L de blocos fixos e Mayer-Vietoris sobre `F_2`). Prova escrita, com as
   partes finitas verificadas por computador; **aguarda revisão humana e Lean**;
@@ -158,7 +183,7 @@ citações e trechos dos originais, está em `docs/prior-art.md`.
   `>= 5`: o invariante é `(#H+, #V+) mod 2`, a paridade das arestas de
   inclinação `+1/2` e `+2`. Mesma ressalva: sem revisão externa.
 
-A originalidade das três últimas ainda não foi checada a fundo contra a
+A originalidade das quatro últimas ainda não foi checada a fundo contra a
 literatura de Hamilton space e de matrizes de transferência.
 
 **Reposicionamento.** A literatura de Hamilton space opera no regime denso /
@@ -181,9 +206,12 @@ não concorrente.
 | pipeline GF(2) 10×10 | `V=100, E=288, beta_1=189`, rank 186, 8 arestas obrigatórias | `experiments/04_espaco_ciclos/board_10x10/` |
 | ciclos proibidos | 3 ciclos proibidos no 6×6; detector dual mínimo de 2 termos | `experiments/04_espaco_ciclos/forbidden_cycles_6x6/` |
 | topologia | plano `Q=3`, cilindro `Q=0`, toro `Q=0`. O deficit nulo no toro é corolário de Alspach-Locke-Witte (1990): o cavalo toroidal é um grafo de Cayley, e é a **transitividade por vértices** que mata o deficit, não a topologia | `experiments/07_topologia/` |
-| Lean 4 | `Q(n)=3` e `Q(n,m)=3` formalizados sem `sorry` | `formalization/lean/` |
+| Lean 4 | `Q(n)=3` e `Q(n,m)=3` formalizados sem `sorry`; Teorema B, e Teorema A dado o certificado, no branch `nota-release-v2` | `formalization/lean/` |
 | estimador de contagem | o estimador de Knuth deu `N(10) ≈ 2.4e22`, **errado por 4 ordens de grandeza**. A cadeia de flips estimou `(1,068 ± 0,004)e26`, 0,28% abaixo do valor exato `1,071e26` citado da OEIS A001230 | `experiments/08_heuristicas/tour_count_estimator.py`; `10_cadeia_flips/` |
-| constante de crescimento | `2,001846 <= limsup N(n)^(1/n^2) <= 3,133317`; inferior por colagem de blocos `7×60` e `6×100`, superior por matriz de transferência certificada (`m = 9`) | `11_cota_colagem/`, `12_cota_superior/` (branch `nota-colagem`) |
+| existência do limite | `c = lim N(n)^(1/n^2)` sobre `n` par existe e é `sup N(h×L)^(1/(hL))`; provado em Lean, sem hipóteses | `22_limite_moldura/`, `KnightTour/TeoremaB/` (branch `nota-release-v2`) |
+| constante de crescimento | `2,098698 <= c <= 3,133317`; inferior pela faixa de altura 7 (certificado inteiro em 16.126.879 estados), superior por matriz de transferência certificada (`m = 9`) | `26_cota_faixas/`, `12_cota_superior/` (branch `nota-release-v2`) |
+| cotas para todo `n` | `N(n) <= 3,133317^(n^2)` para `n` par `>= 6`; `N(n) >= 2,001846^((n-42)(n-166))` para `n` par `>= 180` | `nota/` (branch `nota-release-v2`) |
+| descrições por varredura | todo OBDD, ZDD ou matriz de transferência em ordem fixa tem tamanho exponencial na largura; prova escrita, sem revisão externa | `20_cota_inferior_obdd/` |
 | invariante dos losangos | os 4-ciclos geram exatamente os ciclos com `(#H+, #V+) = (0,0)`; losangos e hexágonos geram todo o espaço de ciclos (lados `>= 5`) | `17_camadas_obstrucao/prova_codim2/` |
 | comutação de flips | como XOR sempre comutam; o que falha é a conexidade, decidida por cruzamento na ordem do tour e orientação (critério exato em 643.456 pares do 6×6) | `14_geometria_flips/` |
 | sorteador exato | tours exatamente uniformes em faixas `h×L` (`6×40` em 5 min); `8×8` não cabe | `15_amostrador_exato/` |
@@ -205,6 +233,8 @@ não concorrente.
 | o DAG mínimo comprime o conjunto de tours | só ~1,7x menor que a fronteira bruta; cada linha a mais multiplica o tamanho por 17 a 34 | `18_dag_reduzido/` |
 | uma ordem de varredura melhor viabiliza `8×L` | ganho constante de ~0,76x; `8×L` continua precisando de 50 a 100 GB | `16_ordem_varredura/` |
 | losangos e hexágonos conectam todos os tours | falso em geral: no `5×6` nenhum flip de ciclo simples, de qualquer tamanho, liga as 2 componentes; `3×16` e `3×20` exigem ciclos de 8 | `17_camadas_obstrucao/` |
+| reamostrar uma janela inteira mistura mais rápido que flips | 20 a 150x **mais lento** na melhor janela | `19_reencaixe/` (branch `experimento/dnc-blocos`) |
+| o denominador da função geradora do `5×L` tem estrutura | genérico: fatora como um polinômio aleatório nos 20 primos testados | `23_fatoracao_PQ/` (branch `experimento/dnc-blocos`) |
 
 O fio condutor dos negativos: **conectividade é a obstrução global**, e ela
 não é capturada pelo espaço de ciclos sobre GF(2).
@@ -237,7 +267,16 @@ KnightMove/
 │   ├── 15_amostrador_exato/ sorteio exatamente uniforme em faixas h×L
 │   ├── 16_ordem_varredura/ ordens de arestas para a busca de fronteira
 │   ├── 17_camadas_obstrucao/ invariante dos losangos, camadas, codim 2
-│   └── 18_dag_reduzido/   tamanho mínimo do DAG de fronteira
+│   ├── 18_dag_reduzido/   tamanho mínimo do DAG de fronteira
+│   ├── 19_reencaixe/      reamostragem por janela (negativo)
+│   ├── 20_cota_inferior_obdd/ varreduras são exponenciais na largura
+│   ├── 21_kaggle_7xL_e_PQ/ DAG do 7×L e função geradora das faixas
+│   ├── 22_limite_moldura/ Teorema B: existência do limite
+│   ├── 23_fatoracao_PQ/   fatoração do denominador do 5×L
+│   ├── 24_janela_ergodicidade/ conexidade dos flips por janelas
+│   ├── 26_cota_faixas/    Teorema A: certificado da faixa de altura 7
+│   ├── 27_patching/       2-fator aleatório + fusão por flips
+│   └── 28_grau_6xL/       grau do denominador do 6×L
 ├── benchmarks/            comparações entre solvers
 ├── formalization/lean/    formalização em Lean 4
 ├── viz/                   geração de figuras e árvores de backtracking
@@ -305,8 +344,9 @@ O paper corrente é `knight_tour_tightness` v5 (15/08/2026), e não fica neste
 repositório, ver `docs/paper-status.md` para o que ele reivindica e
 `docs/prior-art.md` para o que é e o que não é contribuição.
 
-Há também uma nota sobre as cotas da constante de crescimento, com
-certificados, nos branches `nota-colagem` e `nota-release`.
+Há também uma nota sobre a constante de crescimento, com certificados e
+formalização em Lean, no branch `nota-release-v2`. A versão anterior é o release
+`v1.2-nota` ([doi:10.5281/zenodo.25537997](https://doi.org/10.5281/zenodo.25537997)).
 
 Em aberto, em ordem de importância:
 
@@ -314,12 +354,10 @@ Em aberto, em ordem de importância:
    conjectura de geração por hexágonos, mas ainda precisa de revisão humana e
    de Lean. A codimensão 2 dos losangos é a candidata mais curta para começar
    a formalização.
-2. **Existência do limite** `lim N(n)^(1/n^2)` sobre `n` par. As casas de
-   canto têm grau 2, então suas arestas estão em todo tour e servem de porta
-   de colagem de graça. Falta o lema da moldura (em andamento, `22_limite_moldura/`).
-3. **Cota inferior para descrições por varredura**: provar que todo OBDD, ZDD
-   ou matriz de transferência em ordem fixa tem tamanho exponencial na largura
-   (em andamento, `20_cota_inferior_obdd/`). As medições já apontam nessa direção.
+2. **O valor de `c`**: fechar o intervalo `[2,098698, 3,133317]`. A altura 8 na
+   cota inferior e `m = 10` na superior pedem mais memória do que usamos.
+3. **Taxa de convergência** de `N(n)^(1/n^2)` para `c`. A sequência nunca passa
+   de `c`; falta limitar a distância.
 4. **Ergodicidade da cadeia de flips em `n×n`**: vale em todos os tabuleiros
    medidos menos `5×6`. É a pergunta estrutural mais difícil que sobra.
 5. **O que governa o limiar**: `5×6` e `5×8` têm estrutura de cantos idêntica
